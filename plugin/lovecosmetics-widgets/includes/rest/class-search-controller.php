@@ -63,6 +63,10 @@ final class Search_Controller {
 		}
 		$out = array();
 		foreach ( ( new \WP_Query( $args ) )->posts as $id ) {
+			// Private posts and drafts only for those who may read them (an author: not other people's drafts).
+			if ( 'publish' !== get_post_status( $id ) && ! current_user_can( 'read_post', $id ) ) {
+				continue;
+			}
 			if ( 'product' !== $type ) {
 				$out[] = array( 'id' => $id, 'text' => get_the_title( $id ) );
 				continue;

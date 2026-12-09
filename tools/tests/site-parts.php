@@ -117,6 +117,7 @@ $send = static function ( array $body, string $nonce ) {
 	$request->set_body_params( $body );
 	return rest_do_request( $request );
 };
+LoveCosmetics\Widgets\Forms\Rate_Limit::reset( LoveCosmetics\Widgets\Newsletter\Subscribe_Controller::IP_SCOPE );
 $nonce  = wp_create_nonce( 'wp_rest' );
 $unique = strtolower( 'lc-test-' . wp_generate_password( 6, false ) . '@example.com' );
 
@@ -130,6 +131,35 @@ $check( 'action fired with normalised e-mail', array( $unique ) === $fired, impl
 $check( 'site e-mail notified', 1 === count( $mails ) && get_option( 'admin_email' ) === $mails[0]['to'] && str_contains( $mails[0]['message'], $unique ) );
 $check( 'same address again within a minute: 429', 429 === $send( array( 'email' => $unique ), $nonce )->get_status() );
 delete_transient( 'lcw_sub_' . md5( $unique . '|' ) );
+$statuses = array();
+for ( $i = 0; $i < 6; $i++ ) {
+	$statuses[] = $send( array( 'email' => "lc-test-ip-{$i}-" . wp_generate_password( 4, false ) . '@example.com' ), $nonce )->get_status();
+}
+$check( 'new addresses from one IP: limited after a few per hour', in_array( 429, $statuses, true ) && 200 === $statuses[0], implode( ',', $statuses ) );
+LoveCosmetics\Widgets\Forms\Rate_Limit::reset( LoveCosmetics\Widgets\Newsletter\Subscribe_Controller::IP_SCOPE );
+
+WP_CLI::log( 'Editor search' );
+$prev_user = get_current_user_id();
+$author    = wp_insert_user( array( 'user_login' => 'lc_test_author_' . wp_generate_password( 5, false ), 'user_pass' => wp_generate_password(), 'role' => 'author' ) );
+$hidden    = wp_insert_post( array( 'post_type' => 'post', 'post_title' => 'lc test hidden draft', 'post_status' => 'draft', 'post_author' => 1 ) );
+$own       = wp_insert_post( array( 'post_type' => 'post', 'post_title' => 'lc test own draft', 'post_status' => 'draft', 'post_author' => $author ) );
+$search    = static function () use ( $hidden, $own ): array {
+	$request = new WP_REST_Request( 'GET', '/lcw/v1/search' );
+	$request->set_query_params( array( 'type' => 'post', 'ids' => $hidden . ',' . $own ) );
+	$res = rest_do_request( $request );
+	return 200 === $res->get_status() ? wp_list_pluck( $res->get_data(), 'id' ) : array( 'status ' . $res->get_status() );
+};
+wp_set_current_user( $author );
+$check( 'author: own draft found, other people\'s draft not shown', array( $own ) === $search(), wp_json_encode( $search() ) );
+wp_set_current_user( 1 );
+$check( 'editor: both drafts', array( $hidden, $own ) === $search(), wp_json_encode( $search() ) );
+wp_set_current_user( 0 );
+$check( 'guest: no access', array( 'status 401' ) === $search(), wp_json_encode( $search() ) );
+wp_set_current_user( $prev_user );
+wp_delete_post( $hidden, true );
+wp_delete_post( $own, true );
+require_once ABSPATH . 'wp-admin/includes/user.php';
+wp_delete_user( $author );
 
 WP_CLI::log( 'Home page at the site root' );
 $home_page = get_page_by_path( 'lc-home-draft' );

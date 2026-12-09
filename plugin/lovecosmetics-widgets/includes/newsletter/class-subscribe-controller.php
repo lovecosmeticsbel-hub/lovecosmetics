@@ -1,12 +1,14 @@
 <?php
 /**
  * REST endpoint for the footer sign-up form: POST lcw/v1/subscribe {email, website}.
- * `website` is a honeypot (bots fill it, people never see it); one request per address
- * per minute from the same IP.
+ * `website` is a honeypot (bots fill it, people never see it). Limits: one request per address
+ * per minute from the same IP, and a few sign-ups per IP per hour whatever the address
+ * (each one mails the shop, so new addresses must not get around the limit).
  */
 
 namespace LoveCosmetics\Widgets\Newsletter;
 
+use LoveCosmetics\Widgets\Forms\Rate_Limit;
 use LoveCosmetics\Widgets\Rest\Search_Controller;
 
 defined( 'ABSPATH' ) || exit;
@@ -15,6 +17,9 @@ final class Subscribe_Controller {
 
 	public const ROUTE = '/subscribe';
 	private const RATE_SECONDS = 60;
+	public const IP_SCOPE      = 'subscribe';
+	private const IP_MAX       = 5;
+	private const IP_WINDOW    = HOUR_IN_SECONDS;
 
 	public static function register_hooks(): void {
 		add_action( 'rest_api_init', array( self::class, 'register_routes' ) );
@@ -53,7 +58,7 @@ final class Subscribe_Controller {
 			return self::error( 'lcw_email', 400 );
 		}
 		$key = 'lcw_sub_' . md5( $email . '|' . self::ip() );
-		if ( get_transient( $key ) ) {
+		if ( get_transient( $key ) || ! Rate_Limit::hit( self::IP_SCOPE, self::IP_MAX, self::IP_WINDOW ) ) {
 			return self::error( 'lcw_rate', 429 );
 		}
 		set_transient( $key, 1, self::RATE_SECONDS );
