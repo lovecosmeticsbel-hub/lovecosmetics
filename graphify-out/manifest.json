@@ -1410,9 +1410,9 @@
     "semantic_hash": ""
   },
   "tools/deploy/cleanup-demo.php": {
-    "mtime": 1796813689.2991245,
-    "seen": 1796813899.376085,
-    "ast_hash": "05781788a9e8e4094480be65bf769017",
+    "mtime": 1796814160.9765828,
+    "seen": 1796814168.8281212,
+    "ast_hash": "3984b204219633859eb82d4fa702ca90",
     "semantic_hash": ""
   }
 }

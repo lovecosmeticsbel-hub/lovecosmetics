@@ -1,7 +1,7 @@
 # Graph Report - lovecosmetics-widgets  (2026-12-09)
 
 ## Corpus Check
-- 208 files · ~123,466 words
+- 208 files · ~123,496 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 36 file(s) not represented in the graph (top: .css 34, (none) 1, .ini 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `86642214`
+- Built from commit: `c428d3eb`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -124,16 +124,16 @@
 10. `Footer` - 19 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Плагин` --references--> `Product_Page`  [INFERRED]
-  README.md → plugin/lovecosmetics-widgets/includes/archive-pages/class-product-page.php
-- `Плагин` --references--> `Article_Box`  [INFERRED]
-  README.md → plugin/lovecosmetics-widgets/includes/blog/class-article-box.php
-- `Плагин` --references--> `Article_Meta`  [INFERRED]
-  README.md → plugin/lovecosmetics-widgets/includes/blog/class-article-meta.php
-- `Плагин` --references--> `Reading_Time`  [INFERRED]
-  README.md → plugin/lovecosmetics-widgets/includes/blog/class-reading-time.php
+- `Плагин` --references--> `Shipping_Options`  [INFERRED]
+  README.md → plugin/lovecosmetics-widgets/includes/checkout/class-shipping-options.php
 - `Плагин` --references--> `Toc`  [INFERRED]
   README.md → plugin/lovecosmetics-widgets/includes/blog/class-toc.php
+- `Плагин` --references--> `Reading_Time`  [INFERRED]
+  README.md → plugin/lovecosmetics-widgets/includes/blog/class-reading-time.php
+- `Плагин` --references--> `Templates`  [INFERRED]
+  README.md → plugin/lovecosmetics-widgets/includes/checkout/class-templates.php
+- `Плагин` --references--> `Track_Layout`  [INFERRED]
+  README.md → plugin/lovecosmetics-widgets/includes/components/class-track-layout.php
 
 ## Import Cycles
 - None detected.
@@ -290,16 +290,16 @@ Nodes (3): {closure#2}(), {closure#3}(), {closure#2}()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Widget_Base` connect `Widget_Base` to `Widget_Base`, `Elementor\Controls_Manager`, `Cart`, `Photo_Banners`, `Product_Tabs`, `Card_Data`, `Product_Main`, `Track_Layout`, `.count`, `Posts`, `Promotions`, `Features`, `Product_Collection`, `.get_keywords`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
+- **Why does `Catalog` connect `Catalog` to `.ids`, `Catalog_Query`, `catalog/class-widget.php`, `LoveCosmetics\Widgets\Widget_Base`, `.render_toolbar`, `Catalog_Request`?**
+  _High betweenness centrality (0.074) - this node is a cross-community bridge._
 - **Should `Widget_Base` be split into smaller, more focused modules?**
   _Cohesion score 0.1422924901185771 - nodes in this community are weakly interconnected._
-- **Why does `Assets` connect `Widget_Base` to `Widget_Base`, `Elementor\Controls_Manager`, `.__construct`, `Kit_Sync`?**
-  _High betweenness centrality (0.057) - this node is a cross-community bridge._
+- **Why does `Widget_Base` connect `Widget_Base` to `Widget_Base`, `Elementor\Controls_Manager`, `Cart`, `Photo_Banners`, `Product_Tabs`, `Card_Data`, `Product_Main`, `Track_Layout`, `.count`, `Posts`, `Promotions`, `Features`, `Product_Collection`, `.get_keywords`?**
+  _High betweenness centrality (0.067) - this node is a cross-community bridge._
 - **Should `Catalog` be split into smaller, more focused modules?**
   _Cohesion score 0.13405797101449277 - nodes in this community are weakly interconnected._
-- **Why does `Плагин` connect `Плагин` to `Article`, `Shipping_Options`, `Toc`, `Context`, `.resolve`, `Router`, `Track_Layout`, `LoveCosmetics\Widgets\Widget_Base`?**
-  _High betweenness centrality (0.053) - this node is a cross-community bridge._
+- **Why does `Assets` connect `Widget_Base` to `Widget_Base`, `Elementor\Controls_Manager`, `.__construct`, `Kit_Sync`?**
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **Should `Kit_Sync` be split into smaller, more focused modules?**
   _Cohesion score 0.0796221322537112 - nodes in this community are weakly interconnected._
 - **Should `.__construct` be split into smaller, more focused modules?**

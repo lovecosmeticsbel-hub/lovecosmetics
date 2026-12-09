@@ -44,7 +44,10 @@ function lcc_trash( array $ids ): int {
 
 function lcc_demo_posts(): array {
 	$old   = get_posts( array( 'post_type' => 'post', 'post_status' => 'any', 'fields' => 'ids', 'numberposts' => -1, 'date_query' => array( array( 'before' => LCC_DEMO_BEFORE ) ) ) );
-	$hello = lcc_ids_by_slug( array( 'hello-world' ), 'post' );
+	$hello = array_merge(
+		lcc_ids_by_slug( array( 'hello-world' ), 'post' ),
+		get_posts( array( 'post_type' => 'post', 'post_status' => 'any', 'title' => 'Привет, мир!', 'fields' => 'ids', 'numberposts' => -1 ) ) // WordPress's first post on a Russian install.
+	);
 	return array_unique( array_merge( $old, $hello ) );
 }
 
