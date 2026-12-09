@@ -1,6 +1,6 @@
 <?php
 /**
- * Local test only: uploads the design prototype images (tools/data/design-img/*.webp) to the media
+ * Uploads the design prototype images (tools/data/design-img/*.webp) to the media
  * library, tagged with _lc_media_key = file name without extension, so specs can use "@media:key".
  * Idempotent. Run: tools/wp.sh eval-file /tools/import/design-media.php
  */
@@ -9,7 +9,7 @@ require_once ABSPATH . 'wp-admin/includes/image.php';
 require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/media.php';
 
-$dir   = '/tools/data/design-img';
+$dir   = __DIR__ . '/../data/design-img';
 $added = 0;
 foreach ( glob( $dir . '/*.webp' ) as $file ) {
 	$key    = pathinfo( $file, PATHINFO_FILENAME );

@@ -11,7 +11,7 @@ use LoveCosmetics\Widgets\Brands\Brand_Profile;
 defined( 'ABSPATH' ) || exit;
 
 $lc_force    = (bool) getenv( 'LCW_FORCE' );
-$lc_profiles = json_decode( (string) file_get_contents( '/tools/data/brand-profiles.json' ), true );
+$lc_profiles = json_decode( (string) file_get_contents( __DIR__ . '/../data/brand-profiles.json' ), true );
 $lc_done     = 0;
 
 foreach ( (array) $lc_profiles as $slug => $profile ) {

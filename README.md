@@ -179,6 +179,18 @@ tools/wp.sh eval-file /tools/tests/blog.php                  # оглавлен�
 `"content"` — текст страницы после сборки (шорткод WooCommerce на корзине, оформлении и кабинете: страница работает и без Elementor). Хедер и футер сайта добавляются ко всем страницам сами; в старых черновиках хедер ещё стоит первой секцией.
 Не найденные ссылки выводятся предупреждением. Существующая страница перезаписывается только с `--overwrite`.
 
+## Перенос на сайт (хостинг)
+
+Репозиторий клонируется на хостинг (cPanel → Git Version Control, например в `~/repositories/lovecosmetics`), сайт обновляется оттуда:
+
+```bash
+git -C ~/repositories/lovecosmetics pull
+bash ~/repositories/lovecosmetics/tools/deploy/deploy.sh ~/public_html full     # первый перенос: плагин, тема, страницы, меню, настройки
+bash ~/repositories/lovecosmetics/tools/deploy/deploy.sh ~/public_html plugin   # дальше: только код плагина
+```
+
+`full` ставит тему Hello Elementor, загружает картинки макета, заполняет пустые описания брендов и собирает страницы из `pages/*.json` под адресами сайта (`tools/deploy/site.php`: `/catalog/`, `/brendy/`, `/akczii/`, `/about-us/`, `/oplata-i-dostavka/`, `/faq-page/`, `/sertifikaty/`, `/contact-us/`, `/wishlist/`, `/blog/`, новые `/poisk/` и `/stranica-ne-najdena/`), меню шапки и футера, шаблоны страниц, главную; демо-страницы старой темы уходят в черновики. Товары, заказы, клиенты и настройки магазина не трогаются. Повторный запуск пересобирает те же страницы (ручные правки в Elementor на них пропадут). Перед первым запуском — бэкап базы и файлов.
+
 ## Интеграции, которые подключаются на сайте
 
 Избранное и быстрый просмотр карточка выводит через фильтры `lcw/card/wishlist_html` и `lcw/card/quick_view_html`.
