@@ -24,6 +24,14 @@ if [ "$MODE" = "full" ]; then
 	echo "== Тема Hello Elementor"
 	wp theme is-installed hello-elementor || wp theme install hello-elementor
 	wp theme activate hello-elementor
+	echo "== Плагины старой темы Sante (без неё падают): отключить, не удалять"
+	for plugin in sante-core sante-membership qode-framework; do
+		if wp plugin is-active "$plugin"; then wp plugin deactivate "$plugin"; fi
+	done
+	echo "== Elementor: контейнеры и разметка, как в локальной сборке"
+	for feature in container nested-elements e_font_icon_svg e_optimized_markup additional_custom_breakpoints; do
+		wp option update "elementor_experiment-$feature" active >/dev/null
+	done
 	echo "== Картинки макета и тексты брендов"
 	wp eval-file "$REPO/tools/import/design-media.php" --user="$ADMIN"
 	wp eval-file "$REPO/tools/import/brand-profiles.php" --user="$ADMIN"
