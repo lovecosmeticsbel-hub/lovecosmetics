@@ -84,6 +84,7 @@ final class Plugin {
 		Site_Parts\Output::register_hooks();
 		Site_Parts\Settings_Page::register_hooks();
 		Archive_Pages\Router::register_hooks();
+		Catalog\Shop_Redirect::register_hooks();
 		Archive_Pages\Settings_Page::register_hooks();
 		Brands\Brand_Fields::register_hooks();
 		Blog\Article_Box::register_hooks();

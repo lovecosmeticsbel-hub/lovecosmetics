@@ -152,7 +152,7 @@ $elementor->widgets_manager->get_widget_types();
 $pages = array(
 	'lc-wishlist-draft' => array( 'lc-account' => false, 'lc-wishlist' => true, 'classes' => array( 'lc-ph', 'lc-wl', 'data-lc-wishlist', 'data-lc-wish-empty', 'data-lc-wish-list' ) ),
 	'lc-account-draft'  => array( 'lc-account' => true, 'classes' => array( 'lc-acc lc-acc--guest', 'lc-acc__art', 'lc-acc__card', 'woocommerce-form-login' ) ),
-	'lc-sale-draft'     => array( 'lc-promotions' => true, 'lc-catalog' => true, 'classes' => array( 'lc-promos--bento', 'PEACH20', 'lc-card' ) ),
+	'lc-sale-draft'     => array( 'lc-catalog' => true, 'classes' => array( 'lc-ph', 'lc-card' ) ),
 	'lc-brands-draft'   => array( 'lc-brands' => true, 'classes' => array( 'lc-brands--cards', 'lc-brands__az', 'href="#lc-az-' ) ),
 	'blog'              => array( 'lc-posts' => true, 'classes' => array( 'lc-posts__featured', 'lc-posts__cats', 'lc-chip--soft is-active', 'lc-post__title' ) ),
 );

@@ -2,7 +2,7 @@
 /**
  * Puts the LoveCosmetics design on a working WooCommerce site: builds the pages of pages/*.json under
  * the site's existing addresses, the header and footer menus, site parts, page templates and the
- * front page, and moves the old theme's demo pages to drafts. Shop data (products, brands, orders,
+ * front page. The old theme's demo content is removed by cleanup-demo.php. Shop data (products, brands, orders,
  * customers, shop settings) is not touched. Idempotent: a second run rebuilds the same pages.
  *   wp eval-file tools/deploy/site.php --user=<administrator>   (deploy.sh runs it)
  */
@@ -55,15 +55,6 @@ const LCD_LINKS = array(
 	'lc-cart-draft'         => 'cart',
 	'lc-checkout-draft'     => 'checkout',
 	'lc-account-draft'      => 'my-account',
-);
-
-/** Demo pages of the old theme (Sante): moved to drafts, nothing is deleted. */
-const LCD_DEMO_PAGES = array(
-	'new-homepage', 'cosmetics-home', 'products-home', 'tea-shop-home', 'organic-food-store', 'organic-pasta',
-	'landing', 'shop-slider', 'vertical-split-slider', 'divided-showcase', 'coming-soon', 'single-category',
-	'cosmetic-shop', 'info-bellow', 'info-bellow-centerd', 'three-columns-grid', 'four-columns-grid',
-	'four-columns-wide', 'five-columns-wide', 'six-columns-wide', 'without-sidebar', 'right-sidebar',
-	'test-headings', 'sample-page', 'sample-page-2', 'blog-2', 'shop-2', 'cart-2', 'checkout-2', 'my-account-2',
 );
 
 /** Theme elements the LC header and footer replace (old theme and Hello Elementor). */
@@ -182,7 +173,7 @@ function lcd_menus(): void {
 	) );
 }
 
-/** Site parts, page templates, 404 page and the front page. Stops if a page they need is missing. */
+/** Site parts, page templates, 404 page, the /shop/ redirect and the front page. Stops if a page they need is missing. */
 function lcd_settings(): void {
 	$ids = array(
 		'header'   => lcd_id( 'lc-site-header', 'elementor_library' ),
@@ -193,6 +184,7 @@ function lcd_settings(): void {
 		'rubric'   => lcd_id( 'lc-blog-category-template' ),
 		'article'  => lcd_id( 'lc-article-template' ),
 		'notfound' => lcd_id( 'stranica-ne-najdena' ),
+		'catalog'  => lcd_id( 'catalog' ),
 		'home'     => lcd_id( 'main-home' ),
 		'blog'     => lcd_id( 'blog' ),
 	);
@@ -207,6 +199,7 @@ function lcd_settings(): void {
 		array( 'product_cat' => $ids['cat'], 'product_brand' => $ids['brand'], 'product' => $ids['product'], 'category' => $ids['rubric'], 'post' => $ids['article'] )
 	);
 	update_option( 'lcw_not_found', $ids['notfound'] );
+	update_option( 'lcw_shop_redirect', $ids['catalog'] ); // /shop/ → /catalog/
 	update_option( 'show_on_front', 'page' );
 	update_option( 'page_on_front', $ids['home'] );
 	if ( (int) get_option( 'page_for_posts' ) === $ids['blog'] ) {
@@ -214,23 +207,10 @@ function lcd_settings(): void {
 	}
 }
 
-function lcd_hide_demo_pages(): void {
-	$moved = 0;
-	foreach ( LCD_DEMO_PAGES as $slug ) {
-		$id = lcd_id( $slug );
-		if ( $id && 'publish' === get_post_status( $id ) && (int) get_option( 'page_on_front' ) !== $id ) {
-			wp_update_post( array( 'ID' => $id, 'post_status' => 'draft' ) );
-			++$moved;
-		}
-	}
-	WP_CLI::log( "Демо-страницы темы в черновики: {$moved}" );
-}
-
 lcd_menus();       // The header and footer specs point to these menus.
 lcd_build_pages();
 lcd_menus();       // Again, now with every page in place.
 lcd_settings();
-lcd_hide_demo_pages();
 \Elementor\Plugin::$instance->files_manager->clear_cache();
 flush_rewrite_rules( false );
 WP_CLI::success( 'Дизайн LoveCosmetics на сайте: ' . home_url( '/' ) );

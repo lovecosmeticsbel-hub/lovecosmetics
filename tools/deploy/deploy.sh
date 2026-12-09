@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Puts the plugin and the LoveCosmetics design on a WordPress site, from this repository checkout.
-#   tools/deploy/deploy.sh <path to WordPress> full     plugin, theme, design images, brand texts, pages, menus, settings
+#   tools/deploy/deploy.sh <path to WordPress> full     plugin, theme, design images, journal, pages, menus, settings, demo cleanup
 #   tools/deploy/deploy.sh <path to WordPress> plugin   only the plugin code (for later updates)
 # Products, orders, customers and shop settings are not touched. Take a backup before the first full run.
 set -euo pipefail
@@ -32,11 +32,13 @@ if [ "$MODE" = "full" ]; then
 	for feature in container nested-elements e_font_icon_svg e_optimized_markup additional_custom_breakpoints; do
 		wp option update "elementor_experiment-$feature" active >/dev/null
 	done
-	echo "== Картинки макета и тексты брендов"
+	echo "== Картинки макета и статьи журнала"
 	wp eval-file "$REPO/tools/import/design-media.php" --user="$ADMIN"
-	wp eval-file "$REPO/tools/import/brand-profiles.php" --user="$ADMIN"
+	wp eval-file "$REPO/tools/import/blog-posts.php" --user="$ADMIN"
 	echo "== Страницы, меню, настройки"
 	wp eval-file "$REPO/tools/deploy/site.php" --user="$ADMIN"
+	echo "== Демо-контент старой темы в корзину, бренды — как были"
+	wp eval-file "$REPO/tools/deploy/cleanup-demo.php" --user="$ADMIN"
 fi
 
 wp elementor flush-css >/dev/null 2>&1 || true

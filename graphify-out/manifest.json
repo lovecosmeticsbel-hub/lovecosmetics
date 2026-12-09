@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "pages/home.json": {
-    "mtime": 1796753816.0284746,
-    "seen": 1796808573.927865,
-    "ast_hash": "0acacae1ae2fb1e2af748b30da84e939",
+    "mtime": 1796813524.7995903,
+    "seen": 1796813899.3758998,
+    "ast_hash": "3675e2daacc545ef6091069acdc9d3f7",
     "semantic_hash": ""
   },
   "pages/product.json": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/class-plugin.php": {
-    "mtime": 1796744433.2204227,
-    "seen": 1796744934.831614,
-    "ast_hash": "6aa7e1a514c58bae874bb514781999b9",
+    "mtime": 1796812926.3105624,
+    "seen": 1796812997.442015,
+    "ast_hash": "600d39904063c534423bbd11778b7764",
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/class-widget-base.php": {
@@ -618,9 +618,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796807859.3647652,
-    "seen": 1796808573.928025,
-    "ast_hash": "82235377c686a0a9008a4a8ab0225c4d",
+    "mtime": 1796813897.9256198,
+    "seen": 1796813899.3761358,
+    "ast_hash": "a0e072d9b4df9adf67d47fbb60a1c296",
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/assets/img/chips/deal.webp": {
@@ -1014,9 +1014,9 @@
     "semantic_hash": ""
   },
   "pages/sale.json": {
-    "mtime": 1796803439.1968658,
-    "seen": 1796808573.9278688,
-    "ast_hash": "401837031b2f2bbeca9fc557aef7bd53",
+    "mtime": 1796813865.426445,
+    "seen": 1796813899.375905,
+    "ast_hash": "e472ec8b9a3df2aee05b0acf659d4310",
     "semantic_hash": ""
   },
   "pages/wishlist.json": {
@@ -1032,9 +1032,9 @@
     "semantic_hash": ""
   },
   "tools/tests/account-wishlist.php": {
-    "mtime": 1796744908.8649414,
-    "seen": 1796744934.831723,
-    "ast_hash": "862af072955d756a6a9dc8e695ee77a1",
+    "mtime": 1796813865.4271424,
+    "seen": 1796813899.376122,
+    "ast_hash": "586ba360f68d37a8eb917649838e05de",
     "semantic_hash": ""
   },
   "pages/my-account.json": {
@@ -1092,9 +1092,9 @@
     "semantic_hash": ""
   },
   "tools/tests/archive-pages.php": {
-    "mtime": 1796750569.0542715,
-    "seen": 1796808573.928016,
-    "ast_hash": "3da9fd6670326ea2daab2056e51b6ae2",
+    "mtime": 1796812945.1265273,
+    "seen": 1796812997.442114,
+    "ast_hash": "f2b19e444b4b39d371abacd9f5311441",
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/brands/class-brand-fields.php": {
@@ -1200,9 +1200,9 @@
     "semantic_hash": ""
   },
   "tools/tests/product-card.php": {
-    "mtime": 1796750356.224858,
-    "seen": 1796808573.928022,
-    "ast_hash": "a7c48408b003481a255ae4f51720f123",
+    "mtime": 1796813838.833407,
+    "seen": 1796813899.376132,
+    "ast_hash": "a452ceef07e0c16eee72e531a92ae6a2",
     "semantic_hash": ""
   },
   "pages/product-template.json": {
@@ -1230,15 +1230,15 @@
     "semantic_hash": ""
   },
   "tools/deploy/deploy.sh": {
-    "mtime": 1796807736.5117815,
-    "seen": 1796808573.928003,
-    "ast_hash": "5e65b0a42f682e616057dcc070dc0b75",
+    "mtime": 1796813689.299828,
+    "seen": 1796813899.376087,
+    "ast_hash": "18d8bd6df4eb3834911901f0997e6af7",
     "semantic_hash": ""
   },
   "tools/deploy/site.php": {
-    "mtime": 1796807736.504507,
-    "seen": 1796808573.928004,
-    "ast_hash": "f9f4f776c7efff1787070e04077478de",
+    "mtime": 1796813689.2994251,
+    "seen": 1796813899.3760881,
+    "ast_hash": "0b8bfc3386ea3c40c74265e44c2edcf5",
     "semantic_hash": ""
   },
   "tools/tests/page-builder.php": {
@@ -1401,6 +1401,18 @@
     "mtime": 1796722070.5561676,
     "seen": 1796808573.928046,
     "ast_hash": "103bdc9fef5242fa37879ef16e28f85b",
+    "semantic_hash": ""
+  },
+  "plugin/lovecosmetics-widgets/includes/catalog/class-shop-redirect.php": {
+    "mtime": 1796812926.2801285,
+    "seen": 1796812997.442006,
+    "ast_hash": "0da0e49a0bbd4c9a95718e4d70b3b44c",
+    "semantic_hash": ""
+  },
+  "tools/deploy/cleanup-demo.php": {
+    "mtime": 1796813689.2991245,
+    "seen": 1796813899.376085,
+    "ast_hash": "05781788a9e8e4094480be65bf769017",
     "semantic_hash": ""
   }
 }

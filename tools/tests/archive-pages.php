@@ -79,6 +79,25 @@ if ( $cat_page && $brand_page ) {
 	$check( 'switched off: theme template kept', 0 === $router::current_page() );
 }
 
+WP_CLI::log( 'Shop page redirect' );
+$redirect   = LoveCosmetics\Widgets\Catalog\Shop_Redirect::class;
+$saved_shop = get_option( $redirect::OPTION, null );
+$catalog    = get_page_by_path( 'lc-catalog-draft' );
+$shop_id    = wc_get_page_id( 'shop' );
+delete_option( $redirect::OPTION );
+$check( 'no catalog page chosen: no redirect', '' === $redirect::target() );
+if ( $catalog && $shop_id > 0 ) {
+	update_option( $redirect::OPTION, $catalog->ID );
+	$check( 'redirect goes to the catalog page', get_permalink( $catalog ) === $redirect::target() );
+	$go( array( 'page_id' => $shop_id ) );
+	$check( 'shop page is redirected', $redirect::applies() );
+	$go( array( 's' => 'крем', 'post_type' => 'product' ) );
+	$check( 'product search on the shop archive stays', ! $redirect::applies() );
+	$go( array( 'pagename' => 'lc-catalog-draft' ) );
+	$check( 'catalog page itself is not redirected', ! $redirect::applies() );
+}
+null === $saved_shop ? delete_option( $redirect::OPTION ) : update_option( $redirect::OPTION, $saved_shop );
+
 $GLOBALS['wp_query']     = $original;
 $GLOBALS['wp_the_query'] = $original;
 null === $saved ? delete_option( $settings::OPTION ) : update_option( $settings::OPTION, $saved );

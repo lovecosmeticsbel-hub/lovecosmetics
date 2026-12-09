@@ -111,7 +111,7 @@ $check( 'card.js switches the badge with the chip', str_contains( $script, 'data
 WP_CLI::log( 'Carousel: arrows above the track, pagination under it (home, pages/home.json)' );
 $home = get_page_by_path( 'lc-home-draft' );
 $html = $home ? LoveCosmetics\Widgets\Components\Page_Content::html( $home->ID ) : '';
-preg_match_all( '~<div class="lc-pcol__body" data-lc-carousel=.*?lc-pcol__main"?>.*?(?=<div class="lc-pcol__footer"|</section>|$)~s', $html, $bodies );
+preg_match_all( '~<div class="lc-pcol__body" data-lc-carousel=.*?lc-pcol__main"?>.*?(?=<div class="lc-pcol__footer"|<div class="lc-pcol__body"|</section>|$)~s', $html, $bodies );
 $ok = array_filter(
 	$bodies[0],
 	static function ( $b ) {
@@ -122,7 +122,7 @@ $ok = array_filter(
 			&& 1 === substr_count( $b, 'data-lc-next' );
 	}
 );
-$check( 'both home carousels: arrows above, progress under, one pair of arrows', 2 === count( $ok ), count( $ok ) . ' of ' . count( $bodies[0] ) );
+$check( 'every home carousel: arrows above, progress under, one pair of arrows', count( $bodies[0] ) >= 2 && count( $ok ) === count( $bodies[0] ), count( $ok ) . ' of ' . count( $bodies[0] ) );
 
 foreach ( $created as $id ) {
 	$p = wc_get_product( $id );

@@ -37,33 +37,26 @@
             "btn_link_product_cat": "@product_cat:uhod-za-liczom",
             "disc_text": "новинка\nPDRN",
             "disc_link_type": "product",
-            "disc_link_product": "@product:intensivno-uvlazhnyayushhaya-maska-s-pdrn-real-barrier-watery-hyal-serum-mask",
-            "image": "@media:p-hero-serum-cut"
+            "disc_link_product": "@product:intensivno-uvlazhnyayushhaya-maska-s-pdrn-real-barrier-watery-hyal-serum-mask"
           }
         ],
         "tiles": [
           {
-            "type": "photo",
+            "type": "product",
             "label": "Ритуал очищения",
-            "sublabel": "Энзимная пудра с рисом",
             "rows": "2",
-            "image": "@media:l-cleansing",
-            "image_alt": "Девушка наносит пенку для умывания",
-            "link_type": "product_cat",
-            "link_product_cat": "@product_cat:ochishhenie"
+            "product": "@product:gel-penka-s-czentelloj-dlya-delikatnogo-umyvaniya-cuskin-dr-solution-cicaming-cleanser-gel-foam-150-ml"
           },
           {
-            "type": "promo",
-            "number": "−20%",
-            "text": "на второе средство\nиз серии Anua Peach",
-            "code": "PEACH20",
-            "rows": "1"
+            "type": "product",
+            "label": "Хит недели",
+            "rows": "1",
+            "product": "@product:lifting-syvorotka-s-povyshennoj-dozoj-peptidov-i-kollagena-purcell-82-high-dose-peptide-formula-30-ml-2"
           },
           {
             "type": "product",
             "label": "Маска недели",
             "rows": "1",
-            "image": "@media:p-mask-aqua",
             "product": "@product:ultratonkaya-tkanevaya-maska-s-czentelloj-medicube-super-cica-calming-mask"
           }
         ]
@@ -81,47 +74,39 @@
         "items": [
           {
             "term": "@product_cat:ochishhenie",
-            "image": "@media:p-cleanser",
             "tint": "#F6E6E4"
           },
           {
             "term": "@product_cat:tonery-i-essenczii",
             "name": "Тонеры",
-            "image": "@media:p-toner-pink",
             "tint": "#F3DCDD"
           },
           {
             "term": "@product_cat:syvorotki-i-ampuly",
             "name": "Сыворотки",
-            "image": "@media:p-serum-pink",
             "tint": "#F8ECE6"
           },
           {
             "term": "@product_cat:krema-dlya-licza",
             "name": "Кремы",
-            "image": "@media:p-cream-tube",
             "tint": "#EAF0EA"
           },
           {
             "term": "@product_cat:zashhita-ot-solncza",
             "name": "SPF",
-            "image": "@media:p-sunscreen",
             "tint": "#FBF0DC"
           },
           {
             "term": "@product_cat:maski",
-            "image": "@media:p-mask-peach",
             "tint": "#F9E3DA"
           },
           {
             "term": "@product_cat:telo",
-            "image": "@media:p-scrub-jar",
             "tint": "#F1E5DB"
           },
           {
             "term": "@product_cat:nabory-i-boksy",
             "name": "Наборы",
-            "image": "@media:p-giftset",
             "tint": "#F3D3D4"
           }
         ]
@@ -186,80 +171,17 @@
       }
     },
     {
-      "widget": "lc-promotions",
+      "widget": "lc-product-collection",
       "settings": {
-        "heading_title": "Акции",
+        "heading_title": "Скидки",
         "heading_more_text": "Все акции",
         "heading_more_link": {
-          "url": "@term_link:product_cat:uhod-za-liczom"
+          "url": "@page:lc-sale-draft"
         },
-        "layout": "grid",
-        "items": [
-          {
-            "eyebrow": "до 31 декабря",
-            "title": "−20% на серию Peach",
-            "text": "На второе средство линейки Anua Peach",
-            "action": "code",
-            "code": "PEACH20",
-            "theme": "marsala",
-            "image": "@media:p-hero-serum-cut",
-            "span_tablet": "1 / -1"
-          },
-          {
-            "eyebrow": "каждую пятницу",
-            "title": "1+1 на тканевые маски",
-            "text": "Вторая маска — в подарок, можно разные",
-            "action": "link",
-            "button_text": "Подробнее",
-            "link_type": "product_cat",
-            "link_product_cat": "@product_cat:maski",
-            "theme": "white",
-            "image": "@media:p-mask-aqua"
-          },
-          {
-            "eyebrow": "при заказе от 80 Br",
-            "title": "Мини-набор в подарок",
-            "text": "4 миниатюры для знакомства с брендами",
-            "action": "link",
-            "button_text": "Подробнее",
-            "link_type": "product_cat",
-            "link_product_cat": "@product_cat:nabory-i-boksy",
-            "theme": "rose",
-            "image": "@media:p-giftset"
-          }
-        ]
-      }
-    },
-    {
-      "widget": "lc-photo-banners",
-      "settings": {
-        "show_heading": "",
-        "items": [
-          {
-            "image": "@media:l-cleansing",
-            "alt": "Уход за лицом",
-            "word": "лицо",
-            "btn_text": "Уход за лицом",
-            "link_type": "product_cat",
-            "link_product_cat": "@product_cat:uhod-za-liczom"
-          },
-          {
-            "image": "@media:p-mask-peach",
-            "word": "маски",
-            "btn_text": "Все маски",
-            "fit": "contain",
-            "link_type": "product_cat",
-            "link_product_cat": "@product_cat:maski"
-          },
-          {
-            "image": "@media:l-body",
-            "alt": "Уход за телом",
-            "word": "тело",
-            "btn_text": "Уход за телом",
-            "link_type": "product_cat",
-            "link_product_cat": "@product_cat:telo"
-          }
-        ]
+        "source": "sale",
+        "limit": 8,
+        "layout": "carousel",
+        "nav_position": "top"
       }
     },
     {
