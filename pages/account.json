@@ -1,0 +1,25 @@
+{
+  "title": "LC черновик: Личный кабинет",
+  "slug": "lc-account-draft",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "title_source": "manual",
+        "title": "Личный кабинет",
+        "lead_source": "none"
+      }
+    },
+    {
+      "widget": "lc-account",
+      "settings": {
+        "art_image": "@media:l-sheetmask",
+        "wishlist_link": {
+          "url": "@page:lc-wishlist-draft"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "title": "LC черновик: Категория",
+  "slug": "lc-category-draft",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-header",
+      "settings": {
+        "menu": "@nav_menu:lc-main",
+        "wishlist_link": {
+          "url": "#"
+        },
+        "cart_link": {
+          "url": "@page:lc-cart-draft"
+        }
+      },
+      "container": {
+        "padding": 0,
+        "padding_tablet": 0,
+        "padding_mobile": 0,
+        "padding_x": 0,
+        "full_width": true
+      }
+    },
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "product_cat",
+        "term_product_cat": "@product_cat:uhod-za-liczom",
+        "title_source": "auto",
+        "lead_source": "auto",
+        "lead": "Очищение, тонеры, сыворотки, кремы и SPF — всё для ежедневного ухода.",
+        "variant": "band"
+      }
+    },
+    {
+      "widget": "lc-categories",
+      "settings": {
+        "show_heading": "",
+        "source": "current",
+        "parent": "@product_cat:uhod-za-liczom",
+        "shape": "card",
+        "orderby": "count",
+        "order": "DESC",
+        "limit": 10,
+        "layout": "grid",
+        "columns": 5,
+        "columns_tablet": 3,
+        "columns_mobile": 2,
+        "scroll_mobile": "",
+        "hover_lift": ""
+      }
+    },
+    {
+      "widget": "lc-catalog",
+      "settings": {
+        "scope": "category",
+        "category_ids": [
+          "@product_cat:uhod-za-liczom"
+        ],
+        "per_page": 12,
+        "filters": [
+          {
+            "type": "category",
+            "label": "Категория",
+            "open": "yes",
+            "limit": 8
+          },
+          {
+            "type": "price",
+            "label": "Цена, Br",
+            "open": "yes"
+          },
+          {
+            "type": "brand",
+            "label": "Бренд",
+            "open": "yes",
+            "limit": 7
+          },
+          {
+            "type": "attribute",
+            "attribute": "pa_obem",
+            "label": "Объём",
+            "open": "",
+            "limit": 7
+          },
+          {
+            "type": "status",
+            "label": "Наличие",
+            "open": ""
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-text",
+      "settings": {
+        "title": "Как выбрать уход для лица",
+        "content": "<p>Базовая корейская рутина — это очищение, тонер, сыворотка, крем и SPF днём. Начните с задачи кожи: для сияния подойдут ниацинамид и экстракт персика, для барьера — керамиды и рис, для восстановления — PDRN.</p><p>Не уверены? Напишите нам в Telegram — косметолог подберёт уход бесплатно.</p>"
+      }
+    }
+  ]
+}

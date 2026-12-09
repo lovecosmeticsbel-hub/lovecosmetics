@@ -1,0 +1,72 @@
+<?php
+/**
+ * REST endpoint for the footer sign-up form: POST lcw/v1/subscribe {email, website}.
+ * `website` is a honeypot (bots fill it, people never see it); one request per address
+ * per minute from the same IP.
+ */
+
+namespace LoveCosmetics\Widgets\Newsletter;
+
+use LoveCosmetics\Widgets\Rest\Search_Controller;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Subscribe_Controller {
+
+	public const ROUTE = '/subscribe';
+	private const RATE_SECONDS = 60;
+
+	public static function register_hooks(): void {
+		add_action( 'rest_api_init', array( self::class, 'register_routes' ) );
+	}
+
+	public static function register_routes(): void {
+		register_rest_route(
+			Search_Controller::NAMESPACE,
+			self::ROUTE,
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( self::class, 'handle' ),
+				'permission_callback' => '__return_true',
+				'args'                => array(
+					'email'   => array( 'type' => 'string', 'required' => true ),
+					'website' => array( 'type' => 'string', 'default' => '' ),
+				),
+			)
+		);
+	}
+
+	public static function url(): string {
+		return rest_url( Search_Controller::NAMESPACE . self::ROUTE );
+	}
+
+	/** @return \WP_REST_Response|\WP_Error */
+	public static function handle( \WP_REST_Request $request ) {
+		if ( ! wp_verify_nonce( (string) $request->get_header( 'x_wp_nonce' ), 'wp_rest' ) ) {
+			return self::error( 'lcw_nonce', 403 );
+		}
+		if ( '' !== trim( (string) $request->get_param( 'website' ) ) ) {
+			return new \WP_REST_Response( array( 'ok' => true ), 200 ); // Honeypot: pretend success.
+		}
+		$email = Subscription::email( (string) $request->get_param( 'email' ) );
+		if ( '' === $email ) {
+			return self::error( 'lcw_email', 400 );
+		}
+		$key = 'lcw_sub_' . md5( $email . '|' . self::ip() );
+		if ( get_transient( $key ) ) {
+			return self::error( 'lcw_rate', 429 );
+		}
+		set_transient( $key, 1, self::RATE_SECONDS );
+		return Subscription::accept( $email )
+			? new \WP_REST_Response( array( 'ok' => true ), 200 )
+			: self::error( 'lcw_mail', 500 );
+	}
+
+	private static function error( string $code, int $status ): \WP_Error {
+		return new \WP_Error( $code, $code, array( 'status' => $status ) );
+	}
+
+	private static function ip(): string {
+		return sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	}
+}

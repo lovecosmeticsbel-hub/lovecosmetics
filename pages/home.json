@@ -1,0 +1,341 @@
+{
+  "title": "Главная",
+  "slug": "lc-home-draft",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-header",
+      "settings": {
+        "menu": "@nav_menu:lc-main",
+        "wishlist_link": {
+          "url": "#"
+        },
+        "cart_link": {
+          "url": "@page:lc-cart-draft"
+        }
+      },
+      "container": {
+        "padding": 0,
+        "padding_tablet": 0,
+        "padding_mobile": 0,
+        "padding_x": 0,
+        "full_width": true
+      }
+    },
+    {
+      "widget": "lc-hero",
+      "settings": {
+        "slides": [
+          {
+            "chip": "Korean skincare",
+            "chip_icon": "korea",
+            "title": "Сияние\nкожи без\nфильтров",
+            "text": "Сыворотки, тонеры и маски из Кореи — подбираем уход под ваш тип кожи.",
+            "btn_text": "Смотреть каталог",
+            "btn_style": "light",
+            "btn_link_type": "product_cat",
+            "btn_link_product_cat": "@product_cat:uhod-za-liczom",
+            "disc_text": "новинка\nPDRN",
+            "disc_link_type": "product",
+            "disc_link_product": "@product:intensivno-uvlazhnyayushhaya-maska-s-pdrn-real-barrier-watery-hyal-serum-mask",
+            "image": "@media:p-hero-serum-cut"
+          }
+        ],
+        "tiles": [
+          {
+            "type": "photo",
+            "label": "Ритуал очищения",
+            "sublabel": "Энзимная пудра с рисом",
+            "rows": "2",
+            "image": "@media:l-cleansing",
+            "image_alt": "Девушка наносит пенку для умывания",
+            "link_type": "product_cat",
+            "link_product_cat": "@product_cat:ochishhenie"
+          },
+          {
+            "type": "promo",
+            "number": "−20%",
+            "text": "на второе средство\nиз серии Anua Peach",
+            "code": "PEACH20",
+            "rows": "1"
+          },
+          {
+            "type": "product",
+            "label": "Маска недели",
+            "rows": "1",
+            "image": "@media:p-mask-aqua",
+            "product": "@product:ultratonkaya-tkanevaya-maska-s-czentelloj-medicube-super-cica-calming-mask"
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-categories",
+      "settings": {
+        "heading_title": "Категории",
+        "heading_more_text": "Весь каталог",
+        "heading_more_link": {
+          "url": "@term_link:product_cat:uhod-za-liczom"
+        },
+        "source": "manual",
+        "items": [
+          {
+            "term": "@product_cat:ochishhenie",
+            "image": "@media:p-cleanser",
+            "tint": "#F6E6E4"
+          },
+          {
+            "term": "@product_cat:tonery-i-essenczii",
+            "name": "Тонеры",
+            "image": "@media:p-toner-pink",
+            "tint": "#F3DCDD"
+          },
+          {
+            "term": "@product_cat:syvorotki-i-ampuly",
+            "name": "Сыворотки",
+            "image": "@media:p-serum-pink",
+            "tint": "#F8ECE6"
+          },
+          {
+            "term": "@product_cat:krema-dlya-licza",
+            "name": "Кремы",
+            "image": "@media:p-cream-tube",
+            "tint": "#EAF0EA"
+          },
+          {
+            "term": "@product_cat:zashhita-ot-solncza",
+            "name": "SPF",
+            "image": "@media:p-sunscreen",
+            "tint": "#FBF0DC"
+          },
+          {
+            "term": "@product_cat:maski",
+            "image": "@media:p-mask-peach",
+            "tint": "#F9E3DA"
+          },
+          {
+            "term": "@product_cat:telo",
+            "image": "@media:p-scrub-jar",
+            "tint": "#F1E5DB"
+          },
+          {
+            "term": "@product_cat:nabory-i-boksy",
+            "name": "Наборы",
+            "image": "@media:p-giftset",
+            "tint": "#F3D3D4"
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-product-collection",
+      "settings": {
+        "heading_title": "Бестселлеры",
+        "heading_alt": "недели",
+        "heading_more_text": "Смотреть все",
+        "heading_more_link": {
+          "url": "@term_link:product_cat:uhod-za-liczom"
+        },
+        "source": "bestsellers",
+        "limit": 8,
+        "layout": "carousel",
+        "nav_position": "top"
+      }
+    },
+    {
+      "widget": "lc-brands",
+      "settings": {
+        "heading_title": "Только оригинальные бренды",
+        "heading_more_text": "Все бренды",
+        "heading_more_link": {
+          "url": "@page:lc-brands-draft"
+        },
+        "source": "all",
+        "orderby": "count",
+        "order": "DESC",
+        "limit": 14,
+        "layout": "marquee"
+      }
+    },
+    {
+      "widget": "lc-deal",
+      "settings": {
+        "source": "daily",
+        "timer": "day"
+      }
+    },
+    {
+      "widget": "lc-product-collection",
+      "settings": {
+        "show_heading": "",
+        "source": "new",
+        "limit": 6,
+        "layout": "carousel",
+        "columns": 3,
+        "columns_tablet": 3,
+        "columns_mobile": 1.6,
+        "show_intro": "yes",
+        "intro_eyebrow": "Декабрь 2026",
+        "intro_title": "Новинки",
+        "intro_text": "Только что приехали из Сеула: PDRN-маски, пэды и зимний SPF. Пробуйте первыми.",
+        "intro_btn_text": "Все новинки",
+        "intro_btn_link": {
+          "url": "@term_link:product_cat:uhod-za-liczom"
+        },
+        "nav_position": "top"
+      }
+    },
+    {
+      "widget": "lc-promotions",
+      "settings": {
+        "heading_title": "Акции",
+        "heading_more_text": "Все акции",
+        "heading_more_link": {
+          "url": "@term_link:product_cat:uhod-za-liczom"
+        },
+        "layout": "grid",
+        "items": [
+          {
+            "eyebrow": "до 31 декабря",
+            "title": "−20% на серию Peach",
+            "text": "На второе средство линейки Anua Peach",
+            "action": "code",
+            "code": "PEACH20",
+            "theme": "marsala",
+            "image": "@media:p-hero-serum-cut",
+            "span_tablet": "1 / -1"
+          },
+          {
+            "eyebrow": "каждую пятницу",
+            "title": "1+1 на тканевые маски",
+            "text": "Вторая маска — в подарок, можно разные",
+            "action": "link",
+            "button_text": "Подробнее",
+            "link_type": "product_cat",
+            "link_product_cat": "@product_cat:maski",
+            "theme": "white",
+            "image": "@media:p-mask-aqua"
+          },
+          {
+            "eyebrow": "при заказе от 80 Br",
+            "title": "Мини-набор в подарок",
+            "text": "4 миниатюры для знакомства с брендами",
+            "action": "link",
+            "button_text": "Подробнее",
+            "link_type": "product_cat",
+            "link_product_cat": "@product_cat:nabory-i-boksy",
+            "theme": "rose",
+            "image": "@media:p-giftset"
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-photo-banners",
+      "settings": {
+        "show_heading": "",
+        "items": [
+          {
+            "image": "@media:l-cleansing",
+            "alt": "Уход за лицом",
+            "word": "лицо",
+            "btn_text": "Уход за лицом",
+            "link_type": "product_cat",
+            "link_product_cat": "@product_cat:uhod-za-liczom"
+          },
+          {
+            "image": "@media:p-mask-peach",
+            "word": "маски",
+            "btn_text": "Все маски",
+            "fit": "contain",
+            "link_type": "product_cat",
+            "link_product_cat": "@product_cat:maski"
+          },
+          {
+            "image": "@media:l-body",
+            "alt": "Уход за телом",
+            "word": "тело",
+            "btn_text": "Уход за телом",
+            "link_type": "product_cat",
+            "link_product_cat": "@product_cat:telo"
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-features",
+      "settings": {
+        "show_heading": "",
+        "layout": "intro",
+        "intro_title": "Честные [ингредиенты] из Кореи",
+        "intro_btn_text": "Все ингредиенты",
+        "intro_link_type": "url",
+        "intro_link": {
+          "url": "@page:blog"
+        },
+        "items": [
+          {
+            "media": "icon",
+            "icon": "peach",
+            "title": "Персик",
+            "text": "Ниацин и экстракт персика выравнивают тон и дарят мягкое сияние",
+            "link_type": "url",
+            "link": {
+              "url": "/?s=персик&post_type=product"
+            }
+          },
+          {
+            "media": "icon",
+            "icon": "rice",
+            "title": "Рис",
+            "text": "Ферментированный рис и керамиды укрепляют защитный барьер",
+            "link_type": "url",
+            "link": {
+              "url": "/?s=рис&post_type=product"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-posts",
+      "settings": {
+        "heading_title": "Журнал о уходе",
+        "heading_more_text": "Все статьи",
+        "heading_more_link": {
+          "url": "@page:blog"
+        },
+        "limit": 3
+      }
+    },
+    {
+      "widget": "lc-features",
+      "settings": {
+        "show_heading": "",
+        "layout": "strip",
+        "items": [
+          {
+            "icon": "truck",
+            "title": "Доставка 1–2 дня",
+            "text": "Бесплатно от 100 Br"
+          },
+          {
+            "icon": "shield",
+            "title": "100% оригинал",
+            "text": "Прямые поставки из Кореи"
+          },
+          {
+            "icon": "gift",
+            "title": "Подарок к заказу",
+            "text": "Миниатюры и пробники"
+          },
+          {
+            "icon": "chat",
+            "title": "Подбор ухода",
+            "text": "Консультация косметолога"
+          }
+        ]
+      }
+    }
+  ]
+}

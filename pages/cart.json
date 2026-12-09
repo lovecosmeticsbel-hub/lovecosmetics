@@ -1,0 +1,57 @@
+{
+  "title": "LC черновик: Корзина",
+  "slug": "lc-cart-draft",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-header",
+      "settings": {
+        "menu": "@nav_menu:lc-main",
+        "wishlist_link": {
+          "url": "#"
+        },
+        "cart_link": {
+          "url": "@page:lc-cart-draft"
+        }
+      },
+      "container": {
+        "padding": 0,
+        "padding_tablet": 0,
+        "padding_mobile": 0,
+        "padding_x": 0,
+        "full_width": true
+      }
+    },
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "title_source": "manual",
+        "title": "Корзина",
+        "lead_source": "none"
+      }
+    },
+    {
+      "widget": "lc-cart",
+      "settings": {
+        "checkout_link": {
+          "url": "@page:lc-checkout-draft"
+        },
+        "shop_link": {
+          "url": "@page:lc-catalog-draft"
+        }
+      }
+    },
+    {
+      "widget": "lc-product-collection",
+      "settings": {
+        "heading_title": "Добавьте",
+        "heading_alt": "к заказу",
+        "heading_more_text": "",
+        "source": "bestsellers",
+        "limit": 8,
+        "layout": "carousel"
+      }
+    }
+  ]
+}

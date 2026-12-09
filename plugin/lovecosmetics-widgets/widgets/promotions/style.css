@@ -1,0 +1,54 @@
+/* LC Promotions — promo tiles from the home "Акции" block. */
+.lc-promos .lc-track__item{display:flex;min-width:0}
+.lc-promos .lc-track--carousel>.lc-track__item{grid-column:auto!important}
+
+.lc-promo{--lc-promo-bg:var(--lc-color-surface);--lc-promo-text-w:56%;position:relative;overflow:hidden;isolation:isolate;flex:1;border-radius:var(--lc-radius-lg);padding:30px;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:var(--lc-promo-bg);color:var(--lc-color-heading)}
+.lc-promo--custom{background:linear-gradient(var(--lc-promo-angle,135deg),var(--lc-promo-bg),var(--lc-promo-bg2,var(--lc-promo-bg)))}
+.lc-promo--marsala{--lc-promo-bg:var(--lc-color-primary);color:#FBE9E8}
+.lc-promo--white{--lc-promo-bg:var(--lc-color-surface)}
+.lc-promo--rose{--lc-promo-bg:#F3D3D4}
+
+.lc-promo .lc-promo__content{display:flex;flex-direction:column;align-items:flex-start;gap:10px;position:relative;z-index:1;max-width:100%}
+.lc-promo--center .lc-promo__content{margin-block:auto}
+.lc-promo--bottom .lc-promo__content{margin-top:auto}
+.lc-promo .lc-promo__eyebrow{font-size:12px;font-weight:var(--lc-fw-strong);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.lc-promo .lc-promo__title{font-family:var(--lc-font-heading);font-weight:400;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.04em;line-height:1.08;max-width:68%;color:inherit}
+.lc-promo .lc-promo__text{font-size:14px;line-height:1.5;max-width:var(--lc-promo-text-w);opacity:.85}
+.lc-promo .lc-promo__action{margin-top:auto;position:relative;z-index:3}
+.lc-promo--bottom .lc-promo__action,.lc-promo--center .lc-promo__action{margin-top:10px}
+.lc-promo .lc-promo__link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:var(--lc-fw-strong);border-bottom:1px solid currentColor;padding-bottom:2px;position:static}
+.lc-promo .lc-promo__link .lc-ico{width:16px;height:16px}
+/* whole tile is clickable through the link (one tab stop, readable name) */
+.lc-promo .lc-promo__link::after{content:"";position:absolute;inset:0;z-index:2}
+.lc-promo .lc-promo__badge{position:absolute;top:20px;right:20px;z-index:2}
+.lc-promo--marsala .lc-code{color:#FBE9E8}
+
+.lc-promo .lc-promo__pic{display:contents}
+.lc-promo .lc-promo__img--corner{position:absolute;right:-24px;bottom:-24px;width:210px;height:210px;object-fit:contain;mix-blend-mode:multiply;transform:rotate(-10deg);transition:transform .5s cubic-bezier(.2,.7,.2,1);z-index:0;pointer-events:none}
+.lc-promo:hover .lc-promo__img--corner{transform:rotate(-4deg) scale(1.06)}
+.lc-promo--marsala .lc-promo__img--corner,.lc-promo--custom .lc-promo__img--corner{mix-blend-mode:normal;filter:drop-shadow(0 20px 30px rgba(0,0,0,.3))}
+.lc-promo .lc-promo__img--cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.lc-promo:hover .lc-promo__img--cover{transform:scale(1.04)}
+.lc-promo--img-cover{color:#fff}
+.lc-promo--img-cover::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(94,37,48,.05),rgba(94,37,48,.55));pointer-events:none}
+
+/* bento: first tile spans two rows */
+.lc-promos--bento .lc-track--grid{grid-template-columns:1.4fr 1fr 1fr;grid-auto-rows:minmax(240px,auto)}
+.lc-promos--bento .lc-track__item:first-child{grid-row:span 2}
+.lc-promos--bento .lc-track__item:first-child .lc-promo__title{font-size:clamp(28px,3.2vw,44px)}
+/* banner: one wide tile per row */
+.lc-promos--banner .lc-track--grid{grid-template-columns:1fr}
+.lc-promos--banner .lc-promo{min-height:360px;padding:48px}
+.lc-promos--banner .lc-promo__title{font-size:var(--lc-fs-h2)}
+.lc-promos--banner .lc-promo__img--corner{width:340px;height:340px;right:24px}
+
+@media (max-width:1024px){
+	.lc-promos--bento .lc-track--grid{grid-template-columns:1fr 1fr}
+	.lc-promos--bento .lc-track__item:first-child{grid-column:1/-1;grid-row:auto}
+}
+@media (max-width:767px){
+	.lc-promo{min-height:240px}
+	.lc-promos--bento .lc-track--grid{grid-template-columns:1fr}
+	.lc-promos--banner .lc-promo{padding:28px 22px}
+	.lc-promos--banner .lc-promo__img--corner{width:200px;height:200px;right:-24px}
+}

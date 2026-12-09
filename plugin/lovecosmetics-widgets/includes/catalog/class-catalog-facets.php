@@ -1,0 +1,149 @@
+<?php
+/**
+ * Filter options for the catalog: the terms present in the widget's base scope with their
+ * product counts, the price range and the availability counts.
+ *
+ * Counts describe the base scope (e.g. "Уход за лицом"), not the visitor's current
+ * selection, so options never disappear while the visitor is choosing.
+ */
+
+namespace LoveCosmetics\Widgets\Catalog;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Catalog_Facets {
+
+	/** @var int[] */
+	private array $ids;
+	private array $base;
+
+	/** @var array<string,int[]> Products per term id, per taxonomy (lazy). */
+	private array $objects = array();
+
+	public function __construct( array $base ) {
+		$this->base = $base;
+		$this->ids  = self::base_ids( $base );
+	}
+
+	public function total(): int {
+		return count( $this->ids );
+	}
+
+	/**
+	 * @return array<int,array{slug:string,name:string,count:int}>
+	 */
+	public function terms( string $taxonomy ): array {
+		if ( ! $this->ids || ! taxonomy_exists( $taxonomy ) ) {
+			return array();
+		}
+		$terms = get_terms( $this->term_args( $taxonomy ) );
+		if ( is_wp_error( $terms ) ) {
+			return array();
+		}
+		$out = array();
+		foreach ( $terms as $term ) {
+			$count = $this->count_for( $term );
+			if ( $count > 0 ) {
+				$out[] = array( 'slug' => $term->slug, 'name' => $term->name, 'count' => $count );
+			}
+		}
+		return $out;
+	}
+
+	/** @return array{0:float,1:float}|null Lowest and highest price in the scope. */
+	public function price_range(): ?array {
+		if ( ! $this->ids ) {
+			return null;
+		}
+		global $wpdb;
+		$in  = implode( ',', $this->ids );
+		$row = $wpdb->get_row( "SELECT MIN(min_price) AS lo, MAX(max_price) AS hi FROM {$wpdb->wc_product_meta_lookup} WHERE product_id IN ({$in})" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery
+		return $row && null !== $row->lo ? array( (float) $row->lo, (float) $row->hi ) : null;
+	}
+
+	public function in_stock_count(): int {
+		if ( ! $this->ids ) {
+			return 0;
+		}
+		global $wpdb;
+		$in = implode( ',', $this->ids );
+		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->wc_product_meta_lookup} WHERE product_id IN ({$in}) AND stock_status <> 'outofstock'" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery
+	}
+
+	public function on_sale_count(): int {
+		return count( array_intersect( $this->ids, array_map( 'intval', wc_get_product_ids_on_sale() ) ) );
+	}
+
+	private function term_args( string $taxonomy ): array {
+		$args = array(
+			'taxonomy'   => $taxonomy,
+			'hide_empty' => true,
+			'orderby'    => 'product_brand' === $taxonomy ? 'name' : 'menu_order',
+		);
+		if ( 'product_cat' === $taxonomy ) {
+			// Inside one category offer its subcategories, otherwise the top level.
+			$cats            = array_values( array_filter( array_map( 'absint', (array) ( $this->base['category'] ?? array() ) ) ) );
+			$args['parent']  = 1 === count( $cats ) ? $cats[0] : 0;
+			$args['exclude'] = array( (int) get_option( 'default_product_cat' ) );
+		}
+		return $args;
+	}
+
+	/** Products of the scope in this term; categories include their subcategories. */
+	private function count_for( \WP_Term $term ): int {
+		$map = $this->objects_by_term( $term->taxonomy );
+		if ( ! is_taxonomy_hierarchical( $term->taxonomy ) ) {
+			return count( $map[ $term->term_id ] ?? array() );
+		}
+		$ids = $map[ $term->term_id ] ?? array();
+		foreach ( (array) get_term_children( $term->term_id, $term->taxonomy ) as $child ) {
+			$ids = array_merge( $ids, $map[ $child ] ?? array() );
+		}
+		return count( array_unique( $ids ) );
+	}
+
+	/** @return array<int,int[]> term_id => product ids of the scope. */
+	private function objects_by_term( string $taxonomy ): array {
+		if ( ! isset( $this->objects[ $taxonomy ] ) ) {
+			global $wpdb;
+			$in   = implode( ',', $this->ids );
+			$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$wpdb->prepare(
+					"SELECT tt.term_id, tr.object_id FROM {$wpdb->term_relationships} tr
+					INNER JOIN {$wpdb->term_taxonomy} tt ON tr.term_taxonomy_id = tt.term_taxonomy_id
+					WHERE tt.taxonomy = %s AND tr.object_id IN ({$in})", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					$taxonomy
+				)
+			);
+			$map = array();
+			foreach ( $rows as $row ) {
+				$map[ (int) $row->term_id ][] = (int) $row->object_id;
+			}
+			$this->objects[ $taxonomy ] = $map;
+		}
+		return $this->objects[ $taxonomy ];
+	}
+
+	/** @return int[] All product ids of the base scope (cached per request). */
+	private static function base_ids( array $base ): array {
+		$args = Catalog_Query::base_args( $base );
+		if ( null === $args ) {
+			return array();
+		}
+		$key   = 'lc_facets_' . md5( wp_json_encode( $args ) );
+		$found = wp_cache_get( $key, 'lcw' );
+		if ( false === $found ) {
+			$found = array_map(
+				'intval',
+				get_posts(
+					array_merge(
+						$args,
+						array( 'fields' => 'ids', 'posts_per_page' => -1, 'no_found_rows' => true, 'suppress_filters' => false )
+					)
+				)
+			);
+			wp_cache_set( $key, $found, 'lcw', MINUTE_IN_SECONDS );
+		}
+		return $found;
+	}
+}

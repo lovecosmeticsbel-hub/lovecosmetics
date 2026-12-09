@@ -1,0 +1,41 @@
+/* LC Posts — journal cards from the home page. */
+.lc-posts .lc-track{--lc-gap:20px}
+.lc-posts .lc-track__item{min-width:0}
+.lc-posts .lc-post__link{display:block;color:var(--lc-color-heading)}
+.lc-posts .lc-post__img{aspect-ratio:16/11;border-radius:var(--lc-radius-md);overflow:hidden;background:var(--lc-color-surface-soft)}
+.lc-posts .lc-post__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.lc-posts .lc-post__link:is(:hover,:focus-visible) .lc-post__img img{transform:scale(1.05)}
+.lc-posts .lc-post__meta{font-size:12px;color:var(--lc-color-text-muted);margin-top:14px;letter-spacing:.04em}
+.lc-posts .lc-post__title{font-family:var(--lc-font-heading);font-weight:400;font-size:20px;letter-spacing:-.03em;margin-top:6px;line-height:1.25;transition:color .25s}
+.lc-posts .lc-post__link:is(:hover,:focus-visible) .lc-post__title{color:var(--lc-color-primary)}
+.lc-posts .lc-post__excerpt{font-size:14px;color:var(--lc-color-text-muted);margin-top:8px;line-height:1.6}
+
+/* category chips and pagination (journal page) */
+.lc-posts .lc-posts__cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.lc-posts .lc-pagination{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:48px}
+.lc-posts .lc-pagination :is(a,span){min-width:44px;height:44px;padding:0 6px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--lc-color-heading);border:1px solid var(--lc-color-border-strong);background:var(--lc-color-surface);transition:border-color .25s,color .25s,background-color .25s,transform .25s}
+.lc-posts .lc-pagination a:is(:hover,:focus-visible){border-color:var(--lc-color-primary);color:var(--lc-color-primary);transform:translateY(-2px)}
+.lc-posts .lc-pagination [aria-current]{background:var(--lc-color-primary);border-color:var(--lc-color-primary);color:#fff}
+.lc-posts .lc-pagination .dots{border-color:transparent;background:none}
+.lc-posts .lc-pagination .lc-ico{width:18px;height:18px}
+
+/* large first post (journal page) */
+.lc-posts .lc-posts__featured{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;margin-bottom:56px}
+.lc-posts .lc-posts__f-img{display:block;border-radius:var(--lc-radius-lg);overflow:hidden;min-height:440px;background:var(--lc-color-surface-soft)}
+.lc-posts .lc-posts__f-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.lc-posts .lc-posts__featured:hover .lc-posts__f-img img{transform:scale(1.04)}
+.lc-posts .lc-posts__f-card{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:16px;padding:36px;border-radius:var(--lc-radius-lg);background:var(--lc-color-primary);color:#FBE9E8;transition:background-color .3s}
+.lc-posts .lc-posts__f-card:is(:hover,:focus-visible){background:var(--lc-color-heading)}
+.lc-posts .lc-posts__f-card .lc-chip{border-color:rgba(255,255,255,.35)}
+.lc-posts .lc-posts__f-title{color:#FBE9E8}
+.lc-posts .lc-posts__f-lead{font-size:15px;line-height:1.6;opacity:.85;max-width:44ch}
+.lc-posts .lc-posts__f-card .lc-btn{margin-top:8px}
+@media (max-width:1024px){
+	.lc-posts .lc-posts__featured{grid-template-columns:1fr}
+	.lc-posts .lc-posts__f-img{min-height:0;aspect-ratio:16/9}
+	.lc-posts .lc-posts__f-card{padding:28px}
+}
+
+@media (min-width:768px) and (max-width:1024px){
+	.lc-posts--trim .lc-track--grid>.lc-track__item:last-child:nth-child(odd){display:none}
+}

@@ -1,0 +1,111 @@
+{
+  "title": "LC черновик: О нас",
+  "slug": "lc-about-draft",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "title_source": "manual",
+        "title": "Мы любим кожу, а не фильтры",
+        "lead_source": "none",
+        "variant": "band"
+      }
+    },
+    {
+      "widget": "lc-split",
+      "settings": {
+        "image": "@media:l-store",
+        "image_alt": "Шоурум LoveCosmetics",
+        "photo_side": "left",
+        "panel": "white",
+        "title": "С 2019 года привозим корейский уход в Беларусь",
+        "text": "<p>LoveCosmetics начался с маленького Instagram-магазина и любви к корейскому уходу. Сегодня это шоурум в Гродно, 12 брендов и более 30&nbsp;000 довольных покупателей.</p><p>Мы тестируем каждое средство сами и рассказываем о нём честно — без маркетинговых обещаний.</p>",
+        "chips": [],
+        "btn_text": ""
+      }
+    },
+    {
+      "widget": "lc-stats",
+      "settings": {
+        "show_heading": "",
+        "items": [
+          {
+            "value": "30k+",
+            "label": "покупателей"
+          },
+          {
+            "value": "12",
+            "label": "корейских брендов"
+          },
+          {
+            "value": "400+",
+            "label": "средств в каталоге"
+          },
+          {
+            "value": "4.9",
+            "label": "средняя оценка"
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-features",
+      "settings": {
+        "heading_title": "Наши принципы",
+        "layout": "cards",
+        "columns": 3,
+        "items": [
+          {
+            "media": "icon",
+            "icon": "leaf",
+            "title": "Честный состав",
+            "text": "Объясняем каждый ингредиент простыми словами"
+          },
+          {
+            "media": "icon",
+            "icon": "shield",
+            "title": "Только оригинал",
+            "text": "Прямые контракты с дистрибьюторами"
+          },
+          {
+            "media": "icon",
+            "icon": "chat",
+            "title": "Подбор ухода",
+            "text": "Бесплатные консультации косметолога"
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-features",
+      "settings": {
+        "show_heading": "",
+        "layout": "strip",
+        "items": [
+          {
+            "icon": "truck",
+            "title": "Доставка 1–2 дня",
+            "text": "Бесплатно от 100 Br"
+          },
+          {
+            "icon": "shield",
+            "title": "100% оригинал",
+            "text": "Прямые поставки из Кореи"
+          },
+          {
+            "icon": "gift",
+            "title": "Подарок к заказу",
+            "text": "Миниатюры и пробники"
+          },
+          {
+            "icon": "chat",
+            "title": "Подбор ухода",
+            "text": "Консультация косметолога"
+          }
+        ]
+      }
+    }
+  ]
+}

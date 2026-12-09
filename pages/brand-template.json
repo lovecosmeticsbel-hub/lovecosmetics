@@ -1,0 +1,109 @@
+{
+  "title": "LC шаблон: Бренд",
+  "slug": "lc-brand-template",
+  "status": "private",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "auto",
+        "show_title": ""
+      }
+    },
+    {
+      "widget": "lc-hero",
+      "settings": {
+        "term_source": "auto",
+        "aria_label": "О бренде",
+        "slides": [
+          {
+            "chip": "",
+            "chip_icon": "",
+            "title": "",
+            "text": "",
+            "btn_text": "{count}",
+            "btn_style": "light",
+            "btn_link_type": "url",
+            "btn_link": {
+              "url": "#products"
+            }
+          }
+        ],
+        "tiles": [
+          {
+            "type": "photo",
+            "label": "Хиты бренда",
+            "sublabel": "Самые популярные средства",
+            "rows": "2",
+            "image": "@media:l-texture",
+            "image_alt": "Текстуры средств",
+            "link_type": "url",
+            "link": {
+              "url": "#products"
+            }
+          }
+        ],
+        "grid_cols": "1.3fr 1fr",
+        "grid_cols_tablet": "1fr 1fr",
+        "grid_cols_mobile": "1fr",
+        "row_h": {
+          "unit": "px",
+          "size": 190
+        },
+        "main_img_size": {
+          "unit": "px",
+          "size": 250
+        },
+        "main_img_size_mobile": {
+          "unit": "px",
+          "size": 200
+        }
+      }
+    },
+    {
+      "widget": "lc-catalog",
+      "settings": {
+        "_element_id": "products",
+        "show_heading": "yes",
+        "heading_title": "Средства {term}",
+        "scope": "auto",
+        "per_page": 12,
+        "filters": [
+          {
+            "type": "category",
+            "label": "Категория",
+            "open": "yes",
+            "limit": 8
+          },
+          {
+            "type": "price",
+            "label": "Цена, Br",
+            "open": "yes"
+          },
+          {
+            "type": "status",
+            "label": "Наличие",
+            "open": ""
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-brands",
+      "settings": {
+        "show_heading": "yes",
+        "heading_title": "Другие бренды",
+        "heading_more_text": "Все бренды",
+        "heading_more_link": {
+          "url": "@page:lc-brands-draft"
+        },
+        "heading_more_style": "link",
+        "source": "all",
+        "orderby": "count",
+        "order": "DESC",
+        "limit": 16,
+        "layout": "marquee"
+      }
+    }
+  ]
+}

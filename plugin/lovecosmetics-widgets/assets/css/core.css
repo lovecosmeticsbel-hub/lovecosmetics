@@ -1,0 +1,167 @@
+/* LoveCosmetics core: scoped base, typography, buttons, section head, carousel.
+   Every rule is scoped to .lc (the root class of each widget) so theme styles
+   do not leak in and ours do not leak out. Values come from --lc-* tokens. */
+
+.lc{font-family:var(--lc-font-body);font-size:var(--lc-fs-body);font-weight:var(--lc-fw-body);line-height:var(--lc-lh-body);letter-spacing:var(--lc-ls-body);color:var(--lc-color-text);-webkit-font-smoothing:antialiased}
+.lc,.lc *,.lc *::before,.lc *::after{box-sizing:border-box}
+.lc :is(h1,h2,h3,h4,h5,h6,p,ul,ol,li,figure,blockquote,dl,dd){margin:0;padding:0}
+.lc :is(ul,ol){list-style:none}
+.lc :is(h1,h2,h3,h4,h5,h6){font-weight:inherit;line-height:var(--lc-lh-heading);color:inherit;text-transform:none}
+.lc img{display:block;max-width:100%;height:auto;border:0;box-shadow:none}
+.lc svg{display:block}
+.lc a{color:inherit;text-decoration:none;box-shadow:none}
+.lc button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-transform:none;letter-spacing:inherit;min-height:0;line-height:inherit;box-shadow:none}
+.lc{--lc-focus-ring:0 0 0 3px color-mix(in srgb,var(--lc-color-primary) 20%,transparent)}
+.lc :focus{outline:none}
+.lc :focus-visible{outline:none;box-shadow:var(--lc-focus-ring)}
+.lc [hidden]{display:none!important}
+
+.lc-visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* headings */
+.lc .lc-h1,.lc .lc-h2,.lc .lc-h3{font-family:var(--lc-font-heading);font-weight:var(--lc-fw-heading);letter-spacing:var(--lc-ls-heading);color:var(--lc-color-heading);line-height:var(--lc-lh-heading)}
+.lc .lc-h1{font-size:var(--lc-fs-h1)}
+.lc .lc-h2{font-size:var(--lc-fs-h2)}
+.lc .lc-h3{font-size:var(--lc-fs-h3)}
+.lc .lc-h2 .lc-alt{color:color-mix(in srgb,var(--lc-color-heading) 30%,var(--lc-color-bg))}
+
+/* icons */
+.lc .lc-ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* buttons */
+.lc .lc-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:var(--lc-btn-radius);padding:var(--lc-btn-pad-y) var(--lc-btn-pad-x);font-family:var(--lc-font-button);font-size:var(--lc-btn-fs);font-weight:var(--lc-fw-button);text-transform:var(--lc-btn-transform);line-height:1.2;white-space:nowrap;transition:background-color .25s,color .25s,box-shadow .25s,transform .25s}
+.lc .lc-btn:active{transform:scale(.98)}
+.lc .lc-btn--primary{background:var(--lc-btn-bg);color:var(--lc-btn-text)}
+.lc .lc-btn--primary:hover,.lc .lc-btn--primary:focus-visible{background:var(--lc-btn-hover-bg);color:var(--lc-btn-hover-text);box-shadow:var(--lc-shadow-2)}
+.lc .lc-btn--secondary{background:var(--lc-btn2-bg);color:var(--lc-btn2-text)}
+.lc .lc-btn--secondary:hover,.lc .lc-btn--secondary:focus-visible{background:var(--lc-btn2-hover-bg)}
+.lc .lc-btn--outline{border:1px solid var(--lc-color-primary);color:var(--lc-color-primary)}
+.lc .lc-btn--outline:hover,.lc .lc-btn--outline:focus-visible{background:var(--lc-color-primary);color:#fff}
+.lc .lc-btn--light{background:var(--lc-color-bg);color:var(--lc-color-heading)}
+.lc .lc-btn--light:hover,.lc .lc-btn--light:focus-visible{background:var(--lc-color-surface)}
+.lc .lc-btn--white{background:var(--lc-color-surface);color:var(--lc-color-heading);padding:11px 24px;font-weight:500;font-size:14px}
+.lc .lc-btn--white:hover,.lc .lc-btn--white:focus-visible{background:var(--lc-color-heading);color:#fff}
+.lc .lc-btn--link{padding:0 0 2px;border-radius:0;border-bottom:1px solid currentColor;color:var(--lc-color-primary);font-weight:500;font-size:14px}
+.lc .lc-btn .lc-ico{width:18px;height:18px}
+
+/* promo code (copy to clipboard) */
+.lc .lc-code{display:inline-flex;align-items:center;gap:8px;border:1.5px dashed currentColor;border-radius:var(--lc-radius-sm);padding:8px 16px;font-family:var(--lc-font-heading);font-size:14px;line-height:1.3;color:var(--lc-color-primary);background:transparent;transition:background-color .25s}
+.lc .lc-code:hover,.lc .lc-code:focus-visible{background:rgba(255,255,255,.5)}
+.lc .lc-code[data-copied]::after{content:attr(data-copied);font-family:var(--lc-font-body);font-size:12px;opacity:.8}
+
+/* chip */
+.lc .lc-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 14px;font-size:12px;line-height:1.3;color:inherit}
+.lc a.lc-chip,.lc button.lc-chip{transition:background-color .25s,border-color .25s,color .25s}
+.lc .lc-chip--soft{border-color:var(--lc-color-border-strong);background:var(--lc-color-surface);color:var(--lc-color-heading);font-size:13px;padding:8px 14px}
+.lc a.lc-chip--soft:hover,.lc button.lc-chip--soft:hover{border-color:var(--lc-color-primary);color:var(--lc-color-primary)}
+.lc .lc-chip--soft.is-active,.lc .lc-chip--soft[aria-pressed="true"]{background:var(--lc-color-primary);border-color:var(--lc-color-primary);color:#fff}
+.lc :is(a,button).lc-chip--soft:is(.is-active,[aria-pressed="true"]):hover{background:var(--lc-color-heading);border-color:var(--lc-color-heading);color:#fff}
+.lc .lc-chip__ico{width:22px;height:22px;object-fit:contain;flex-shrink:0;margin:-4px 0 -4px -6px}
+
+/* tags / badges */
+.lc .lc-tag{display:inline-block;padding:5px 10px;font-size:10.5px;font-weight:var(--lc-fw-strong);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;line-height:1.3;background:var(--lc-color-accent);color:var(--lc-color-heading)}
+.lc .lc-tag--sale{background:var(--lc-color-primary);color:#fff;font-family:var(--lc-font-heading);font-weight:400;letter-spacing:0;font-size:12px}
+.lc .lc-tag--new{background:var(--lc-color-primary);color:#fff}
+.lc .lc-tag--featured{background:var(--lc-color-surface);color:var(--lc-color-primary);border:1px solid var(--lc-color-border-strong)}
+.lc .lc-tag--oos{background:var(--lc-color-surface);color:var(--lc-color-text-muted)}
+
+/* section head */
+.lc .lc-sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:36px}
+.lc .lc-sec-head__text{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lc .lc-sec-head__sub{color:var(--lc-color-text-muted);max-width:560px}
+.lc .lc-sec-head__more{flex-shrink:0;white-space:nowrap}
+
+/* carousel: native scroll-snap, JS only adds arrows/progress/autoplay */
+.lc .lc-track{--lc-cols:4;--lc-gap:var(--lc-grid-gap);display:grid;gap:var(--lc-gap)}
+.lc .lc-track--grid{grid-template-columns:repeat(var(--lc-cols),minmax(0,1fr))}
+.lc .lc-track--carousel{grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--lc-cols) - 1) * var(--lc-gap)) / var(--lc-cols));overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 24px;margin:-6px -2px 0}
+.lc .lc-track--carousel::-webkit-scrollbar{display:none}
+.lc .lc-track--carousel>*{scroll-snap-align:start}
+.lc .lc-track--scroll-mobile>*{min-width:0}
+@media (max-width:1024px){
+	.lc .lc-track--scroll-mobile{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--lc-cols) - 1) * var(--lc-gap)) / var(--lc-cols));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+	.lc .lc-track--scroll-mobile::-webkit-scrollbar{display:none}
+	.lc .lc-track--scroll-mobile>*{scroll-snap-align:start}
+}
+.lc .lc-nav{display:flex;align-items:center;gap:24px;margin-top:6px}
+.lc .lc-nav--top{margin:0 0 20px;justify-content:flex-end}
+@media (max-width:767px){.lc .lc-nav--top{display:none}}
+.lc .lc-progress{flex:1;max-width:360px;height:3px;background:var(--lc-color-border);border-radius:3px;overflow:hidden}
+.lc .lc-progress i{display:block;height:3px;width:var(--lc-progress-size,30%);background:var(--lc-color-primary);border-radius:3px;transform:translateX(var(--lc-progress-x,0));transition:transform .3s}
+.lc .lc-dots{display:flex;gap:8px;flex:1}
+.lc .lc-dots button{width:8px;height:8px;border-radius:50%;background:var(--lc-color-border-strong)}
+.lc .lc-dots button[aria-current="true"]{background:var(--lc-color-primary);width:22px;border-radius:4px}
+.lc .lc-arrows{display:flex;gap:10px;margin-left:auto}
+.lc .lc-arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--lc-color-border-strong);display:flex;align-items:center;justify-content:center;color:var(--lc-color-primary);transition:background-color .25s,color .25s,border-color .25s}
+.lc .lc-arrows button:hover:not(:disabled),.lc .lc-arrows button:focus-visible{background:var(--lc-color-primary);border-color:var(--lc-color-primary);color:#fff}
+.lc .lc-arrows button:disabled{opacity:.35;cursor:default}
+
+@media (max-width:767px){
+	.lc .lc-sec-head{margin-bottom:24px;flex-wrap:wrap}
+	.lc .lc-arrows{display:none}
+	.lc .lc-progress{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+	.lc *,.lc *::before,.lc *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* editor-only empty state shared by all widgets */
+.lc.lc-empty{padding:24px;border:1px dashed var(--lc-color-border-strong);border-radius:var(--lc-radius-sm);color:var(--lc-color-text-muted);text-align:center}
+
+/* rating stars: --lc-rating 0..5 fills the row */
+.lc .lc-stars{--lc-rating:0;position:relative;display:inline-block;width:82px;height:14px;background:linear-gradient(90deg,var(--lc-rev-accent,var(--lc-color-primary)) calc(var(--lc-rating) / 5 * 100%),var(--lc-color-border-strong) 0);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'/%3E%3C/svg%3E") 0 0/16.4px 14px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'/%3E%3C/svg%3E") 0 0/16.4px 14px repeat-x}
+
+/* quantity stepper (product page, cart) */
+.lc .lc-qty{display:inline-flex;align-items:center;border:1px solid var(--lc-color-border-strong);border-radius:999px;background:var(--lc-color-surface)}
+.lc .lc-qty button{width:40px;height:50px;font-size:18px;color:var(--lc-color-primary)}
+.lc .lc-qty input{width:40px;min-height:0;height:auto;padding:0;text-align:center;border:0;background:transparent;font:inherit;font-weight:600;color:var(--lc-color-heading);-moz-appearance:textfield;box-shadow:none}
+.lc .lc-qty input::-webkit-inner-spin-button,.lc .lc-qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
+/* forms: fields, inputs, checkboxes — one look for every LC form (contacts, footer, account) */
+.lc .lc-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lc .lc-field label,.lc .lc-label{font-size:13px;font-weight:600;color:var(--lc-color-heading)}
+.lc .lc-input,.lc .lc-select,.lc .lc-textarea{width:100%;min-height:0;margin:0;background:var(--lc-color-surface);border:1px solid var(--lc-color-border-strong);border-radius:var(--lc-radius-sm);padding:13px 16px;font:inherit;font-size:15px;line-height:1.4;color:var(--lc-color-heading);box-shadow:none;transition:border-color .25s,box-shadow .25s,background-color .25s}
+.lc .lc-input::placeholder,.lc .lc-textarea::placeholder{color:var(--lc-color-text-muted);opacity:.8}
+.lc .lc-input:hover,.lc .lc-select:hover,.lc .lc-textarea:hover{border-color:var(--lc-color-secondary)}
+.lc .lc-input:focus,.lc .lc-select:focus,.lc .lc-textarea:focus{outline:none;border-color:var(--lc-color-primary);box-shadow:var(--lc-focus-ring)}
+.lc .lc-input[aria-invalid="true"],.lc .lc-textarea[aria-invalid="true"]{border-color:var(--lc-color-error)}
+.lc .lc-textarea{min-height:120px;resize:vertical}
+.lc .lc-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238A3A44' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.lc .lc-field__err{font-size:12px;color:var(--lc-color-error)}
+.lc .lc-field__hint{font-size:12px;color:var(--lc-color-text-muted)}
+.lc .lc-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lc .lc-form-grid .lc-field--full{grid-column:1/-1}
+.lc .lc-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.lc .lc-check input{appearance:none;flex-shrink:0;width:20px;height:20px;margin:1px 0 0;border:1.5px solid var(--lc-color-border-strong);border-radius:6px;background:var(--lc-color-surface);display:grid;place-content:center;cursor:pointer;transition:background-color .25s,border-color .25s,box-shadow .25s}
+.lc .lc-check input[type=radio]{border-radius:50%}
+.lc .lc-check:hover input{border-color:var(--lc-color-secondary)}
+.lc .lc-check input:checked{background:var(--lc-color-primary);border-color:var(--lc-color-primary)}
+.lc .lc-check input:checked::after{content:"";width:8px;height:8px;border-radius:2px;background:#fff}
+.lc .lc-check input[type=radio]:checked::after{border-radius:50%}
+.lc .lc-check input:focus-visible{box-shadow:var(--lc-focus-ring)}
+
+/* panel and notices */
+.lc .lc-panel{background:var(--lc-color-surface);border-radius:var(--lc-radius-lg);padding:30px}
+.lc .lc-notice{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:var(--lc-radius-sm);background:var(--lc-color-surface-soft);color:var(--lc-color-heading);font-size:14px;line-height:1.5}
+.lc .lc-notice--ok{background:color-mix(in srgb,var(--lc-color-accent) 55%,var(--lc-color-surface));color:var(--lc-color-primary)}
+.lc .lc-notice--err{background:color-mix(in srgb,var(--lc-color-error) 9%,var(--lc-color-surface));color:var(--lc-color-error)}
+
+@media (max-width:767px){
+	.lc .lc-form-grid{grid-template-columns:1fr}
+	.lc .lc-panel{padding:24px 20px}
+}
+
+/* every text field inside a widget: soft hover, marsala focus ring (low specificity, widgets may refine) */
+.lc :where(input:is([type=text],[type=email],[type=search],[type=tel],[type=number],[type=password],[type=url],[type=date]),textarea,select){transition:border-color .25s,box-shadow .25s,background-color .25s}
+.lc :where(input:is([type=text],[type=email],[type=search],[type=tel],[type=number],[type=password],[type=url],[type=date]),textarea,select):hover{border-color:var(--lc-color-secondary)}
+.lc :where(input:is([type=text],[type=email],[type=search],[type=tel],[type=number],[type=password],[type=url],[type=date]),textarea,select):focus{outline:none;border-color:var(--lc-color-primary);box-shadow:var(--lc-focus-ring)}
+.lc .lc-qty{transition:border-color .25s,box-shadow .25s}
+.lc .lc-qty:hover{border-color:var(--lc-color-secondary)}
+.lc .lc-qty:focus-within{border-color:var(--lc-color-primary);box-shadow:var(--lc-focus-ring)}
+.lc .lc-qty input:focus,.lc .lc-qty input:hover{box-shadow:none;border:0}
+.lc .lc-qty button{border-radius:999px;transition:background-color .25s,color .25s}
+.lc .lc-qty button:hover:not(:disabled){background:var(--lc-color-surface-soft);color:var(--lc-color-heading)}
+.lc .lc-qty button:focus-visible{box-shadow:none;background:var(--lc-color-surface-soft)}
+
+/* A section whose widget printed nothing (e.g. a category without a description) takes no room in the rhythm. */
+body:not(.elementor-editor-active) .elementor > .e-con.e-parent:not(:has(.elementor-widget)){display:none}

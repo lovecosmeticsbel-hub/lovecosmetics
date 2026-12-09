@@ -1,0 +1,28 @@
+{
+  "title": "LC Хедер сайта",
+  "slug": "lc-site-header",
+  "status": "publish",
+  "post_type": "elementor_library",
+  "template_type": "container",
+  "sections": [
+    {
+      "widget": "lc-header",
+      "settings": {
+        "menu": "@nav_menu:lc-main",
+        "search_page": {
+          "url": "@page:lc-search-draft"
+        },
+        "wishlist_link": {
+          "url": "@page:lc-wishlist-draft"
+        }
+      },
+      "container": {
+        "padding": 0,
+        "padding_tablet": 0,
+        "padding_mobile": 0,
+        "padding_x": 0,
+        "full_width": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+/* LC Фото + текст — photo card + text panel (content pages). */
+.lc-split{--lc-split-gap:var(--lc-grid-gap);--lc-split-photo:minmax(0,1fr);display:grid;grid-template-columns:var(--lc-split-photo) minmax(0,1fr);gap:var(--lc-split-gap);align-items:stretch}
+.lc-split.lc-split--photo-right{grid-template-columns:minmax(0,1fr) var(--lc-split-photo)}
+.lc-split.lc-split--photo-right .lc-split__photo{order:2}
+.lc-split.lc-split--no-photo{grid-template-columns:1fr}
+.lc-split .lc-split__photo{border-radius:var(--lc-radius-lg);overflow:hidden;min-height:420px;position:relative;background:var(--lc-color-surface-soft)}
+.lc-split .lc-split__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lc-split .lc-split__panel{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:48px;border-radius:var(--lc-radius-lg);background:var(--lc-color-surface)}
+.lc-split .lc-split__panel--blush{background:color-mix(in srgb,var(--lc-color-accent) 80%,var(--lc-color-surface))}
+.lc-split .lc-split__title{width:100%}
+.lc-split .lc-split__text{margin-top:18px;color:var(--lc-color-text-muted);line-height:1.7;width:100%}
+.lc-split .lc-split__text p+p{margin-top:12px}
+.lc-split .lc-split__text a{color:var(--lc-color-primary);border-bottom:1px solid currentColor;transition:color .25s}
+.lc-split .lc-split__text a:hover{color:var(--lc-color-heading)}
+.lc-split .lc-split__chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.lc-split .lc-split__btn{margin-top:22px}
+
+@media (max-width:767px){
+	.lc-split,.lc-split.lc-split--photo-right{grid-template-columns:1fr}
+	.lc-split.lc-split--photo-right .lc-split__photo{order:0}
+	.lc-split .lc-split__photo{min-height:260px}
+	.lc-split .lc-split__panel{padding:30px 24px}
+}
+.lc-split .lc-split__chips a.lc-chip--soft:not(.is-active):is(:hover,:focus-visible){background:var(--lc-color-surface-soft)}
+.lc-split .lc-split__chips a.lc-chip--soft.is-active:is(:hover,:focus-visible){color:#fff;background:var(--lc-color-heading);border-color:var(--lc-color-heading)}

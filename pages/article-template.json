@@ -1,0 +1,38 @@
+{
+  "title": "LC шаблон: Статья блога",
+  "slug": "lc-article-template",
+  "status": "private",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "show_title": "",
+        "lead_source": "none",
+        "parent_text": "Блог",
+        "parent_link": {
+          "url": "@page:blog"
+        }
+      }
+    },
+    {
+      "widget": "lc-article",
+      "settings": {}
+    },
+    {
+      "widget": "lc-posts",
+      "settings": {
+        "heading_title": "Читайте также",
+        "heading_more_text": "Все статьи",
+        "heading_more_link": {
+          "url": "@page:blog"
+        },
+        "source": "latest",
+        "limit": 3,
+        "skip_current": "yes",
+        "layout": "grid",
+        "trim_tablet": "yes"
+      }
+    }
+  ]
+}

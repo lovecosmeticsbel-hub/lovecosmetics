@@ -1,0 +1,105 @@
+/* LC Хедер */
+.lc.lc-hdr{--lc-hdr-max:1400px;--lc-hdr-pad:20px;--lc-hdr-bg:color-mix(in srgb,var(--lc-color-bg) 88%,transparent);--lc-hdr-active:var(--lc-color-surface);position:relative;z-index:40}
+/* the Elementor container holding a sticky header sticks to the top of the window */
+.e-con:has(> .elementor-widget-lc-header .lc-hdr--sticky),.e-con:has(> .e-con-inner > .elementor-widget-lc-header .lc-hdr--sticky){position:sticky;top:var(--lc-hdr-top,0px);z-index:50}
+/* the site-wide header (Site_Header, printed after <body>) sticks as a whole */
+.lc-site-header:has(.lc-hdr--sticky){position:sticky;top:var(--lc-hdr-top,0px);z-index:50}
+@media (min-width:601px){ .admin-bar{--lc-hdr-top:var(--wp-admin--admin-bar--height,0px)} }
+
+.lc .lc-hdr__ann{margin:0;width:100%;background:var(--lc-color-accent);color:var(--lc-color-heading);font-size:12px;text-align:center;padding:9px 16px}
+.lc .lc-hdr__ann a:hover{text-decoration:underline}
+.lc .lc-hdr__in{width:100%;max-width:var(--lc-hdr-max);margin:0 auto;padding-left:var(--lc-hdr-pad);padding-right:var(--lc-hdr-pad);box-sizing:border-box}
+.lc .lc-hdr__bar .lc-hdr__in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;padding-top:12px;padding-bottom:12px}
+.lc .lc-hdr__bar{background:var(--lc-hdr-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.lc .lc-hdr__logo{display:flex;align-items:center;gap:10px;flex-shrink:0;font-family:var(--lc-font-heading);font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--lc-color-primary)}
+.lc .lc-hdr__logo img{height:40px;width:auto}
+
+.lc .lc-hdr__nav ul{display:flex;gap:4px;font-size:14px}
+.lc .lc-hdr__nav li{position:relative}
+.lc .lc-hdr__nav a{display:block;padding:9px 16px;border-radius:999px;color:var(--lc-color-heading);transition:background-color .2s}
+.lc .lc-hdr__nav a:hover,.lc .lc-hdr__nav :is(.current-menu-item,.current-menu-ancestor) > a{background:var(--lc-hdr-active)}
+.lc .lc-hdr__nav .sub-menu{position:absolute;left:0;top:100%;display:none;flex-direction:column;gap:0;min-width:220px;padding:8px;background:var(--lc-color-surface);border-radius:var(--lc-radius-md);box-shadow:var(--lc-shadow-2);z-index:5}
+.lc .lc-hdr__nav .sub-menu a{border-radius:var(--lc-radius-sm);padding:9px 12px}
+.lc .lc-hdr__nav .sub-menu a:hover{background:var(--lc-color-surface-soft)}
+.lc .lc-hdr__nav li:is(:hover,:focus-within) > .sub-menu{display:flex}
+.lc .lc-hdr__nav .menu-item-has-children > a::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+
+.lc .lc-hdr__actions{display:flex;align-items:center;gap:6px;color:var(--lc-color-heading);font-size:14px}
+.lc .lc-hdr__icon{position:relative;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--lc-color-heading);transition:background-color .2s}
+.lc .lc-hdr__icon:hover,.lc .lc-hdr__icon[aria-expanded="true"]{background:var(--lc-hdr-active)}
+.lc .lc-hdr__burger{display:none}
+.lc .lc-hdr__cart{display:inline-flex;align-items:center;gap:6px;margin-left:6px;padding:9px 16px;border-radius:999px;background:var(--lc-color-primary);color:#fff;font-weight:500;white-space:nowrap;transition:background-color .2s}
+.lc .lc-hdr__cart:hover{background:var(--lc-color-heading);color:#fff}
+.lc .lc-hdr__cart-ico{display:none;width:20px;height:20px}
+
+/* search */
+.lc .lc-hdr__search{position:absolute;left:0;right:0;top:100%;padding:18px 0 24px;background:var(--lc-color-bg);border-bottom:1px solid var(--lc-color-border);box-shadow:0 20px 30px -20px rgba(94,37,48,.15)}
+.lc .lc-hdr__search form{display:flex;gap:10px}
+.lc .lc-hdr__search input[type=search]{flex:1;min-width:0;height:48px;padding:0 18px;border:1px solid var(--lc-color-border-strong);border-radius:999px;background:var(--lc-color-surface);font:inherit;color:var(--lc-color-heading);box-shadow:none}
+.lc .lc-hdr__hints{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--lc-color-text-muted)}
+.lc .lc-hdr__hints .lc-chip{border-color:var(--lc-color-border-strong);color:var(--lc-color-heading)}
+.lc .lc-hdr__hints .lc-chip:hover{border-color:var(--lc-color-primary)}
+
+/* drawers */
+.lc .lc-hdr__drawer{position:fixed;inset:0;z-index:100000}
+.admin-bar .lc .lc-hdr__drawer{top:var(--wp-admin--admin-bar--height,0px)}
+.lc .lc-hdr__scrim{position:absolute;inset:0;background:rgba(60,20,28,.35);opacity:0;transition:opacity .3s}
+.lc .lc-hdr__panel{position:absolute;top:0;bottom:0;width:min(420px,92vw);display:flex;flex-direction:column;background:var(--lc-color-bg);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:auto}
+.lc .lc-hdr__drawer--left .lc-hdr__panel{left:0;transform:translateX(-100%);border-radius:0 var(--lc-radius-lg) var(--lc-radius-lg) 0}
+.lc .lc-hdr__drawer--right .lc-hdr__panel{right:0;transform:translateX(100%);border-radius:var(--lc-radius-lg) 0 0 var(--lc-radius-lg)}
+.lc .lc-hdr__drawer.is-open .lc-hdr__scrim{opacity:1}
+.lc .lc-hdr__drawer.is-open .lc-hdr__panel{transform:none}
+.lc .lc-hdr__panel-head{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--lc-color-border);position:sticky;top:0;background:inherit;z-index:1}
+.lc .lc-hdr__panel-title{font-family:var(--lc-font-heading);font-size:20px;letter-spacing:-.03em;color:var(--lc-color-heading)}
+.lc .lc-hdr__mnav,.lc .lc-hdr__mlink,.lc .lc-hdr__minfo{margin:0 24px}
+.lc .lc-hdr__mnav a,.lc .lc-hdr__mlink{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-family:var(--lc-font-heading);font-size:22px;letter-spacing:-.03em;color:var(--lc-color-heading);border-bottom:1px solid var(--lc-color-border)}
+.lc .lc-hdr__mnav .sub-menu a{font-family:var(--lc-font-body);font-size:16px;letter-spacing:0;padding:10px 0 10px 14px;border:0}
+.lc .lc-hdr__mnav .sub-menu{padding-bottom:8px;border-bottom:1px solid var(--lc-color-border)}
+.lc .lc-hdr__minfo{margin-top:24px;margin-bottom:24px;font-size:14px;line-height:2;color:var(--lc-color-text-muted)}
+
+/* WooCommerce mini cart inside the drawer */
+.lc .lc-hdr__mini{flex:1;display:flex;flex-direction:column;padding:8px 24px 24px}
+.lc .lc-hdr__mini .widget_shopping_cart_content{flex:1;display:flex;flex-direction:column}
+.lc .lc-hdr__mini .woocommerce-mini-cart{margin:0;padding:0;list-style:none;flex:1}
+.lc .lc-hdr__mini .woocommerce-mini-cart-item{position:relative;display:grid;grid-template-columns:72px 1fr;column-gap:14px;align-items:center;padding:14px 28px 14px 0;border-bottom:1px solid var(--lc-color-border);font-size:14px;color:var(--lc-color-heading)}
+.lc .lc-hdr__mini :is(.woocommerce-mini-cart,.woocommerce-mini-cart-item)::before,.lc .lc-hdr__mini :is(.woocommerce-mini-cart,.woocommerce-mini-cart-item)::after{display:none!important}
+.lc .lc-hdr__mini .woocommerce-mini-cart-item > a:not(.remove){display:contents;font-weight:500}
+.lc .lc-hdr__mini .woocommerce-mini-cart-item img{grid-row:span 3;width:72px!important;height:72px;object-fit:contain;margin:0!important;background:var(--lc-card-media-bg,var(--lc-color-surface-soft));border-radius:var(--lc-radius-sm);mix-blend-mode:multiply;float:none}
+.lc .lc-hdr__mini .woocommerce-mini-cart-item .variation{grid-column:2;margin:4px 0 0;font-size:12px;color:var(--lc-color-text-muted);display:flex;gap:4px}
+.lc .lc-hdr__mini .woocommerce-mini-cart-item .variation :is(dt,dd,p){margin:0;padding:0}
+.lc .lc-hdr__mini .woocommerce-mini-cart-item .quantity{grid-column:2;margin-top:4px;font-size:13px;color:var(--lc-color-text-muted)}
+.lc .lc-hdr__mini .woocommerce-mini-cart-item .quantity .amount{font-family:var(--lc-font-heading);color:var(--lc-color-primary)}
+.lc .lc-hdr__mini .remove{position:absolute;right:0;top:14px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:18px;line-height:1;color:var(--lc-color-text-muted)!important;background:none!important}
+.lc .lc-hdr__mini .remove:hover{color:var(--lc-color-primary)!important;background:var(--lc-color-surface)!important}
+.lc .lc-hdr__mini .woocommerce-mini-cart__total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 14px;padding:0;border:0;font-size:15px;color:var(--lc-color-heading)}
+.lc .lc-hdr__mini .woocommerce-mini-cart__total strong{font-weight:500}
+.lc .lc-hdr__mini .woocommerce-mini-cart__total .amount{font-family:var(--lc-font-heading);font-size:20px;color:var(--lc-color-primary)}
+.lc .lc-hdr__mini .woocommerce-mini-cart__buttons{display:flex;flex-direction:column-reverse;gap:8px;margin:0}
+.lc .lc-hdr__mini .woocommerce-mini-cart__buttons a{display:flex;justify-content:center;align-items:center;margin:0;padding:14px 20px;border-radius:var(--lc-radius-sm);font-family:var(--lc-font-button);font-weight:var(--lc-fw-button);border:1px solid var(--lc-color-primary);color:var(--lc-color-primary);background:none;text-align:center}
+.lc .lc-hdr__mini .woocommerce-mini-cart__buttons a.checkout{background:var(--lc-btn-bg);border-color:var(--lc-btn-bg);color:var(--lc-btn-text)}
+.lc .lc-hdr__mini .woocommerce-mini-cart__empty-message{margin:auto 0;padding:40px 0;text-align:center;color:var(--lc-color-text-muted)}
+.lc .lc-hdr__mini .blockUI.blockOverlay{background:var(--lc-color-bg)!important}
+
+@media (max-width:1024px){
+	.lc .lc-hdr__nav{display:none}
+	.lc .lc-hdr__burger{display:flex}
+	.lc .lc-hdr__bar .lc-hdr__in{gap:8px;min-height:64px}
+	.lc .lc-hdr__logo{margin-right:auto}
+}
+@media (max-width:767px){
+	.lc .lc-hdr__hide-sm{display:none}
+	.lc .lc-hdr__cart{margin-left:0;padding:9px 12px}
+	.lc .lc-hdr__cart-label{display:none}
+	.lc .lc-hdr__cart-ico{display:block}
+	.lc .lc-hdr__logo{font-size:17px}
+	.lc .lc-hdr__search{padding:14px 0 18px}
+	.lc .lc-hdr__search input[type=search]{height:44px;padding:0 14px}
+	.lc .lc-hdr__search .lc-btn{flex:none;height:44px;padding:0 18px}
+}
+@media (max-width:420px){ .lc .lc-hdr__hide-xs{display:none} }
+@media (prefers-reduced-motion:reduce){ .lc .lc-hdr__panel,.lc .lc-hdr__scrim{transition:none} }
+
+/* search field: hover and focus in the palette */
+.lc .lc-hdr__search input[type=search]{transition:border-color .25s,box-shadow .25s}
+.lc .lc-hdr__search input[type=search]:hover{border-color:var(--lc-color-secondary)}
+.lc .lc-hdr__search input[type=search]:focus{outline:none;border-color:var(--lc-color-primary);box-shadow:var(--lc-focus-ring)}

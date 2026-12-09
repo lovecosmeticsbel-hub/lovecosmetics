@@ -1,0 +1,73 @@
+<?php
+/**
+ * Tests: vertical rhythm of pages built from JSON (Page_Builder\Spec_Compiler).
+ *   tools/wp.sh eval-file /tools/tests/page-builder.php
+ * Pure: writes nothing. Exits with code 1 on any failure.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+use LoveCosmetics\Widgets\Page_Builder\Spec_Compiler;
+
+$lc_failed = 0;
+$lc_passed = 0;
+$check     = static function ( string $name, bool $ok, string $detail = '' ) use ( &$lc_failed, &$lc_passed ) {
+	$ok ? ++$lc_passed : ++$lc_failed;
+	WP_CLI::log( ( $ok ? '  ok   ' : '  FAIL ' ) . $name . ( ! $ok && '' !== $detail ? " — {$detail}" : '' ) );
+};
+
+/** "top/bottom" per device of each compiled section. */
+$rhythm = static function ( array $sections ): array {
+	return array_map(
+		static fn( $el ) => implode(
+			' ',
+			array_map(
+				static fn( $key ) => $el['settings'][ $key ]['top'] . '/' . $el['settings'][ $key ]['bottom'],
+				array( 'padding', 'padding_tablet', 'padding_mobile' )
+			)
+		),
+		Spec_Compiler::compile( array( 'sections' => $sections ) )
+	);
+};
+
+WP_CLI::log( 'Page with a title' );
+$r = $rhythm( array( array( 'widget' => 'lc-page-head' ), array( 'widget' => 'lc-faq' ), array( 'widget' => 'lc-split' ) ) );
+$check( 'title: small gap under the site header, nothing under itself', '16/0 12/0 10/0' === $r[0], $r[0] );
+$check( 'first block under the title: title gap', '30/50 24/32 20/28' === $r[1], $r[1] );
+$check( 'last block: section gap above, 0 below (the footer has its own gap)', '50/0 32/0 28/0' === $r[2], $r[2] );
+
+WP_CLI::log( 'Page without a title, old draft starting with the header' );
+$r = $rhythm( array( array( 'widget' => 'lc-header', 'container' => array( 'padding' => 0, 'padding_tablet' => 0, 'padding_mobile' => 0, 'padding_x' => 0 ) ), array( 'widget' => 'lc-hero' ), array( 'widget' => 'lc-categories' ), array( 'widget' => 'lc-posts' ) ) );
+$check( 'header keeps its own zero padding', '0/0 0/0 0/0' === $r[0], $r[0] );
+$check( 'first content block: small gap under the header', '16/50 12/32 10/28' === $r[1], $r[1] );
+$check( 'middle block: half a section gap on both sides', '50/50 32/32 28/28' === $r[2], $r[2] );
+$check( 'last block ends at 0', '50/0 32/0 28/0' === $r[3], $r[3] );
+
+WP_CLI::log( 'Overrides' );
+$r = $rhythm( array( array( 'widget' => 'lc-hero', 'container' => array( 'padding_top' => 0, 'padding_bottom_mobile' => 8 ) ), array( 'widget' => 'lc-posts', 'container' => array( 'padding' => 40 ) ) ) );
+$check( 'padding_top (desktop) and padding_bottom_mobile override one side on their device', '0/50 12/32 10/8' === $r[0], $r[0] );
+$check( 'padding overrides both sides on that device only', '40/40 32/0 28/0' === $r[1], $r[1] );
+$single = Spec_Compiler::compile( array( 'sections' => array( array( 'widget' => 'lc-hero', 'container' => array( 'padding_x' => 0 ) ) ) ) )[0]['settings']['padding'];
+$check( 'single section: top gap, 0 below, side padding kept', '16' === $single['top'] && '0' === $single['bottom'] && '0' === $single['left'] );
+
+WP_CLI::log( 'Pages in pages/*.json' );
+$manual = array();
+$files  = (array) glob( '/pages/*.json' );
+$check( 'page specs found', count( $files ) > 10, (string) count( $files ) );
+foreach ( $files as $file ) {
+	foreach ( (array) ( json_decode( (string) file_get_contents( $file ), true )['sections'] ?? array() ) as $section ) {
+		$keys = array_filter( array_keys( (array) ( $section['container'] ?? array() ) ), static fn( $k ) => str_starts_with( $k, 'padding' ) && 'padding_x' !== $k );
+		if ( $keys && ! in_array( $section['widget'] ?? '', array( 'lc-header', 'lc-footer' ), true ) ) {
+			$manual[] = basename( $file ) . ':' . $section['widget'];
+		}
+	}
+}
+$check( 'content sections use the shared rhythm (no hand-set vertical padding)', ! $manual, implode( ', ', $manual ) );
+
+$core = (string) file_get_contents( LCW_DIR . 'assets/css/core.css' );
+$check( 'empty sections take no room', str_contains( $core, '.e-con.e-parent:not(:has(.elementor-widget)){display:none}' ) );
+
+WP_CLI::log( sprintf( '%d passed, %d failed', $lc_passed, $lc_failed ) );
+if ( $lc_failed ) {
+	WP_CLI::halt( 1 );
+}

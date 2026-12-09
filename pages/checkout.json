@@ -1,0 +1,39 @@
+{
+  "title": "LC черновик: Оформление заказа",
+  "slug": "lc-checkout-draft",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-header",
+      "settings": {
+        "menu": "@nav_menu:lc-main",
+        "wishlist_link": {
+          "url": "#"
+        },
+        "cart_link": {
+          "url": "@page:lc-cart-draft"
+        }
+      },
+      "container": {
+        "padding": 0,
+        "padding_tablet": 0,
+        "padding_mobile": 0,
+        "padding_x": 0,
+        "full_width": true
+      }
+    },
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "title_source": "manual",
+        "title": "Оформление заказа",
+        "lead_source": "none"
+      }
+    },
+    {
+      "widget": "lc-checkout",
+      "settings": {}
+    }
+  ]
+}

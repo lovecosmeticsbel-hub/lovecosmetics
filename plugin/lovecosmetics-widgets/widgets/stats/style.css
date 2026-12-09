@@ -1,0 +1,9 @@
+/* LC Цифры — big numbers with captions in white cards. */
+:where(.lc-stats) .lc-stats__list{--lc-cols:4}
+.lc-stats .lc-stats__list{display:grid;grid-template-columns:repeat(var(--lc-cols),minmax(0,1fr));gap:var(--lc-grid-gap)}
+.lc-stats .lc-stats__item{background:var(--lc-color-surface);border-radius:var(--lc-radius-md);padding:28px;min-width:0}
+.lc-stats .lc-stats__value{display:block;font-family:var(--lc-font-heading);font-weight:300;font-size:clamp(40px,4vw,56px);letter-spacing:-.05em;color:var(--lc-color-primary);line-height:1;overflow-wrap:anywhere}
+.lc-stats .lc-stats__label{display:block;margin-top:10px;font-size:14px;color:var(--lc-color-text-muted)}
+
+@media (max-width:1024px){:where(.lc-stats) .lc-stats__list{--lc-cols:2}}
+@media (max-width:767px){.lc-stats .lc-stats__item{padding:22px 18px}}

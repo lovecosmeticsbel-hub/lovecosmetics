@@ -1,0 +1,21 @@
+{
+  "title": "LC черновик: Страница 404",
+  "slug": "lc-not-found-draft",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-not-found",
+      "settings": {
+        "search_page": {
+          "url": "@page:lc-search-draft"
+        },
+        "tile_image": "@media:p-mask-peach",
+        "tile_label": "Пока вы здесь — маска недели",
+        "tile_link_type": "url",
+        "tile_link": {
+          "url": "@page:lc-catalog-draft"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "title": "LC тест: подборки товаров",
+  "slug": "lc-test-product-collection",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-product-collection",
+      "settings": {
+        "heading_title": "Бестселлеры",
+        "heading_alt": "недели",
+        "heading_more_text": "Смотреть все",
+        "heading_more_link": { "url": "@term_link:product_cat:uhod-za-liczom" },
+        "source": "bestsellers",
+        "limit": 8,
+        "layout": "carousel",
+        "pagination": "progress"
+      }
+    },
+    {
+      "widget": "lc-product-collection",
+      "settings": {
+        "show_heading": "",
+        "source": "new",
+        "limit": 6,
+        "layout": "carousel",
+        "columns": 3, "columns_tablet": 2, "columns_mobile": 1.3,
+        "show_intro": "yes",
+        "intro_eyebrow": "Декабрь 2026",
+        "intro_title": "Новинки",
+        "intro_text": "Только что привезли из Кореи: сыворотки, маски и уход для любого типа кожи.",
+        "intro_btn_text": "Все новинки",
+        "intro_btn_link": { "url": "@term_link:product_cat:uhod-za-liczom" }
+      }
+    },
+    {
+      "widget": "lc-product-collection",
+      "settings": {
+        "heading_title": "Акции",
+        "heading_subtitle": "Скидки рассчитываются в WooCommerce — карточка показывает их автоматически.",
+        "source": "sale",
+        "limit": 4,
+        "layout": "grid",
+        "columns": 4, "columns_tablet": 2, "columns_mobile": 2,
+        "footer_btn_text": "Все акции",
+        "footer_btn_link": { "url": "@term_link:product_cat:uhod-za-liczom" }
+      }
+    },
+    {
+      "widget": "lc-product-collection",
+      "settings": {
+        "heading_title": "Выбор объёма прямо в карточке",
+        "source": "manual",
+        "manual_ids": [
+          "@product:uvlazhnyayushhaya-nochnaya-maska-s-czentelloj-skin1004-madagascar-centella-hyalu-cica-sleeping-pack",
+          "@product:krem-s-niaczinamidom-i-pantenolom-dlya-problemnoj-kozhi-medicube-red-erasing-cream-2-0",
+          "@product:penka-s-glinoj-dlya-glubokogo-ochishheniya-tocobo-coconut-clay-cleansing-foam",
+          "@product:rascheska-massazhnaya-malenkaya-janeke-curvy-bag"
+        ],
+        "hide_out_of_stock": "",
+        "layout": "grid",
+        "columns": 4, "columns_tablet": 2, "columns_mobile": 2
+      }
+    },
+    {
+      "widget": "lc-product-collection",
+      "settings": {
+        "heading_title": "Бренд Mone",
+        "source": "brand",
+        "brand_ids": ["@product_brand:mone"],
+        "exclude_brand_ids": ["@product_brand:does-not-exist"],
+        "avoid_duplicates": "yes",
+        "limit": 8,
+        "layout": "carousel",
+        "pagination": "dots",
+        "loop": "yes"
+      }
+    }
+  ]
+}

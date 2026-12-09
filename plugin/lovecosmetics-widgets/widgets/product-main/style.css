@@ -1,0 +1,82 @@
+/* LC Товар: галерея и покупка */
+.lc.lc-pdp{--lc-pdp-media-bg:var(--lc-card-media-bg,var(--lc-color-surface-soft));display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+
+/* gallery */
+.lc .lc-pdp__gallery{position:sticky;top:96px;display:grid;grid-template-columns:1fr;gap:14px;min-width:0}
+.lc .lc-pdp__gallery--thumbs{grid-template-columns:84px 1fr}
+.lc .lc-pdp__thumbs{display:flex;flex-direction:column;gap:10px}
+.lc .lc-pdp__thumb{aspect-ratio:1;border-radius:var(--lc-radius-sm);background:var(--lc-pdp-media-bg);border:1.5px solid transparent;overflow:hidden;transition:border-color .2s}
+.lc .lc-pdp__thumb:hover{border-color:var(--lc-color-border-strong)}
+.lc .lc-pdp__thumb[aria-current="true"]{border-color:var(--lc-color-primary)}
+.lc .lc-pdp__thumb img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:6px}
+.lc .lc-pdp__main{position:relative;aspect-ratio:1;border-radius:var(--lc-radius-lg);background:var(--lc-pdp-media-bg);overflow:hidden;display:flex;align-items:center;justify-content:center;min-width:0}
+.lc .lc-pdp__main .lc-pdp__img{width:78%;height:78%;object-fit:contain;mix-blend-mode:multiply}
+.lc-pdp-fit-cover .lc .lc-pdp__main .lc-pdp__img,.lc-pdp-fit-cover .lc .lc-pdp__thumb img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;padding:0}
+.lc .lc-pdp__badge{position:absolute;left:20px;top:20px;z-index:2}
+
+/* info */
+.lc .lc-pdp__info{min-width:0}
+.lc .lc-pdp__brand{font-size:12px;font-weight:var(--lc-fw-strong);letter-spacing:.12em;text-transform:uppercase;color:var(--lc-color-primary);margin-bottom:10px}
+.lc .lc-pdp__brand a:hover{text-decoration:underline}
+.lc .lc-pdp__title{font-size:clamp(30px,3.2vw,42px)}
+.lc .lc-pdp__rating{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--lc-color-text-muted)}
+.lc .lc-pdp__rating a{text-decoration:underline;text-underline-offset:3px}
+.lc .lc-pdp__rating a:hover{color:var(--lc-color-primary)}
+.lc .lc-pdp__lead{font-size:16px;color:var(--lc-color-text-muted);margin-top:14px;line-height:1.6}
+.lc .lc-pdp__lead p+p{margin-top:8px}
+
+.lc .lc-pdp__price{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin-top:22px}
+.lc .lc-pdp__current{font-family:var(--lc-font-heading);font-weight:400;font-size:32px;line-height:1.1;color:var(--lc-color-primary)}
+.lc .lc-pdp__price s{color:var(--lc-color-text-muted);font-size:18px}
+.lc .lc-pdp__price .lc-tag{align-self:center}
+.lc .lc-pdp__stock{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px;color:var(--lc-color-success,#8A3A44)}
+.lc .lc-pdp__stock::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.lc .lc-pdp__stock.is-low{color:var(--lc-color-secondary)}
+.lc .lc-pdp__stock.is-out{color:var(--lc-color-text-muted)}
+
+/* form */
+.lc .lc-pdp__form{margin:0}
+.lc .lc-pdp__attr{margin-top:26px}
+.lc .lc-pdp__attr-label{font-size:12px;color:var(--lc-color-text-muted);margin-bottom:8px}
+.lc .lc-pdp__opts{display:flex;gap:8px;flex-wrap:wrap}
+.lc .lc-pdp__opts button{border:1px solid var(--lc-color-border-strong);border-radius:var(--lc-radius-sm);padding:10px 16px;font-size:14px;font-weight:500;color:var(--lc-color-heading);background:var(--lc-color-surface);transition:background-color .2s,border-color .2s,color .2s}
+.lc .lc-pdp__opts button:hover{border-color:var(--lc-color-primary)}
+.lc .lc-pdp__opts button[aria-pressed="true"]{border-color:var(--lc-color-primary);background:var(--lc-color-primary);color:#fff}
+.lc .lc-pdp__opts button.is-unavailable{color:var(--lc-color-text-muted);text-decoration:line-through;background:var(--lc-color-surface-soft)}
+.lc .lc-pdp__opts button.is-unavailable[aria-pressed="true"]{color:#fff;background:var(--lc-color-text-muted);border-color:var(--lc-color-text-muted)}
+
+.lc .lc-pdp__buy{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;align-items:stretch}
+.lc .lc-pdp__add{flex:1;min-width:200px;border-radius:var(--lc-radius-sm)}
+.lc .lc-pdp__add:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.lc .lc-pdp__add.loading{opacity:.7;pointer-events:none}
+.lc .lc-pdp__add.added::after{content:"✓";margin-left:4px}
+.lc .lc-pdp__buy .added_to_cart{display:none}
+.lc .lc-pdp__buy > :is(.lc-wish,.lc-card__wish){position:static;width:52px;height:auto;min-height:50px;border-radius:var(--lc-radius-sm);border:1px solid var(--lc-color-border-strong);display:flex;align-items:center;justify-content:center;background:var(--lc-color-surface)}
+.lc .lc-pdp__now{display:flex;width:100%;margin-top:12px;border-radius:var(--lc-radius-sm)}
+
+.lc .lc-pdp__perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.lc .lc-pdp__perks li{background:var(--lc-color-surface);border-radius:var(--lc-radius-sm);padding:14px 16px;font-size:13px;display:flex;gap:10px;align-items:center;color:var(--lc-color-heading)}
+.lc .lc-pdp__perks .lc-ico{width:22px;height:22px;color:var(--lc-color-primary);stroke-width:1.5}
+
+/* sticky mobile bar */
+.lc .lc-pdp__sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;align-items:center;gap:12px;padding:12px var(--lc-gutter,16px);background:var(--lc-color-surface);border-top:1px solid var(--lc-color-border);box-shadow:0 -10px 30px rgba(94,37,48,.08);transform:translateY(110%);transition:transform .25s}
+.lc .lc-pdp__sticky.is-visible{transform:none}
+.lc .lc-pdp__sticky-info{display:flex;flex-direction:column;min-width:0;max-width:45%}
+.lc .lc-pdp__sticky-info small{font-size:12px;color:var(--lc-color-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc .lc-pdp__sticky-info b{font-family:var(--lc-font-heading);font-weight:400;font-size:20px;color:var(--lc-color-primary)}
+.lc .lc-pdp__sticky .lc-btn{flex:1;border-radius:var(--lc-radius-sm)}
+
+@media (max-width:1024px){
+	.lc.lc-pdp{grid-template-columns:1fr;gap:32px}
+	.lc .lc-pdp__gallery{position:static}
+}
+@media (max-width:767px){
+	.lc .lc-pdp__gallery--thumbs{grid-template-columns:1fr}
+	.lc .lc-pdp__thumbs{flex-direction:row;order:2;overflow-x:auto;scrollbar-width:none}
+	.lc .lc-pdp__thumb{flex:0 0 64px}
+	.lc .lc-pdp__perks li{padding:12px;font-size:12px;gap:8px}
+	.lc .lc-pdp__sticky:not([hidden]){display:flex}
+}
+@media (prefers-reduced-motion:reduce){
+	.lc .lc-pdp__sticky{transition:none}
+}

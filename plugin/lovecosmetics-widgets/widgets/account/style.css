@@ -1,0 +1,180 @@
+/* LC Личный кабинет — WooCommerce My account (menu, dashboard, orders, addresses, forms) and the login screen */
+.lc.lc-acc{--lc-acc-surface:var(--lc-color-surface);--lc-acc-accent:var(--lc-color-primary);--lc-acc-hover:var(--lc-color-surface-soft);--lc-acc-side:260px;font-size:15px;color:var(--lc-color-text)}
+.lc.lc-acc :is(.woocommerce,.col2-set,.u-columns)::before,.lc.lc-acc :is(.woocommerce,.col2-set,.u-columns)::after{display:none}
+.lc.lc-acc :is(.col-1,.col-2,.u-column1,.u-column2){float:none;width:auto;max-width:none;padding:0;margin:0}
+.lc.lc-acc .clear{display:none}
+.lc.lc-acc a{transition:color .25s,background-color .25s,border-color .25s}
+
+/* layout: menu card | content */
+.lc.lc-acc--user > .woocommerce{display:grid;grid-template-columns:var(--lc-acc-side) minmax(0,1fr);gap:32px;align-items:start}
+.lc.lc-acc--user > .woocommerce > :not(.lc-acc__side):not(.woocommerce-MyAccount-content){grid-column:1 / -1}
+.lc.lc-acc .woocommerce-MyAccount-navigation,.lc.lc-acc .woocommerce-MyAccount-content{float:none;width:auto;margin:0;padding:0}
+.lc.lc-acc .woocommerce-MyAccount-content{min-width:0}
+
+/* menu card: customer + links with icons */
+.lc.lc-acc .lc-acc__side{position:sticky;top:96px;background:var(--lc-acc-surface);border-radius:var(--lc-radius-lg);padding:14px}
+.lc.lc-acc .lc-acc__who{display:flex;gap:12px;align-items:center;padding:12px 12px 18px;margin-bottom:8px;border-bottom:1px solid var(--lc-color-border)}
+.lc.lc-acc .lc-acc__ava{width:44px;height:44px;flex-shrink:0;border-radius:50%;background:var(--lc-color-accent);display:flex;align-items:center;justify-content:center;font-family:var(--lc-font-heading);font-size:18px;color:var(--lc-acc-accent)}
+.lc.lc-acc .lc-acc__who-text{min-width:0}
+.lc.lc-acc .lc-acc__who b{display:block;font-weight:600;font-size:15px;color:var(--lc-color-heading)}
+.lc.lc-acc .lc-acc__who small{display:block;font-size:12px;color:var(--lc-color-text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc.lc-acc .woocommerce-MyAccount-navigation ul{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.lc.lc-acc .woocommerce-MyAccount-navigation li{margin:0;padding:0;border:0;list-style:none}
+.lc.lc-acc .woocommerce-MyAccount-navigation a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--lc-radius-sm);font-size:14px;line-height:1.3;color:var(--lc-color-heading);text-decoration:none}
+.lc.lc-acc .woocommerce-MyAccount-navigation a::before{content:"";width:18px;height:18px;flex-shrink:0;background:currentColor;-webkit-mask:var(--lc-acc-ico) center/contain no-repeat;mask:var(--lc-acc-ico) center/contain no-repeat}
+.lc.lc-acc .woocommerce-MyAccount-navigation a:hover{background:var(--lc-acc-hover);color:var(--lc-acc-accent)}
+.lc.lc-acc .woocommerce-MyAccount-navigation :is(.is-active a,a[aria-current]){background:var(--lc-acc-accent);color:#fff}
+
+/* dashboard text and stat cards */
+.lc.lc-acc .woocommerce-MyAccount-content > p{margin:0 0 12px;font-size:14px;line-height:1.6;color:var(--lc-color-text-muted)}
+.lc.lc-acc .woocommerce-MyAccount-content > p strong{color:var(--lc-color-heading)}
+.lc.lc-acc .woocommerce-MyAccount-content > p a{color:var(--lc-acc-accent);text-decoration:underline;text-underline-offset:2px}
+.lc.lc-acc .woocommerce-MyAccount-content > p a:hover{color:var(--lc-color-heading)}
+.lc.lc-acc .lc-acc__dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:24px 0 20px}
+.lc.lc-acc .lc-stat{background:var(--lc-acc-surface);border-radius:var(--lc-radius-md);padding:24px;min-width:0}
+.lc.lc-acc .lc-stat small{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--lc-color-text-muted)}
+.lc.lc-acc .lc-stat b{display:block;margin-top:8px;font-family:var(--lc-font-heading);font-weight:400;font-size:30px;line-height:1.2;letter-spacing:-.03em;color:var(--lc-acc-accent);overflow-wrap:anywhere}
+.lc.lc-acc .lc-stat--accent{background:var(--lc-acc-accent);color:#fff}
+.lc.lc-acc .lc-stat--accent small{color:var(--lc-color-accent)}
+.lc.lc-acc .lc-stat--accent b{color:#fff}
+
+/* panels: latest orders, forms, addresses, order details */
+.lc.lc-acc :is(.lc-acc__panel,.woocommerce-MyAccount-content > form,.woocommerce-Address,.woocommerce-order-details,.woocommerce-customer-details){background:var(--lc-acc-surface);border-radius:var(--lc-radius-lg);padding:30px;margin:0 0 20px;border:0}
+.lc.lc-acc .lc-acc__panel-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.lc.lc-acc :is(.lc-acc__h,.woocommerce-MyAccount-content h2,.woocommerce-MyAccount-content h3,.woocommerce-MyAccount-content legend){margin:0 0 18px;padding:0;font-family:var(--lc-font-heading);font-weight:400;font-size:22px;line-height:1.25;letter-spacing:-.03em;color:var(--lc-color-heading)}
+.lc.lc-acc .lc-acc__panel-head .lc-acc__h{margin:0}
+
+/* tables: latest orders, WooCommerce orders, order details */
+.lc.lc-acc :is(.lc-orders,.woocommerce-orders-table,.woocommerce-table--order-details){width:100%;margin:0;border:0;border-collapse:collapse;font-size:14px;background:transparent}
+.lc.lc-acc :is(.lc-orders,.woocommerce-orders-table,.woocommerce-table--order-details) thead th{padding:0 12px 12px 0;border:0;background:none;text-align:left;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--lc-color-text-muted)}
+.lc.lc-acc :is(.lc-orders,.woocommerce-orders-table,.woocommerce-table--order-details) :is(tbody,tfoot) :is(th,td){padding:16px 12px 16px 0;border:0;border-top:1px solid var(--lc-color-border);background:none;text-align:left;vertical-align:middle;font-weight:400;color:var(--lc-color-text)}
+.lc.lc-acc :is(.lc-orders,.woocommerce-orders-table,.woocommerce-table--order-details) a{color:var(--lc-acc-accent);font-weight:600}
+.lc.lc-acc :is(.lc-orders,.woocommerce-orders-table,.woocommerce-table--order-details) a:hover{color:var(--lc-color-heading)}
+.lc.lc-acc :is(.lc-orders,.woocommerce-orders-table) b,.lc.lc-acc .woocommerce-orders-table__cell-order-total{color:var(--lc-color-heading)}
+.lc.lc-acc .woocommerce-orders-table{border-collapse:separate;border-spacing:0;background:var(--lc-acc-surface);border-radius:var(--lc-radius-lg);overflow:hidden}
+.lc.lc-acc .woocommerce-orders-table :is(th,td):first-child{padding-left:30px}
+.lc.lc-acc .woocommerce-orders-table :is(th,td):last-child{padding-right:30px;text-align:right}
+.lc.lc-acc .woocommerce-orders-table thead th{padding-top:26px}
+.lc.lc-acc .woocommerce-orders-table tbody tr:last-child :is(th,td){padding-bottom:26px}
+.lc.lc-acc .woocommerce-table--order-details tfoot th{font-weight:600;color:var(--lc-color-heading)}
+.lc.lc-acc .woocommerce-table--order-details tfoot tr:last-child :is(th,td){font-family:var(--lc-font-heading);font-weight:400;font-size:18px;color:var(--lc-acc-accent)}
+.lc.lc-acc .woocommerce-table--order-details .product-quantity{font-weight:600;color:var(--lc-color-text-muted)}
+.lc.lc-acc .wc-item-meta{margin:6px 0 0;padding:0;list-style:none;font-size:12px;color:var(--lc-color-text-muted)}
+.lc.lc-acc .wc-item-meta :is(li,p){margin:0;display:inline}
+
+/* status pills: palette tones only */
+.lc.lc-acc .lc-status{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.4;white-space:nowrap}
+.lc.lc-acc .lc-status--done{background:var(--lc-color-primary);color:#fff}
+.lc.lc-acc .lc-status--active{background:var(--lc-color-accent);color:var(--lc-color-heading)}
+.lc.lc-acc .lc-status--wait{background:var(--lc-color-surface-soft);color:var(--lc-color-heading)}
+.lc.lc-acc .lc-status--muted{background:transparent;color:var(--lc-color-text-muted);box-shadow:inset 0 0 0 1px var(--lc-color-border-strong)}
+
+/* view order: "Order #… placed on … is currently …" */
+.lc.lc-acc .woocommerce-MyAccount-content mark{background:none;padding:0;font-weight:600;color:var(--lc-color-heading)}
+.lc.lc-acc .woocommerce-MyAccount-content mark.order-status{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--lc-color-accent);font-size:13px}
+.lc.lc-acc .woocommerce-OrderUpdates{margin:0;padding:0;list-style:none}
+.lc.lc-acc .woocommerce-OrderUpdate{padding:14px 0;border-top:1px solid var(--lc-color-border)}
+
+/* addresses */
+.lc.lc-acc .woocommerce-Addresses{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.lc.lc-acc .woocommerce-Address{margin:0}
+.lc.lc-acc .woocommerce-Address-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.lc.lc-acc .woocommerce-Address-title h2{margin:0;font-size:18px}
+.lc.lc-acc :is(.woocommerce-Address,.woocommerce-customer-details) address{margin:0;padding:0;border:0;font-style:normal;font-size:14px;line-height:1.7;color:var(--lc-color-text-muted)}
+.lc.lc-acc .woocommerce-columns--addresses{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* forms (address, account details, login, lost password) */
+.lc.lc-acc .woocommerce-address-fields__field-wrapper,.lc.lc-acc .woocommerce-EditAccountForm{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lc.lc-acc .woocommerce-EditAccountForm > :not(.form-row-first):not(.form-row-last),.lc.lc-acc .woocommerce-address-fields__field-wrapper > .form-row:not(.form-row-first):not(.form-row-last){grid-column:1 / -1}
+.lc.lc-acc .woocommerce-address-fields > p:last-child{margin:20px 0 0}
+.lc.lc-acc fieldset{margin:12px 0 0;padding:0;border:0;min-width:0;display:grid;gap:16px}
+.lc.lc-acc fieldset legend{float:left;width:100%;margin:0 0 2px}
+.lc.lc-acc .form-row{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;float:none;width:auto}
+.lc.lc-acc .form-row label{margin:0;font-size:13px;font-weight:600;line-height:1.4;color:var(--lc-color-heading)}
+.lc.lc-acc .form-row label.screen-reader-text,.lc.lc-acc .screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lc.lc-acc .form-row .required{color:var(--lc-acc-accent);text-decoration:none;border:0}
+.lc.lc-acc .form-row .optional{font-weight:400;font-size:12px;color:var(--lc-color-text-muted)}
+.lc.lc-acc .form-row em,.lc.lc-acc .form-row > span > em{font-size:12px;font-style:normal;color:var(--lc-color-text-muted)}
+.lc.lc-acc .woocommerce-input-wrapper,.lc.lc-acc .password-input{display:block;position:relative;width:100%}
+.lc.lc-acc :is(input.input-text,.woocommerce-Input,select,textarea){width:100%;min-height:48px;margin:0;padding:13px 16px;border:1px solid var(--lc-color-border-strong);border-radius:var(--lc-radius-sm);background:var(--lc-color-surface);font:inherit;font-size:15px;line-height:1.4;color:var(--lc-color-heading);box-shadow:none;outline:none;transition:border-color .25s,box-shadow .25s}
+.lc.lc-acc :is(input.input-text,.woocommerce-Input,select,textarea):hover{border-color:var(--lc-color-secondary)}
+.lc.lc-acc :is(input.input-text,.woocommerce-Input,select,textarea):focus{outline:none;border-color:var(--lc-color-primary);box-shadow:var(--lc-focus-ring)}
+.lc.lc-acc textarea{min-height:120px;resize:vertical}
+.lc.lc-acc select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238A3A44' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.lc.lc-acc .woocommerce-invalid :is(input.input-text,select,textarea){border-color:var(--lc-color-error)}
+.lc.lc-acc .select2-container .select2-selection--single{display:flex;align-items:center;height:auto;min-height:48px;padding:13px 16px;border:1px solid var(--lc-color-border-strong);border-radius:var(--lc-radius-sm);background:var(--lc-color-surface);transition:border-color .25s,box-shadow .25s}
+.lc.lc-acc .select2-container .select2-selection--single:hover{border-color:var(--lc-color-secondary)}
+.lc.lc-acc :is(.select2-container--focus,.select2-container--open) .select2-selection--single{outline:none;border-color:var(--lc-color-primary);box-shadow:var(--lc-focus-ring)}
+.lc.lc-acc .select2-container .select2-selection__rendered{padding:0;line-height:1.3;color:var(--lc-color-heading)}
+.lc.lc-acc .select2-container .select2-selection__arrow{top:50%;right:10px;transform:translateY(-50%)}
+.lc.lc-acc .show-password-input{position:absolute;top:50%;right:12px;transform:translateY(-50%);color:var(--lc-color-text-muted);background:none;border:0;padding:4px;transition:color .25s}
+.lc.lc-acc .show-password-input:hover{color:var(--lc-color-primary)}
+.lc.lc-acc .woocommerce-form__label-for-checkbox{display:flex!important;align-items:flex-start;gap:10px;font-size:14px;font-weight:400!important;color:var(--lc-color-text)!important;cursor:pointer}
+.lc.lc-acc input:is([type=checkbox],[type=radio]){appearance:none;-webkit-appearance:none;flex-shrink:0;width:20px;height:20px;margin:1px 0 0;border:1.5px solid var(--lc-color-border-strong);border-radius:6px;background:var(--lc-color-surface);display:grid;place-content:center;cursor:pointer;transition:background-color .25s,border-color .25s,box-shadow .25s}
+.lc.lc-acc input[type=radio]{border-radius:50%}
+.lc.lc-acc label:hover > input:is([type=checkbox],[type=radio]){border-color:var(--lc-color-secondary)}
+.lc.lc-acc input:is([type=checkbox],[type=radio]):checked{background:var(--lc-acc-accent);border-color:var(--lc-acc-accent)}
+.lc.lc-acc input:is([type=checkbox],[type=radio]):checked::after{content:"";width:8px;height:8px;border-radius:2px;background:#fff}
+.lc.lc-acc input[type=radio]:checked::after{border-radius:50%}
+.lc.lc-acc input:is([type=checkbox],[type=radio]):focus-visible{outline:none;box-shadow:var(--lc-focus-ring)}
+
+/* buttons: WooCommerce .button in the LC primary look; small outline in tables and address titles */
+.lc.lc-acc :is(.button,button[type=submit]){display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:0;border:0;border-radius:var(--lc-btn-radius);padding:var(--lc-btn-pad-y) var(--lc-btn-pad-x);background:var(--lc-btn-bg);color:var(--lc-btn-text);font-family:var(--lc-font-button);font-size:var(--lc-btn-fs);font-weight:var(--lc-fw-button);text-transform:var(--lc-btn-transform);line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:none;cursor:pointer;transition:background-color .25s,color .25s,box-shadow .25s,transform .25s}
+.lc.lc-acc :is(.button,button[type=submit]):hover,.lc.lc-acc :is(.button,button[type=submit]):focus-visible{background:var(--lc-btn-hover-bg);color:var(--lc-btn-hover-text);box-shadow:var(--lc-shadow-2);transform:translateY(-2px)}
+.lc.lc-acc :is(.button,button[type=submit]):focus-visible{box-shadow:var(--lc-focus-ring)}
+.lc.lc-acc :is(.woocommerce-orders-table .button,.woocommerce-Address-title .edit,.order-again .button){padding:8px 16px;border:1px solid var(--lc-acc-accent);background:transparent;color:var(--lc-acc-accent);font-size:13px;border-radius:999px}
+.lc.lc-acc :is(.woocommerce-orders-table .button,.woocommerce-Address-title .edit,.order-again .button):hover{background:var(--lc-acc-accent);color:#fff;box-shadow:none}
+.lc.lc-acc .woocommerce-orders-table .button + .button{margin-left:6px}
+.lc.lc-acc .woocommerce-pagination{display:flex;gap:8px;justify-content:center;margin-top:20px}
+
+/* notices (scoped to the widget) */
+.lc.lc-acc :is(.woocommerce-info,.woocommerce-message,.woocommerce-error,.woocommerce-notice){display:block;margin:0 0 16px;padding:14px 18px;border:0;border-radius:var(--lc-radius-sm);background:var(--lc-color-surface-soft);color:var(--lc-color-heading);font-size:14px;line-height:1.5;list-style:none;box-shadow:none}
+.lc.lc-acc :is(.woocommerce-info,.woocommerce-message,.woocommerce-error)::before{display:none}
+.lc.lc-acc .woocommerce-message{background:color-mix(in srgb,var(--lc-color-accent) 55%,var(--lc-color-surface));color:var(--lc-color-primary)}
+.lc.lc-acc .woocommerce-error{background:color-mix(in srgb,var(--lc-color-error) 9%,var(--lc-color-surface));color:var(--lc-color-error)}
+.lc.lc-acc .woocommerce-error li{margin:0;padding:0}
+.lc.lc-acc :is(.woocommerce-info,.woocommerce-message,.woocommerce-error) a:not(.button){color:inherit;text-decoration:underline}
+.lc.lc-acc :is(.woocommerce-info,.woocommerce-message) .button{float:right;margin:-4px 0 0 12px;padding:8px 16px;font-size:13px}
+
+/* login / registration */
+.lc.lc-acc .lc-acc__auth{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:620px}
+.lc.lc-acc .lc-acc__art{position:relative;overflow:hidden;border-radius:var(--lc-radius-lg);background:var(--lc-color-primary);min-height:220px}
+.lc.lc-acc .lc-acc__art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.lc.lc-acc .lc-acc__big{position:absolute;left:36px;right:36px;bottom:30px;font-family:var(--lc-font-heading);font-weight:300;font-size:clamp(44px,5vw,72px);line-height:1;letter-spacing:-.05em;color:#fff}
+.lc.lc-acc .lc-acc__card{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:48px;border-radius:var(--lc-radius-lg);background:var(--lc-acc-surface)}
+.lc.lc-acc .lc-acc__title{margin-bottom:24px}
+.lc.lc-acc .lc-acc__card > .woocommerce{max-width:420px}
+.lc.lc-acc .lc-acc__card :is(form.login,form.register,form.lost_reset_password){display:grid;gap:16px;margin:0;padding:0;border:0;border-radius:0}
+.lc.lc-acc .lc-acc__card :is(form.login,form.register) > p:not(.form-row){margin:0;font-size:14px;color:var(--lc-color-text-muted)}
+.lc.lc-acc .lc-acc__card form.login .form-row:has(.woocommerce-form-login__rememberme){gap:16px}
+.lc.lc-acc .lc-acc__card :is(.woocommerce-form-login__submit,.woocommerce-form-register__submit,form.lost_reset_password button[type=submit]){width:100%}
+.lc.lc-acc .lc-acc__card form.lost_reset_password > p:first-child{margin:0;font-size:14px;color:var(--lc-color-text-muted)}
+.lc.lc-acc .lost_password{margin:0;font-size:14px}
+.lc.lc-acc .lost_password a{color:var(--lc-acc-accent);text-decoration:none;border-bottom:1px solid transparent}
+.lc.lc-acc .lost_password a:hover{border-color:currentColor}
+.lc.lc-acc #customer_login:not(.lc-acc__tabbed){display:grid;gap:32px}
+.lc.lc-acc #customer_login h2{margin:0 0 16px;font-family:var(--lc-font-heading);font-weight:400;font-size:20px;letter-spacing:-.03em;color:var(--lc-color-heading)}
+.lc.lc-acc .lc-acc__tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px;border-bottom:1px solid var(--lc-color-border)}
+.lc.lc-acc .lc-acc__tabs [role=tab]{margin:0 22px -1px 0;padding:12px 4px;border-bottom:2px solid transparent;font-size:15px;font-weight:500;color:var(--lc-color-text-muted);transition:color .25s,border-color .25s}
+.lc.lc-acc .lc-acc__tabs [role=tab]:hover{color:var(--lc-color-primary)}
+.lc.lc-acc .lc-acc__tabs [role=tab][aria-selected="true"]{color:var(--lc-color-heading);border-color:var(--lc-acc-accent)}
+.lc.lc-acc .lc-acc__tabs [role=tab]:focus-visible{box-shadow:var(--lc-focus-ring);border-radius:var(--lc-radius-sm)}
+
+@media (max-width:1024px){
+	.lc.lc-acc--user > .woocommerce{grid-template-columns:1fr;gap:20px}
+	.lc.lc-acc .lc-acc__side{position:static}
+	.lc.lc-acc .woocommerce-MyAccount-navigation ul{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+	.lc.lc-acc .woocommerce-MyAccount-navigation a{white-space:nowrap}
+}
+@media (max-width:767px){
+	.lc.lc-acc .lc-acc__who{display:none}
+	.lc.lc-acc .lc-acc__auth{grid-template-columns:1fr;min-height:0}
+	.lc.lc-acc .lc-acc__card{padding:30px 22px}
+	.lc.lc-acc .lc-acc__big{left:22px;bottom:20px}
+	.lc.lc-acc .lc-acc__dash,.lc.lc-acc .woocommerce-Addresses,.lc.lc-acc .woocommerce-columns--addresses,.lc.lc-acc .woocommerce-address-fields__field-wrapper,.lc.lc-acc .woocommerce-EditAccountForm{grid-template-columns:1fr}
+	.lc.lc-acc :is(.lc-acc__panel,.woocommerce-MyAccount-content > form,.woocommerce-Address,.woocommerce-order-details,.woocommerce-customer-details){padding:24px 18px}
+	.lc.lc-acc .lc-orders thead{display:none}
+	.lc.lc-acc .lc-orders tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 0;border-top:1px solid var(--lc-color-border)}
+	.lc.lc-acc .lc-orders tbody td{padding:4px 0;border:0}
+	.lc.lc-acc .woocommerce-orders-table :is(th,td):first-child,.lc.lc-acc .woocommerce-orders-table :is(th,td):last-child{padding-left:18px;padding-right:18px;text-align:left}
+}

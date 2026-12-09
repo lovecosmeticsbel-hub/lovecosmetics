@@ -1,0 +1,330 @@
+{
+  "title": "LC тест: блоки (варианты)",
+  "slug": "lc-test-blocks",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-hero",
+      "settings": {
+        "title_tag": "h1",
+        "autoplay": "",
+        "slides": [
+          {
+            "chip": "Слайд 1",
+            "title": "Сияние\nкожи без\nфильтров",
+            "text": "Первый слайд — H1.",
+            "btn_text": "Каталог",
+            "btn_link_type": "product_cat",
+            "btn_link_product_cat": "@product_cat:uhod-za-liczom",
+            "image": "@media:p-hero-serum-cut"
+          },
+          {
+            "chip": "Слайд 2",
+            "title": "Маски\nнедели",
+            "text": "Второй слайд — H2, свой фон.",
+            "btn_text": "Все маски",
+            "btn_link_type": "product_cat",
+            "btn_link_product_cat": "@product_cat:maski",
+            "image": "@media:p-mask-peach",
+            "bg": "#5E2530"
+          }
+        ],
+        "tiles": [
+          {
+            "type": "image",
+            "label": "Уход за телом",
+            "rows": "2",
+            "image": "@media:l-body",
+            "link_type": "product_cat",
+            "link_product_cat": "@product_cat:telo"
+          },
+          {
+            "type": "promo",
+            "number": "1+1",
+            "text": "на тканевые маски\nпо пятницам",
+            "rows": "1",
+            "link_type": "product_cat",
+            "link_product_cat": "@product_cat:maski"
+          },
+          {
+            "type": "product",
+            "label": "Без картинки — фото товара",
+            "rows": "1",
+            "product": "@product:intensivno-uvlazhnyayushhaya-maska-s-pdrn-real-barrier-watery-hyal-serum-mask"
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-categories",
+      "settings": {
+        "heading_title": "Подкатегории «Уход за лицом»",
+        "heading_subtitle": "Источник: дети категории, карусель, круглые плитки, миниатюры из WooCommerce.",
+        "source": "children",
+        "parent": "@product_cat:uhod-za-liczom",
+        "orderby": "count",
+        "order": "DESC",
+        "limit": 10,
+        "layout": "carousel",
+        "columns": 6,
+        "columns_tablet": 4,
+        "columns_mobile": 2.5,
+        "shape": "circle",
+        "image_fit": "cover",
+        "pagination": "dots"
+      }
+    },
+    {
+      "widget": "lc-categories",
+      "settings": {
+        "heading_title": "Верхний уровень, без количества",
+        "source": "top",
+        "layout": "grid",
+        "columns": 6,
+        "columns_tablet": 3,
+        "columns_mobile": 2,
+        "scroll_mobile": "",
+        "shape": "square",
+        "show_count": ""
+      }
+    },
+    {
+      "widget": "lc-brands",
+      "settings": {
+        "heading_title": "Бренды",
+        "heading_subtitle": "Сетка карточек как на странице брендов: название, описание, количество.",
+        "source": "all",
+        "orderby": "name",
+        "limit": 12,
+        "layout": "grid",
+        "columns": 4,
+        "columns_tablet": 3,
+        "columns_mobile": 2,
+        "show_logo": "yes"
+      }
+    },
+    {
+      "widget": "lc-brands",
+      "settings": {
+        "heading_title": "Выбранные бренды, карусель",
+        "source": "manual",
+        "include": [
+          "@product_brand:round-lab",
+          "@product_brand:medicube",
+          "@product_brand:mixsoon",
+          "@product_brand:biodance",
+          "@product_brand:skin1004",
+          "@product_brand:isntree"
+        ],
+        "orderby": "include",
+        "layout": "carousel",
+        "columns": 4,
+        "columns_tablet": 3,
+        "columns_mobile": 1.6
+      }
+    },
+    {
+      "widget": "lc-promotions",
+      "settings": {
+        "heading_title": "Bento",
+        "layout": "bento",
+        "items": [
+          {
+            "eyebrow": "до 31 декабря",
+            "title": "−20% на серию Peach",
+            "text": "Первая плитка — на две строки",
+            "action": "code",
+            "code": "PEACH20",
+            "theme": "marsala",
+            "image": "@media:p-hero-serum-cut",
+            "badge": "−20%"
+          },
+          {
+            "eyebrow": "фото на фон",
+            "title": "Ритуал очищения",
+            "action": "link",
+            "button_text": "Смотреть",
+            "link_type": "product_cat",
+            "link_product_cat": "@product_cat:ochishhenie",
+            "image": "@media:l-cleansing",
+            "image_mode": "cover",
+            "position": "bottom"
+          },
+          {
+            "eyebrow": "градиент",
+            "title": "Свой фон",
+            "text": "Градиент и цвет текста из настроек",
+            "action": "link",
+            "link_type": "product_brand",
+            "link_product_brand": "@product_brand:round-lab",
+            "theme": "custom",
+            "bg": "#F3C9CC",
+            "bg2": "#FBF0DC",
+            "image": "@media:p-powder"
+          },
+          {
+            "eyebrow": "товар",
+            "title": "Ссылка на товар",
+            "action": "link",
+            "link_type": "product",
+            "link_product": "@product:ultratonkaya-tkanevaya-maska-s-czentelloj-medicube-super-cica-calming-mask",
+            "theme": "white",
+            "image": "@media:p-mask-aqua"
+          },
+          {
+            "eyebrow": "без действия",
+            "title": "Просто плашка",
+            "action": "none",
+            "theme": "rose",
+            "position": "center"
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-promotions",
+      "settings": {
+        "heading_title": "Баннер",
+        "layout": "banner",
+        "items": [
+          {
+            "eyebrow": "при заказе от 80 Br",
+            "title": "Мини-набор в подарок",
+            "text": "4 миниатюры для знакомства с брендами",
+            "action": "link",
+            "link_type": "product_cat",
+            "link_product_cat": "@product_cat:nabory-i-boksy",
+            "theme": "rose",
+            "image": "@media:p-giftset"
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-promotions",
+      "settings": {
+        "heading_title": "Карусель акций",
+        "layout": "carousel",
+        "columns": 2.5,
+        "columns_tablet": 2,
+        "columns_mobile": 1.2,
+        "items": [
+          {
+            "title": "Первая",
+            "text": "Карусель",
+            "theme": "marsala",
+            "action": "none",
+            "image": "@media:p-serum-red"
+          },
+          {
+            "title": "Вторая",
+            "text": "Карусель",
+            "theme": "white",
+            "action": "none",
+            "image": "@media:p-serum-clear"
+          },
+          {
+            "title": "Третья",
+            "text": "Карусель",
+            "theme": "rose",
+            "action": "none",
+            "image": "@media:p-serum-pink"
+          },
+          {
+            "title": "Четвёртая",
+            "text": "Карусель",
+            "theme": "white",
+            "action": "none",
+            "image": "@media:p-toner-pink"
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-deal",
+      "settings": {
+        "source": "manual",
+        "product": "@product:fermentirovannaya-essencziya-kompleksnogo-dejstviya-s-bobami-mixsoon-mung-bean-seed-essence-100-ml",
+        "timer": "date",
+        "timer_date": "2026-12-31 23:59",
+        "show_days": "yes",
+        "chip": "Ручной выбор, таймер до даты, шкала остатка",
+        "media_first": "yes"
+      }
+    },
+    {
+      "widget": "lc-features",
+      "settings": {
+        "heading_title": "Шаги ухода",
+        "layout": "steps",
+        "items": [
+          {
+            "icon": "drop",
+            "title": "Очищение",
+            "text": "Гидрофильное масло и мягкая пенка"
+          },
+          {
+            "icon": "leaf",
+            "title": "Тонер",
+            "text": "Возвращает pH и готовит кожу"
+          },
+          {
+            "icon": "star",
+            "title": "Сыворотка",
+            "text": "Активы под задачу кожи"
+          },
+          {
+            "icon": "shield",
+            "title": "Крем и SPF",
+            "text": "Запечатывает уход и защищает"
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-features",
+      "settings": {
+        "heading_title": "Карточки по центру (тип кожи)",
+        "layout": "cards",
+        "columns": 4,
+        "columns_tablet": 2,
+        "columns_mobile": 1,
+        "items": [
+          {
+            "icon": "drop",
+            "title": "Сухая",
+            "text": "Увлажнение и барьер",
+            "link_type": "product_cat",
+            "link_product_cat": "@product_cat:uvlazhnenie"
+          },
+          {
+            "icon": "leaf",
+            "title": "Жирная",
+            "text": "Матирование и поры"
+          },
+          {
+            "icon": "star",
+            "title": "Комбинированная",
+            "text": "Баланс зон"
+          },
+          {
+            "icon": "heart",
+            "title": "Чувствительная",
+            "text": "Успокоение"
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-posts",
+      "settings": {
+        "heading_title": "Журнал, карусель",
+        "layout": "carousel",
+        "columns": 2.5,
+        "columns_tablet": 2,
+        "columns_mobile": 1.2,
+        "limit": 4
+      }
+    }
+  ]
+}

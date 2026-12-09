@@ -1,0 +1,43 @@
+/* WooCommerce defaults in the store palette, on every page: notices (no green/blue),
+   validated and invalid fields, focus without browser outlines. Colors come from --lc-* tokens. */
+
+body :is(.woocommerce-message,.woocommerce-info,.woocommerce-error,.woocommerce-noreviews){
+	border:0;border-radius:var(--lc-radius-sm,14px);background:var(--lc-color-surface-soft,#F7E9E8);color:var(--lc-color-heading,#5E2530);
+	font-family:var(--lc-font-body);font-size:14px;line-height:1.5;padding:14px 18px 14px 48px;box-shadow:none}
+body :is(.woocommerce-message,.woocommerce-info)::before{color:var(--lc-color-primary,#8A3A44);top:14px;left:18px}
+body .woocommerce-message{background:color-mix(in srgb,var(--lc-color-accent,#F3C9CC) 55%,var(--lc-color-surface,#fff))}
+body .woocommerce-error{background:color-mix(in srgb,var(--lc-color-error,#B3261E) 8%,var(--lc-color-surface,#fff));color:var(--lc-color-error,#B3261E)}
+body .woocommerce-error::before{color:var(--lc-color-error,#B3261E);top:14px;left:18px}
+body :is(.woocommerce-error,.woocommerce-info,.woocommerce-message) li{margin:0}
+body :is(.woocommerce-message,.woocommerce-info,.woocommerce-error) a:not(.button){color:var(--lc-color-primary,#8A3A44);text-decoration:underline;text-underline-offset:3px}
+body :is(.woocommerce-message,.woocommerce-info,.woocommerce-error) .button{float:right;margin:-4px 0 -4px 12px;background:var(--lc-color-primary,#8A3A44);color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;transition:background-color .25s}
+body :is(.woocommerce-message,.woocommerce-info,.woocommerce-error) .button:hover{background:var(--lc-color-heading,#5E2530);color:#fff}
+
+/* field states: WooCommerce paints valid fields green and invalid ones bright red */
+.woocommerce form .form-row.woocommerce-validated :is(input.input-text,select,textarea),
+.woocommerce form .form-row.woocommerce-validated .select2-container:not(.select2-container--open) .select2-selection{border-color:var(--lc-color-border-strong,#EBCFD0)!important}
+.woocommerce form .form-row.woocommerce-invalid :is(input.input-text,select,textarea),
+.woocommerce form .form-row.woocommerce-invalid .select2-container:not(.select2-container--open) .select2-selection{border-color:var(--lc-color-error,#B3261E)!important}
+.woocommerce form .form-row.woocommerce-invalid label{color:var(--lc-color-error,#B3261E)}
+.woocommerce form .form-row .required{color:var(--lc-color-primary,#8A3A44);text-decoration:none;border:0}
+
+/* focus: soft marsala ring instead of the browser outline */
+.woocommerce :is(input,select,textarea,button,a,.select2-selection):focus{outline:none}
+.woocommerce :is(input.input-text,select,textarea):focus,
+.woocommerce .select2-container--focus .select2-selection,
+.woocommerce .select2-container--open .select2-selection{border-color:var(--lc-color-primary,#8A3A44)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--lc-color-primary,#8A3A44) 20%,transparent)!important}
+.woocommerce :is(button,a,.button):focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--lc-color-primary,#8A3A44) 20%,transparent)}
+
+/* select2 dropdown (country/region) in the palette */
+.select2-dropdown{border-color:var(--lc-color-border-strong,#EBCFD0)!important;border-radius:var(--lc-radius-sm,14px)!important;overflow:hidden;font-family:var(--lc-font-body)}
+.select2-container--default .select2-results__option--highlighted[aria-selected],
+.select2-container--default .select2-results__option--highlighted[data-selected]{background:var(--lc-color-primary,#8A3A44)!important;color:#fff!important}
+.select2-container--default .select2-results__option[aria-selected=true],
+.select2-container--default .select2-results__option[data-selected=true]{background:var(--lc-color-surface-soft,#F7E9E8);color:var(--lc-color-heading,#5E2530)}
+.select2-search--dropdown .select2-search__field{border-color:var(--lc-color-border-strong,#EBCFD0)!important;border-radius:10px;outline:none}
+
+/* misc WooCommerce accents */
+.woocommerce .star-rating span,.woocommerce p.stars a{color:var(--lc-color-primary,#8A3A44)}
+.woocommerce span.onsale{background:var(--lc-color-primary,#8A3A44)}
+.woocommerce .blockUI.blockOverlay{background:var(--lc-color-bg,#FBF4F2)!important;opacity:.55!important}
+.woocommerce .blockUI.blockOverlay::before,.woocommerce .loader::before{border-color:var(--lc-color-primary,#8A3A44) transparent!important}

@@ -1,0 +1,18 @@
+/* LC Page head — breadcrumbs, H1 and lead (catalog / category pages of the design). */
+.lc-ph{--lc-ph-align:left;text-align:var(--lc-ph-align)}
+.lc-ph .lc-crumbs{font-size:13px;color:var(--lc-color-text-muted);padding-top:8px}
+.lc-ph .lc-crumbs ol{display:flex;flex-wrap:wrap;gap:6px;justify-content:var(--lc-ph-align)}
+.lc-ph .lc-crumbs li+li::before{content:"/";margin-right:6px;opacity:.6}
+.lc-ph .lc-crumbs a{color:inherit;transition:color .25s}
+.lc-ph .lc-crumbs a:hover,.lc-ph .lc-crumbs a:focus-visible{color:var(--lc-color-primary)}
+.lc-ph .lc-crumbs [aria-current]{color:var(--lc-color-heading)}
+.lc-ph .lc-ph__box{padding:22px 0 30px}
+.lc-ph .lc-ph__title{margin-top:14px;color:var(--lc-color-heading)}
+.lc-ph .lc-ph__lead{max-width:620px;margin-top:14px;margin-inline:var(--lc-ph-lead-m,0);color:var(--lc-color-text-muted);font-size:16px;line-height:1.6}
+.lc-ph .lc-ph__lead p+p{margin-top:.6em}
+.lc-ph--band .lc-ph__box{background:var(--lc-color-primary);border-radius:var(--lc-radius-lg);padding:48px;margin-top:14px;position:relative;overflow:hidden}
+.lc-ph--band .lc-ph__title{color:#FBE9E8;margin-top:0}
+.lc-ph--band .lc-ph__lead{color:#F1CDCE}
+@media (max-width:767px){
+	.lc-ph--band .lc-ph__box{padding:30px 24px}
+}

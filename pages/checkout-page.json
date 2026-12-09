@@ -1,0 +1,21 @@
+{
+  "title": "Оформление заказа",
+  "slug": "checkout",
+  "status": "publish",
+  "content": "[woocommerce_checkout]",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "title_source": "manual",
+        "title": "Оформление заказа",
+        "lead_source": "none"
+      }
+    },
+    {
+      "widget": "lc-checkout",
+      "settings": {}
+    }
+  ]
+}

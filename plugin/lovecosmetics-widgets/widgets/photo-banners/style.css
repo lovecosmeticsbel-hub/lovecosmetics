@@ -1,0 +1,19 @@
+/* LC Photo banners — the home page "triptych". */
+.lc-pban .lc-track__item{min-width:0}
+.lc-pban .lc-pban__tile{height:600px;border-radius:var(--lc-radius-lg);overflow:hidden;position:relative;display:block;isolation:isolate;background:var(--lc-color-surface-soft)}
+.lc-pban .lc-pban__pic{display:contents}
+.lc-pban .lc-pban__img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.lc-pban-warm-yes .lc-pban .lc-pban__tile--cover .lc-pban__img{filter:sepia(.12)}
+.lc-pban a.lc-pban__tile:is(:hover,:focus-visible) .lc-pban__img{transform:scale(1.05)}
+.lc-pban-shade-yes .lc-pban .lc-pban__tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(94,37,48,.25),rgba(94,37,48,0) 40%,rgba(94,37,48,.35));pointer-events:none}
+.lc-pban .lc-pban__tile--contain{background:#F3D3D4}
+.lc-pban .lc-pban__tile--contain .lc-pban__img{object-fit:contain;mix-blend-mode:multiply;padding:60px 40px}
+.lc-pban .lc-pban__word{position:absolute;left:30px;top:34px;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--lc-font-heading);font-weight:300;font-size:64px;color:#fff;z-index:2;letter-spacing:-.03em;line-height:1}
+.lc-pban .lc-pban__btn{position:absolute;left:28px;bottom:28px;z-index:2}
+.lc-pban a.lc-pban__tile:is(:hover,:focus-visible) .lc-btn--white{background:var(--lc-color-heading);color:#fff}
+
+@media (max-width:1024px){ .lc-pban .lc-pban__tile{height:480px} }
+@media (max-width:767px){
+	.lc-pban .lc-pban__tile{height:440px}
+	.lc-pban .lc-pban__word{font-size:52px}
+}

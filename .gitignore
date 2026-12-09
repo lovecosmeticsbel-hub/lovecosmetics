@@ -1,0 +1,16 @@
+# Local admin login of the docker site
+env/local-credentials.txt
+
+# Store API snapshot of the live catalog: re-fetch with tools/import/fetch.py
+tools/data/*
+!tools/data/blog-posts.json
+!tools/data/brand-profiles.json
+!tools/data/design-img/
+
+# Screenshots and caches
+tools/shots/
+graphify-out/cache/
+graphify-out/.graphify_partition_cache.json
+plugin/**/graphify-out/
+.DS_Store
+node_modules/

@@ -1,0 +1,13 @@
+/* LC Карточки с иконкой — icon, title, text and an accent note (delivery methods). */
+:where(.lc-icards) .lc-icards__list{--lc-cols:3}
+.lc-icards .lc-icards__list{display:grid;grid-template-columns:repeat(var(--lc-cols),minmax(0,1fr));gap:var(--lc-grid-gap)}
+.lc-icards .lc-icards__card{display:flex;flex-direction:column;background:var(--lc-color-surface);border-radius:var(--lc-radius-md);padding:28px;min-width:0}
+.lc-icards .lc-icards__ico{width:44px;height:44px;margin-bottom:18px;color:var(--lc-color-primary);fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.lc-icards .lc-icards__title{font-family:var(--lc-font-heading);font-weight:400;font-size:20px;letter-spacing:-.03em;color:var(--lc-color-heading)}
+.lc-icards .lc-icards__text{margin-top:10px;font-size:14px;line-height:1.6;color:var(--lc-color-text-muted)}
+.lc-icards .lc-icards__note{margin-top:auto;padding-top:16px;font-family:var(--lc-font-heading);font-weight:400;color:var(--lc-color-primary)}
+
+@media (max-width:767px){
+	:where(.lc-icards) .lc-icards__list{--lc-cols:1}
+	.lc-icards .lc-icards__card{padding:24px 20px}
+}

@@ -1,0 +1,34 @@
+{
+  "title": "LC черновик: Бренды",
+  "slug": "lc-brands-draft",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "title_source": "manual",
+        "title": "Бренды",
+        "lead_source": "manual",
+        "lead": "Работаем напрямую с дистрибьюторами — только оригинальная продукция."
+      }
+    },
+    {
+      "widget": "lc-brands",
+      "settings": {
+        "show_heading": "",
+        "source": "all",
+        "orderby": "name",
+        "order": "ASC",
+        "limit": 0,
+        "layout": "grid",
+        "columns": 4,
+        "columns_tablet": 3,
+        "columns_mobile": 2,
+        "show_az": "yes",
+        "show_desc": "yes",
+        "show_count": "yes"
+      }
+    }
+  ]
+}

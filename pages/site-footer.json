@@ -1,0 +1,23 @@
+{
+  "title": "LC Футер сайта",
+  "slug": "lc-site-footer",
+  "status": "publish",
+  "post_type": "elementor_library",
+  "template_type": "container",
+  "sections": [
+    {
+      "widget": "lc-footer",
+      "settings": {
+        "columns": [
+          { "title": "Магазин", "menu": "@nav_menu:lc-footer-shop" },
+          { "title": "Покупателям", "menu": "@nav_menu:lc-footer-help" },
+          { "title": "LoveCosmetics", "menu": "@nav_menu:lc-footer-about" }
+        ],
+        "socials": [
+          { "network": "instagram", "url": { "url": "https://www.instagram.com/love.cosmetics.by/", "is_external": "on" } }
+        ]
+      },
+      "container": { "padding": 0, "padding_tablet": 0, "padding_mobile": 0, "padding_x": 0, "full_width": true }
+    }
+  ]
+}

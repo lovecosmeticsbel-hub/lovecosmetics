@@ -1,0 +1,36 @@
+{
+  "title": "Корзина",
+  "slug": "cart",
+  "status": "publish",
+  "content": "[woocommerce_cart]",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "title_source": "manual",
+        "title": "Корзина",
+        "lead_source": "none"
+      }
+    },
+    {
+      "widget": "lc-cart",
+      "settings": {
+        "shop_link": {
+          "url": "@page:lc-catalog-draft"
+        }
+      }
+    },
+    {
+      "widget": "lc-product-collection",
+      "settings": {
+        "heading_title": "Добавьте",
+        "heading_alt": "к заказу",
+        "heading_more_text": "",
+        "source": "bestsellers",
+        "limit": 8,
+        "layout": "carousel"
+      }
+    }
+  ]
+}

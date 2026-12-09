@@ -1,0 +1,11 @@
+/* Wishlist: heart toggle on product cards and the count badge on the header heart. */
+.lc .lc-wish{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--lc-color-surface) 85%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--lc-color-heading);transition:color .25s,background-color .25s,transform .25s,box-shadow .25s}
+.lc .lc-wish:hover{color:var(--lc-color-primary);background:var(--lc-color-surface);transform:translateY(-2px)}
+.lc .lc-wish:active{transform:scale(.94)}
+.lc .lc-wish .lc-wish__ico{width:17px;height:17px;fill:transparent;stroke:currentColor;transition:fill .25s}
+.lc .lc-wish[aria-pressed="true"]{color:var(--lc-color-primary)}
+.lc .lc-wish[aria-pressed="true"] .lc-wish__ico{fill:currentColor}
+
+/* header badge */
+.lc .lc-hdr__icon:has(.lc-wish-count){position:relative}
+.lc .lc-wish-count{position:absolute;top:2px;right:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--lc-color-primary);color:#fff;font-size:10.5px;font-weight:600;line-height:18px;text-align:center;pointer-events:none}

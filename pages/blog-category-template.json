@@ -1,0 +1,40 @@
+{
+  "title": "LC шаблон: Рубрика блога",
+  "slug": "lc-blog-category-template",
+  "status": "private",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "title_source": "auto",
+        "lead_source": "auto",
+        "lead": "Пишем об уходе честно: ингредиенты, ритуалы и разборы средств.",
+        "parent_text": "Блог",
+        "parent_link": {
+          "url": "@page:blog"
+        }
+      }
+    },
+    {
+      "widget": "lc-posts",
+      "settings": {
+        "show_heading": "",
+        "source": "auto",
+        "limit": 9,
+        "layout": "grid",
+        "columns": 3,
+        "columns_tablet": 2,
+        "columns_mobile": 1,
+        "show_cats": "yes",
+        "show_pagination": "yes",
+        "title_tag": "h2",
+        "trim_tablet": "",
+        "skip_current": "",
+        "cats_all_link": {
+          "url": "@page:blog"
+        }
+      }
+    }
+  ]
+}

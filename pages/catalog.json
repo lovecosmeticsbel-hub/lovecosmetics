@@ -1,0 +1,116 @@
+{
+  "title": "LC черновик: Каталог",
+  "slug": "lc-catalog-draft",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-header",
+      "settings": {
+        "menu": "@nav_menu:lc-main",
+        "wishlist_link": {
+          "url": "#"
+        },
+        "cart_link": {
+          "url": "@page:lc-cart-draft"
+        }
+      },
+      "container": {
+        "padding": 0,
+        "padding_tablet": 0,
+        "padding_mobile": 0,
+        "padding_x": 0,
+        "full_width": true
+      }
+    },
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "title_source": "manual",
+        "title": "Каталог",
+        "lead_source": "manual",
+        "lead": "Оригинальная корейская косметика: {products} от {brands}."
+      }
+    },
+    {
+      "widget": "lc-categories",
+      "settings": {
+        "show_heading": "",
+        "shape": "chips",
+        "source": "manual",
+        "show_count": "",
+        "all_text": "Все",
+        "all_link": {
+          "url": "@page:lc-catalog-draft"
+        },
+        "items": [
+          {
+            "term": "@product_cat:ochishhenie",
+            "name": "Очищение"
+          },
+          {
+            "term": "@product_cat:tonery-i-essenczii",
+            "name": "Тонеры"
+          },
+          {
+            "term": "@product_cat:syvorotki-i-ampuly",
+            "name": "Сыворотки"
+          },
+          {
+            "term": "@product_cat:krema-dlya-licza",
+            "name": "Кремы"
+          },
+          {
+            "term": "@product_cat:zashhita-ot-solncza",
+            "name": "SPF"
+          },
+          {
+            "term": "@product_cat:maski",
+            "name": "Маски"
+          },
+          {
+            "term": "@product_cat:telo",
+            "name": "Тело"
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-catalog",
+      "settings": {
+        "scope": "auto",
+        "per_page": 12,
+        "filters": [
+          {
+            "type": "category",
+            "label": "Категория",
+            "open": "yes",
+            "limit": 8
+          },
+          {
+            "type": "price",
+            "label": "Цена, Br",
+            "open": "yes"
+          },
+          {
+            "type": "brand",
+            "label": "Бренд",
+            "open": "yes",
+            "limit": 7
+          },
+          {
+            "type": "attribute",
+            "attribute": "pa_obem",
+            "label": "Объём",
+            "open": "",
+            "limit": 7
+          },
+          {
+            "type": "status",
+            "label": "Наличие",
+            "open": ""
+          }
+        ]
+      }
+    }
+  ]
+}

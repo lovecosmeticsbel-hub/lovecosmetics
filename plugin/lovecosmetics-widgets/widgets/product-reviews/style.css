@@ -1,0 +1,51 @@
+/* LC Товар: отзывы */
+.lc.lc-rev{--lc-rev-accent:var(--lc-color-primary)}
+.lc .lc-rev__title{margin-bottom:28px}
+.lc .lc-rev__grid{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start}
+.lc .lc-rev__summary{background:var(--lc-color-surface);border-radius:var(--lc-radius-lg);padding:28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.lc .lc-rev__avg{font-family:var(--lc-font-heading);font-weight:400;font-size:56px;line-height:1;color:var(--lc-rev-accent)}
+.lc .lc-rev__based,.lc .lc-rev__empty{font-size:13px;color:var(--lc-color-text-muted)}
+.lc .lc-rev__empty{font-size:15px;line-height:1.5}
+.lc .lc-rev__bars{align-self:stretch;margin-top:10px;display:grid;gap:6px;font-size:12px;color:var(--lc-color-text-muted)}
+.lc .lc-rev__bars li{display:grid;grid-template-columns:14px 1fr 24px;gap:8px;align-items:center;text-align:left}
+.lc .lc-rev__bars i{display:block;height:6px;border-radius:6px;background:var(--lc-color-border);overflow:hidden}
+.lc .lc-rev__bars i::after{content:"";display:block;height:100%;width:var(--w);background:var(--lc-rev-accent)}
+.lc .lc-rev__write{margin-top:14px;align-self:stretch;border-radius:var(--lc-radius-sm)}
+.lc .lc-rev__main{min-width:0}
+.lc .lc-rev__item{padding:22px 0;border-bottom:1px solid var(--lc-color-border)}
+.lc .lc-rev__item:first-child{padding-top:0}
+.lc .lc-rev__item header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.lc .lc-rev__item b{font-weight:600;color:var(--lc-color-heading)}
+.lc .lc-rev__item time{font-size:12px;color:var(--lc-color-text-muted)}
+.lc .lc-rev__verified{font-size:12px;color:var(--lc-color-success,#8A3A44);margin-top:4px}
+.lc .lc-rev__text{margin-top:10px;line-height:1.65}
+.lc .lc-rev__text p+p{margin-top:8px}
+.lc .lc-rev__more{margin-top:22px;border-radius:var(--lc-radius-sm)}
+
+/* form */
+.lc .lc-rev__form{background:var(--lc-color-surface);border-radius:var(--lc-radius-lg);padding:24px;margin-bottom:24px}
+.lc .lc-rev__form .comment-respond{margin:0;padding:0}
+.lc .lc-rev__form .comment-reply-title{display:none}
+.lc .lc-rev__form form{display:grid;gap:14px;margin:0}
+.lc .lc-rev__form p{margin:0}
+.lc .lc-rev__form label,.lc .lc-rev__rate legend{display:block;font-size:13px;color:var(--lc-color-text-muted);margin-bottom:6px;padding:0}
+.lc .lc-rev__form :is(input[type=text],input[type=email],input[type=url],textarea){width:100%;border:1px solid var(--lc-color-border-strong);border-radius:var(--lc-radius-sm);padding:12px 14px;font:inherit;color:var(--lc-color-heading);background:var(--lc-color-bg);box-shadow:none}
+.lc .lc-rev__form :is(input,textarea):focus{outline:none;border-color:var(--lc-color-primary);box-shadow:var(--lc-focus-ring)}
+.lc .lc-rev__form .comment-form-cookies-consent{display:flex;gap:8px;align-items:flex-start;font-size:13px}
+.lc .lc-rev__form .comment-form-cookies-consent label{margin:0}
+.lc .lc-rev__form .required{color:var(--lc-color-primary)}
+.lc .lc-rev__note{color:var(--lc-color-text-muted)}
+.lc .lc-rev__rate{border:0;margin:0;padding:0;min-width:0}
+.lc .lc-rev__rate-stars{display:inline-flex;flex-direction:row-reverse;gap:4px}
+.lc .lc-rev__rate-stars input{position:absolute;opacity:0;width:1px;height:1px}
+.lc .lc-rev__rate-stars label{width:28px;height:28px;margin:0;cursor:pointer;background:var(--lc-color-border-strong);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'/%3E%3C/svg%3E") center/contain no-repeat;transition:background-color .15s}
+.lc .lc-rev__rate-stars input:checked ~ label,.lc .lc-rev__rate-stars label:hover,.lc .lc-rev__rate-stars label:hover ~ label{background:var(--lc-rev-accent)}
+.lc .lc-rev__rate-stars input:focus-visible + label{outline:none;box-shadow:var(--lc-focus-ring);border-radius:4px}
+.lc .lc-rev__form .form-submit{margin:0}
+
+@media (max-width:767px){
+	.lc .lc-rev__grid{grid-template-columns:1fr;gap:28px}
+	.lc .lc-rev__form{padding:18px}
+}
+.lc .lc-rev__form :is(input[type=text],input[type=email],input[type=url],textarea){transition:border-color .25s,box-shadow .25s}
+.lc .lc-rev__form :is(input[type=text],input[type=email],input[type=url],textarea):hover:not(:focus){border-color:var(--lc-color-secondary)}

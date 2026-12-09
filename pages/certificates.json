@@ -1,0 +1,108 @@
+{
+  "title": "LC черновик: Сертификаты",
+  "slug": "lc-certificates-draft",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "title_source": "manual",
+        "title": "Сертификаты",
+        "lead_source": "manual",
+        "lead": "Вся продукция прошла регистрацию и имеет декларации соответствия ЕАЭС."
+      }
+    },
+    {
+      "widget": "lc-certificates",
+      "settings": {
+        "show_heading": "",
+        "items": [
+          {
+            "brand": "Anua",
+            "caption": "Декларация ЕАЭС · до 2028",
+            "source": "none"
+          },
+          {
+            "brand": "Beauty of Joseon",
+            "caption": "Декларация ЕАЭС · до 2028",
+            "source": "none"
+          },
+          {
+            "brand": "COSRX",
+            "caption": "Декларация ЕАЭС · до 2028",
+            "source": "none"
+          },
+          {
+            "brand": "Medicube",
+            "caption": "Декларация ЕАЭС · до 2028",
+            "source": "none"
+          },
+          {
+            "brand": "Mixsoon",
+            "caption": "Декларация ЕАЭС · до 2028",
+            "source": "none"
+          },
+          {
+            "brand": "Round Lab",
+            "caption": "Декларация ЕАЭС · до 2028",
+            "source": "none"
+          },
+          {
+            "brand": "Skin1004",
+            "caption": "Декларация ЕАЭС · до 2028",
+            "source": "none"
+          },
+          {
+            "brand": "Torriden",
+            "caption": "Декларация ЕАЭС · до 2028",
+            "source": "none"
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-split",
+      "settings": {
+        "image": "@media:l-ingredients",
+        "image_alt": "",
+        "photo_side": "right",
+        "panel": "blush",
+        "title": "Подарочные сертификаты",
+        "text": "<p>Номиналом 50, 100 и 200 Br. Электронные — приходят на почту за минуту.</p>",
+        "chips": [
+          {
+            "text": "50 Br",
+            "active": "",
+            "link_type": "url",
+            "link": {
+              "url": "@page:lc-cart-draft"
+            }
+          },
+          {
+            "text": "100 Br",
+            "active": "yes",
+            "link_type": "url",
+            "link": {
+              "url": "@page:lc-cart-draft"
+            }
+          },
+          {
+            "text": "200 Br",
+            "active": "",
+            "link_type": "url",
+            "link": {
+              "url": "@page:lc-cart-draft"
+            }
+          }
+        ],
+        "btn_text": "Купить сертификат",
+        "btn_style": "primary",
+        "btn_link_type": "url",
+        "btn_link": {
+          "url": "@page:lc-cart-draft"
+        }
+      }
+    }
+  ]
+}

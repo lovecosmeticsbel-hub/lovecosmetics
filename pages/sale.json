@@ -1,0 +1,87 @@
+{
+  "title": "LC черновик: Акции",
+  "slug": "lc-sale-draft",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "title_source": "manual",
+        "title": "Акции",
+        "lead_source": "manual",
+        "lead": "Действующие скидки и промокоды. Обновляем каждую неделю."
+      }
+    },
+    {
+      "widget": "lc-promotions",
+      "settings": {
+        "show_heading": "",
+        "layout": "bento",
+        "items": [
+          {
+            "eyebrow": "до 31 декабря",
+            "title": "Зимняя распродажа",
+            "text": "Скидки до 30% на хиты Anua, Medicube и COSRX.",
+            "action": "link",
+            "button_text": "Смотреть товары",
+            "link_type": "url",
+            "link": {
+              "url": "#products"
+            },
+            "theme": "marsala"
+          },
+          {
+            "badge": "−20%",
+            "title": "−20% на второе средство",
+            "text": "серии Anua Peach",
+            "action": "code",
+            "code": "PEACH20",
+            "theme": "rose",
+            "image": "@media:p-hero-serum-cut"
+          },
+          {
+            "badge": "1+1",
+            "title": "1+1 на тканевые маски",
+            "text": "Вторая маска — в подарок",
+            "action": "link",
+            "button_text": "Все маски",
+            "link_type": "product_cat",
+            "link_product_cat": "@product_cat:maski",
+            "theme": "white",
+            "image": "@media:p-mask-aqua"
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-catalog",
+      "settings": {
+        "_element_id": "products",
+        "show_heading": "yes",
+        "heading_title": "Товары со скидкой",
+        "scope": "sale",
+        "per_page": 12,
+        "filters": [
+          {
+            "type": "category",
+            "label": "Категория",
+            "open": "yes",
+            "limit": 8
+          },
+          {
+            "type": "brand",
+            "label": "Бренд",
+            "open": "yes",
+            "limit": 8
+          },
+          {
+            "type": "price",
+            "label": "Цена, Br",
+            "open": "yes"
+          }
+        ]
+      }
+    }
+  ]
+}

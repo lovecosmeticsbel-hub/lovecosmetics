@@ -1,0 +1,53 @@
+{
+  "title": "LC черновик: Поиск",
+  "slug": "lc-search-draft",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "title_source": "manual",
+        "title": "Поиск по каталогу",
+        "lead_source": "none"
+      }
+    },
+    {
+      "widget": "lc-catalog",
+      "settings": {
+        "scope": "all",
+        "per_page": 12,
+        "use_search": "yes",
+        "show_search_form": "yes",
+        "search_found_text": "Нашли {count} по запросу «{query}»",
+        "search_empty_title": "Ничего не нашли по «{query}»",
+        "search_empty_text": "Проверьте написание или посмотрите популярные запросы.",
+        "search_hints": "PDRN, ниацинамид, SPF",
+        "filters": [
+          {
+            "type": "category",
+            "label": "Категория",
+            "open": "yes",
+            "limit": 8
+          },
+          {
+            "type": "price",
+            "label": "Цена, Br",
+            "open": "yes"
+          },
+          {
+            "type": "brand",
+            "label": "Бренд",
+            "open": "yes",
+            "limit": 7
+          },
+          {
+            "type": "status",
+            "label": "Наличие",
+            "open": ""
+          }
+        ]
+      }
+    }
+  ]
+}

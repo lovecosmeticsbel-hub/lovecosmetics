@@ -1,0 +1,242 @@
+/**
+ * LC Товар: галерея и покупка.
+ * - gallery: thumbnails swap the main photo;
+ * - variations: option buttons pick a variation; price, stock, badge, photo, the hidden form
+ *   fields and data-product_id of WooCommerce's AJAX add-to-cart button follow it;
+ * - quantity stepper keeps data-quantity and the "buy in one click" link in sync;
+ * - sticky mobile bar appears once the main button has scrolled out of view.
+ * Without JS the form still posts to WooCommerce (first variation pre-selected server-side).
+ */
+(function () {
+	'use strict';
+
+	function setText(el, text) {
+		if (el) el.textContent = text || '';
+	}
+
+	/** wc-add-to-cart reads the button through jQuery .data(), which caches: drop the cache. */
+	function forgetJqData(el) {
+		if (window.jQuery) window.jQuery(el).removeData(['product_id', 'quantity']);
+	}
+
+	function parse(json, fallback) {
+		try {
+			return JSON.parse(json || '');
+		} catch (e) {
+			return fallback;
+		}
+	}
+
+	/* ── gallery ─────────────────────────────────────────────────── */
+
+	function showImage(root, src, srcset) {
+		var img = root.querySelector('[data-lc-main]');
+		if (!img || !src) return;
+		img.src = src;
+		if (srcset) img.srcset = srcset; else img.removeAttribute('srcset');
+	}
+
+	function selectThumb(root, thumb) {
+		root.querySelectorAll('[data-lc-thumb]').forEach(function (t) {
+			if (t === thumb) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+		});
+		showImage(root, thumb.dataset.src, thumb.dataset.srcset);
+	}
+
+	/* ── variations ──────────────────────────────────────────────── */
+
+	function matches(variation, chosen) {
+		return Object.keys(chosen).every(function (key) {
+			var value = variation.attrs[key];
+			return !chosen[key] || value === '' || value === chosen[key];
+		});
+	}
+
+	function chosenAttrs(root) {
+		var chosen = {};
+		root.querySelectorAll('.lc-pdp__attr input[type=hidden]').forEach(function (input) {
+			chosen[input.name] = input.value;
+		});
+		return chosen;
+	}
+
+	function isComplete(chosen) {
+		return Object.keys(chosen).every(function (key) { return chosen[key] !== ''; });
+	}
+
+	/** Strike out options that no in-stock variation has together with the other choices. */
+	function markAvailability(root, variations, chosen) {
+		root.querySelectorAll('[data-lc-opt]').forEach(function (btn) {
+			var probe = Object.assign({}, chosen);
+			probe[btn.dataset.lcOpt] = btn.dataset.value;
+			var ok = variations.some(function (v) { return v.buyable && matches(v, probe); });
+			btn.classList.toggle('is-unavailable', !ok);
+		});
+	}
+
+	function renderPrice(state, view) {
+		var price = view ? view.price : state.initial.price;
+		var discount = view ? view.discount : state.initial.discount;
+		setText(state.current, view ? price.current : state.initial.currentText);
+		if (state.regular) {
+			state.regular.hidden = !price.regular;
+			setText(state.regular.querySelector('[data-lc-regular-amount]'), price.regular);
+		}
+		[state.discount, state.badge].forEach(function (el) {
+			if (!el) return;
+			el.hidden = !(discount > 0);
+			setText(el, discount > 0 ? '−' + discount + '%' : '');
+		});
+		setText(state.stickyPrice, view ? price.current : state.initial.currentText);
+	}
+
+	function renderStock(state, view) {
+		if (!state.stock) return;
+		var stock = view ? view.stock : state.initial.stock;
+		setText(state.stock, stock.text);
+		state.stock.className = state.stock.className.replace(/\bis-\w+/g, '').trim() + ' is-' + stock.state;
+	}
+
+	function renderCart(state, view, complete) {
+		var buyable = !!(view && view.buyable);
+		var texts = state.texts;
+		state.add.disabled = !buyable;
+		state.add.dataset.product_id = buyable ? String(view.id) : '';
+		setText(state.add, buyable ? texts.add : (complete ? texts.oos : texts.choose));
+		if (state.variationInput) state.variationInput.value = view ? String(view.id) : '0';
+		if (state.qty && view && view.max) state.qty.max = view.max; else if (state.qty) state.qty.removeAttribute('max');
+		syncQuantity(state);
+	}
+
+	function applyVariation(state) {
+		var chosen = chosenAttrs(state.root);
+		var complete = isComplete(chosen);
+		var view = complete ? state.variations.filter(function (v) { return matches(v, chosen); })[0] || null : null;
+		markAvailability(state.root, state.variations, chosen);
+		renderPrice(state, view);
+		renderStock(state, view);
+		renderCart(state, view, complete);
+		if (view && view.image) showImage(state.root, view.image.src, view.image.srcset);
+		else if (state.firstThumb) selectThumb(state.root, state.firstThumb);
+		else showImage(state.root, state.initial.src, state.initial.srcset);
+	}
+
+	function chooseOption(state, btn) {
+		var key = btn.dataset.lcOpt;
+		var group = btn.closest('.lc-pdp__attr');
+		group.querySelectorAll('[data-lc-opt]').forEach(function (b) {
+			b.setAttribute('aria-pressed', String(b === btn));
+		});
+		group.querySelector('input[name="' + key + '"]').value = btn.dataset.value;
+		applyVariation(state);
+	}
+
+	/* ── quantity, buy now ───────────────────────────────────────── */
+
+	function syncQuantity(state) {
+		var qty = 1;
+		if (state.qty) {
+			var max = parseInt(state.qty.max, 10) || Infinity;
+			qty = Math.min(Math.max(parseInt(state.qty.value, 10) || 1, 1), max);
+			if (String(qty) !== state.qty.value) state.qty.value = qty;
+		}
+		state.add.dataset.quantity = String(qty);
+		state.add.classList.remove('added');
+		forgetJqData(state.add);
+		if (state.now) {
+			var id = state.add.dataset.product_id;
+			state.now.hidden = !id;
+			if (id) {
+				var url = new URL(state.now.href, window.location.href);
+				url.searchParams.set('add-to-cart', id);
+				url.searchParams.set('quantity', String(qty));
+				state.now.href = url.toString();
+			}
+		}
+	}
+
+	function step(state, delta) {
+		if (!state.qty) return;
+		state.qty.value = (parseInt(state.qty.value, 10) || 1) + delta;
+		syncQuantity(state);
+	}
+
+	/* ── sticky bar ──────────────────────────────────────────────── */
+
+	function initSticky(state) {
+		var bar = state.root.querySelector('[data-lc-sticky]');
+		if (!bar || !('IntersectionObserver' in window)) return;
+		bar.hidden = false;
+		new IntersectionObserver(function (entries) {
+			var e = entries[0];
+			bar.classList.toggle('is-visible', !e.isIntersecting && e.boundingClientRect.top < 0);
+		}).observe(state.add);
+		bar.querySelector('[data-lc-sticky-add]').addEventListener('click', function () {
+			if (!state.add.disabled) state.add.click();
+			else state.form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		});
+	}
+
+	/* ── init ────────────────────────────────────────────────────── */
+
+	function init(root) {
+		if (root.dataset.lcReady) return;
+		root.dataset.lcReady = '1';
+		var add = root.querySelector('[data-lc-add]');
+		if (!add) return;
+		var img = root.querySelector('[data-lc-main]');
+		var current = root.querySelector('[data-lc-current]');
+		var stock = root.querySelector('[data-lc-stock]');
+		var state = {
+			root: root,
+			form: root.querySelector('.lc-pdp__form'),
+			add: add,
+			qty: root.querySelector('input[data-lc-qty][type=number]'),
+			now: root.querySelector('[data-lc-now]'),
+			current: current,
+			regular: root.querySelector('.lc-pdp__price [data-lc-regular]'),
+			discount: root.querySelector('[data-lc-discount]'),
+			badge: root.querySelector('[data-lc-badge]'),
+			stock: stock,
+			stickyPrice: root.querySelector('[data-lc-sticky-price]'),
+			variationInput: root.querySelector('[data-lc-variation]'),
+			firstThumb: root.querySelector('[data-lc-thumb]'),
+			variations: parse(root.dataset.lcVariations, []),
+			texts: parse(root.dataset.lcTexts, {}),
+			initial: {
+				currentText: current ? current.textContent : '',
+				price: { regular: '' },
+				discount: 0,
+				stock: stock ? { text: stock.textContent, state: (stock.className.match(/is-(\w+)/) || [])[1] || 'in' } : null,
+				src: img ? img.currentSrc || img.src : '',
+				srcset: img ? img.getAttribute('srcset') : ''
+			}
+		};
+
+		root.addEventListener('click', function (event) {
+			var thumb = event.target.closest('[data-lc-thumb]');
+			var opt = event.target.closest('[data-lc-opt]');
+			var stepBtn = event.target.closest('[data-lc-step]');
+			if (thumb) selectThumb(root, thumb);
+			else if (opt) chooseOption(state, opt);
+			else if (stepBtn) step(state, parseInt(stepBtn.dataset.lcStep, 10));
+		});
+		if (state.qty) state.qty.addEventListener('change', function () { syncQuantity(state); });
+		if (state.variations.length) markAvailability(root, state.variations, chosenAttrs(root));
+		syncQuantity(state);
+		initSticky(state);
+	}
+
+	function boot(scope) {
+		(scope || document).querySelectorAll('[data-lc-pdp]').forEach(init);
+	}
+
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { boot(); });
+	else boot();
+
+	window.addEventListener('elementor/frontend/init', function () {
+		if (window.elementorFrontend && window.elementorFrontend.hooks) {
+			window.elementorFrontend.hooks.addAction('frontend/element_ready/lc-product-main.default', function ($el) { boot($el[0]); });
+		}
+	});
+})();

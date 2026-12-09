@@ -1,0 +1,81 @@
+{
+  "title": "LC шаблон: Категория",
+  "slug": "lc-category-template",
+  "status": "private",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "auto",
+        "title_source": "auto",
+        "lead_source": "auto",
+        "lead": "{products} · оригинальная корейская косметика с доставкой по Беларуси",
+        "variant": "band"
+      }
+    },
+    {
+      "widget": "lc-categories",
+      "settings": {
+        "show_heading": "",
+        "source": "current",
+        "parent": "@product_cat:uhod-za-liczom",
+        "shape": "card",
+        "orderby": "count",
+        "order": "DESC",
+        "limit": 10,
+        "layout": "grid",
+        "columns": 5,
+        "columns_tablet": 3,
+        "columns_mobile": 2,
+        "scroll_mobile": "",
+        "hover_lift": ""
+      }
+    },
+    {
+      "widget": "lc-catalog",
+      "settings": {
+        "scope": "auto",
+        "per_page": 12,
+        "filters": [
+          {
+            "type": "category",
+            "label": "Категория",
+            "open": "yes",
+            "limit": 8
+          },
+          {
+            "type": "price",
+            "label": "Цена, Br",
+            "open": "yes"
+          },
+          {
+            "type": "brand",
+            "label": "Бренд",
+            "open": "yes",
+            "limit": 7
+          },
+          {
+            "type": "attribute",
+            "attribute": "pa_obem",
+            "label": "Объём",
+            "open": "",
+            "limit": 7
+          },
+          {
+            "type": "status",
+            "label": "Наличие",
+            "open": ""
+          }
+        ]
+      }
+    },
+    {
+      "widget": "lc-text",
+      "settings": {
+        "source": "term",
+        "term_source": "auto",
+        "title": ""
+      }
+    }
+  ]
+}

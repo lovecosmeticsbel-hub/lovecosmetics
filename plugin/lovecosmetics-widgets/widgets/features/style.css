@@ -1,0 +1,52 @@
+/* LC Features — ingredients (intro + cards), benefits strip, centred cards, numbered steps. */
+.lc-feat{--lc-feat-gap:var(--lc-grid-gap)}
+.lc-feat .lc-feat__list{--lc-cols:3;display:grid;grid-template-columns:repeat(var(--lc-cols),minmax(0,1fr));gap:var(--lc-feat-gap)}
+.lc-feat .lc-feat__item{display:flex;min-width:0}
+.lc-feat .lc-feat__card{flex:1;display:flex;background:var(--lc-color-surface);color:var(--lc-color-heading);transition:transform .25s,box-shadow .25s}
+.lc-feat .lc-feat__card--link:is(:hover,:focus-visible){transform:translateY(-4px);box-shadow:var(--lc-shadow-1)}
+.lc-feat .lc-feat__txt{display:flex;flex-direction:column;gap:4px}
+.lc-feat .lc-feat__media{flex-shrink:0;color:var(--lc-color-primary);fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.lc-feat .lc-feat__media--img{object-fit:contain;stroke:none}
+.lc-feat .lc-feat__text{color:var(--lc-color-text-muted)}
+
+/* intro + cards (ingredients) */
+.lc-feat--intro .lc-feat__body{display:grid;grid-template-columns:1fr 2fr;gap:var(--lc-feat-gap);align-items:stretch}
+.lc-feat--intro .lc-feat__list{--lc-cols:2}
+.lc-feat .lc-feat__intro{padding:40px 30px;display:flex;flex-direction:column;align-items:flex-start}
+.lc-feat .lc-feat__intro-title{font-size:clamp(32px,3.4vw,46px)}
+.lc-feat .lc-feat__intro-text{font-size:15px;line-height:1.65;color:var(--lc-color-text-muted);margin-top:20px}
+.lc-feat .lc-feat__intro .lc-btn{margin-top:26px}
+.lc .lc-hl{--lc-hl:var(--lc-color-accent);background:linear-gradient(transparent 68%,var(--lc-hl) 68%)}
+
+/* centred cards (ingredients, values, skin types) */
+.lc-feat:is(.lc-feat--intro,.lc-feat--cards) .lc-feat__card{border-radius:var(--lc-radius-lg);padding:30px;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.lc-feat:is(.lc-feat--intro,.lc-feat--cards) .lc-feat__txt{align-items:center;gap:14px}
+.lc-feat--intro .lc-feat__media{width:200px;height:200px}
+.lc-feat--cards .lc-feat__media{width:120px;height:120px}
+.lc-feat:is(.lc-feat--intro,.lc-feat--cards) .lc-feat__title{font-family:var(--lc-font-heading);font-weight:400;font-size:20px;letter-spacing:-.02em}
+.lc-feat:is(.lc-feat--intro,.lc-feat--cards) .lc-feat__text{font-size:13px;max-width:260px;line-height:1.5}
+
+/* benefits strip */
+.lc-feat--strip .lc-feat__list{--lc-cols:4}
+.lc-feat--strip .lc-feat__card{border-radius:var(--lc-radius-md);padding:22px;gap:14px;align-items:center;font-size:14px}
+.lc-feat--strip .lc-feat__media{width:36px;height:36px}
+.lc-feat--strip .lc-feat__title{font-size:15px;font-weight:var(--lc-fw-strong)}
+.lc-feat--strip .lc-feat__text{color:inherit;opacity:.85}
+
+/* numbered steps */
+.lc-feat--steps .lc-feat__list{--lc-cols:4;counter-reset:lc-step}
+.lc-feat--steps .lc-feat__card{border-radius:var(--lc-radius-lg);padding:28px;flex-direction:column;gap:16px;position:relative}
+.lc-feat--steps .lc-feat__card::before{counter-increment:lc-step;content:counter(lc-step,decimal-leading-zero);font-family:var(--lc-font-heading);font-size:40px;font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--lc-color-primary)}
+.lc-feat--steps .lc-feat__media{width:40px;height:40px;position:absolute;right:24px;top:28px}
+.lc-feat--steps .lc-feat__title{font-family:var(--lc-font-heading);font-weight:400;font-size:20px;letter-spacing:-.02em}
+.lc-feat--steps .lc-feat__text{font-size:14px;line-height:1.55}
+
+@media (max-width:1024px){
+	.lc-feat--intro .lc-feat__body{grid-template-columns:1fr}
+	.lc-feat .lc-feat__intro{padding:20px 8px}
+	.lc-feat--strip .lc-feat__list,.lc-feat--steps .lc-feat__list{--lc-cols:2}
+}
+@media (max-width:767px){
+	.lc-feat .lc-feat__list,.lc-feat--intro .lc-feat__list,.lc-feat--strip .lc-feat__list,.lc-feat--steps .lc-feat__list{--lc-cols:1}
+	.lc-feat--intro .lc-feat__media{width:140px;height:140px}
+}

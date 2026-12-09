@@ -1,0 +1,25 @@
+{
+  "title": "LC черновик: Избранное",
+  "slug": "lc-wishlist-draft",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "title_source": "manual",
+        "title": "Избранное",
+        "lead_source": "manual",
+        "lead": "Нажмите ♡ на карточке товара, чтобы сохранить его здесь."
+      }
+    },
+    {
+      "widget": "lc-wishlist",
+      "settings": {
+        "shop_link": {
+          "url": "@page:lc-catalog-draft"
+        }
+      }
+    }
+  ]
+}

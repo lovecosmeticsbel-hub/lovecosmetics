@@ -1,0 +1,49 @@
+{
+  "title": "Контакты",
+  "slug": "contacts",
+  "status": "publish",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "title_source": "manual",
+        "title": "Контакты",
+        "lead_source": "manual",
+        "lead": "Приходите в шоурум попробовать текстуры или пишите — ответим за 15 минут."
+      }
+    },
+    {
+      "widget": "lc-contacts",
+      "settings": {
+        "cards": [
+          {
+            "label": "Телефон",
+            "value": "<a href=\"tel:+375333041005\">+375 (33) 304-10-05</a>"
+          },
+          {
+            "label": "Адрес",
+            "value": "Найдуса, 1, пом. 208, Гродно",
+            "note": "Беларусь"
+          },
+          {
+            "label": "E-mail",
+            "value": "<a href=\"mailto:hello@lovecosmetics.by\">hello@lovecosmetics.by</a>"
+          }
+        ],
+        "socials": [
+          {
+            "network": "instagram",
+            "url": {
+              "url": "https://www.instagram.com/love.cosmetics.by/",
+              "is_external": "on"
+            }
+          }
+        ],
+        "map_mode": "decor",
+        "map_pin": "LoveCosmetics",
+        "map_label": "Карта: Найдуса, 1, пом. 208, Гродно"
+      }
+    }
+  ]
+}

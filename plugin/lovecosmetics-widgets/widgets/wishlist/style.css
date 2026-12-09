@@ -1,0 +1,18 @@
+/* LC Избранное — wishlist cards grid and the empty state. */
+.lc-wl .lc-track{--lc-cols:4}
+.lc-wl .lc-track__item{min-width:0}
+.lc-wl .lc-wl__loading{padding:48px 0;text-align:center;font-size:14px;color:var(--lc-color-text-muted)}
+.lc-wl .lc-wl__empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:72px 24px;border-radius:var(--lc-radius-lg);background:var(--lc-color-surface)}
+.lc-wl .lc-wl__empty-ico{width:96px;height:96px;margin-bottom:22px;color:var(--lc-color-secondary);stroke-width:1.1}
+.lc-wl .lc-wl__empty .lc-h2{font-size:30px}
+.lc-wl .lc-wl__empty p{max-width:420px;margin:12px auto 26px;color:var(--lc-color-text-muted)}
+.lc-wl .lc-wl__empty .lc-btn:hover{transform:translateY(-2px)}
+
+@media (max-width:1024px){
+	.lc-wl .lc-track{--lc-cols:3}
+}
+@media (max-width:767px){
+	.lc-wl .lc-track{--lc-cols:2;--lc-gap:12px}
+	.lc-wl .lc-wl__empty{padding:56px 20px}
+	.lc-wl .lc-wl__empty .lc-h2{font-size:24px}
+}

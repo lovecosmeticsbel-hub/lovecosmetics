@@ -1,0 +1,24 @@
+/* LC Таблица — table in a white card; rows become cards on mobile. */
+.lc-table{--lc-table-line:var(--lc-color-border)}
+.lc-table .lc-table__box{background:var(--lc-color-surface);border-radius:var(--lc-radius-lg);padding:8px 28px;font-size:14px}
+.lc-table .lc-table__table{width:100%;border-collapse:collapse;border:0;margin:0;background:none}
+.lc-table :is(.lc-table__head,.lc-table__cell){text-align:left;vertical-align:top;padding:16px 16px 16px 0;border:0;border-bottom:1px solid var(--lc-table-line);background:none}
+.lc-table :is(.lc-table__head,.lc-table__cell):last-child{padding-right:0}
+.lc-table .lc-table__head{font-size:12px;font-weight:600;color:var(--lc-color-text-muted);letter-spacing:.06em;text-transform:uppercase}
+.lc-table .lc-table__cell{color:var(--lc-color-text)}
+.lc-table .lc-table__cell b{font-weight:var(--lc-fw-strong);color:var(--lc-color-heading)}
+.lc-table tbody tr:last-child .lc-table__cell{border-bottom:0}
+
+@media (max-width:767px){
+	.lc-table .lc-table__box{background:none;padding:0}
+	.lc-table .lc-table__table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+	.lc-table .lc-table__table,.lc-table tbody{display:block}
+	.lc-table tbody{display:grid;gap:10px}
+	.lc-table .lc-table__row{display:block;background:var(--lc-color-surface);border-radius:var(--lc-radius-md);padding:6px 20px}
+	.lc-table .lc-table__cell{display:flex;justify-content:space-between;gap:16px;padding:12px 0;text-align:right}
+	.lc-table .lc-table__cell:first-child{text-align:left;font-size:15px}
+	.lc-table .lc-table__cell[data-label]:not([data-label=""])::before{content:attr(data-label);flex-shrink:0;text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--lc-color-text-muted);padding-top:2px}
+	.lc-table .lc-table__cell:first-child::before{display:none}
+	.lc-table tbody tr:last-child .lc-table__cell{border-bottom:1px solid var(--lc-table-line)}
+	.lc-table .lc-table__row .lc-table__cell:last-child{border-bottom:0}
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Мой аккаунт",
+  "slug": "my-account",
+  "status": "publish",
+  "content": "[woocommerce_my_account]",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "title_source": "manual",
+        "title": "Личный кабинет",
+        "lead_source": "none"
+      }
+    },
+    {
+      "widget": "lc-account",
+      "settings": {
+        "art_image": "@media:l-sheetmask",
+        "wishlist_link": {
+          "url": "@page:lc-wishlist-draft"
+        }
+      }
+    }
+  ]
+}
