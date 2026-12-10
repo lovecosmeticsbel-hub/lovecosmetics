@@ -120,6 +120,12 @@ $ids = wp_list_pluck( $tq::terms( 'product_brand', array( 'hide_empty' => true )
 $check( 'brand with 0 visible products is hidden', ! in_array( $brand->term_id, $ids, true ) );
 $ids = wp_list_pluck( $tq::terms( 'product_brand', array( 'hide_empty' => false ) ), 'term_id' );
 $check( 'shown when hide_empty is off', in_array( $brand->term_id, $ids, true ) );
+$catalog = get_page_by_path( 'lc-catalog-draft' );
+if ( $catalog instanceof WP_Post ) {
+	$visible = count( $tq::terms( 'product_brand', array( 'hide_empty' => true ) ) );
+	$html    = LoveCosmetics\Widgets\Components\Page_Content::html( $catalog->ID );
+	$check( 'catalog lead counts only brands with visible products', str_contains( $html, ' от ' . $tq::count_label( $visible, array( 'бренда', 'брендов', 'брендов' ) ) ), "ожидалось {$visible}" );
+}
 $limited = $tq::terms( 'product_brand', array( 'hide_empty' => true, 'limit' => 3 ) );
 $check( 'limit counts only non-empty brands', 3 === count( $limited ) && ! array_filter( $limited, static fn( $t ) => 0 === $tq::count( $t ) ) );
 '' === $saved_cnt ? delete_term_meta( $brand->term_id, $count_key ) : update_term_meta( $brand->term_id, $count_key, $saved_cnt );

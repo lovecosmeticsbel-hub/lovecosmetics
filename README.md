@@ -160,6 +160,7 @@ tools/wp.sh eval-file /tools/tests/page-builder.php          # ритм отст
 tools/wp.sh eval-file /tools/tests/product-page.php          # страница товара через шаблон: блоки, крошки, schema.org, уведомления; разделы описания не ломают вёрстку
 tools/wp.sh eval-file /tools/tests/product-card.php          # плашка скидки на карточке: у товара с объёмами — только у выбранного объёма со скидкой
 tools/wp.sh eval-file /tools/tests/blog.php                  # оглавление, время чтения, автор и товары статьи (nonce, права), страница статьи, рубрика, журнал
+tools/wp.sh eval-file /tools/tests/home.php                  # главная: главные категории без чисел, плитки «скидка» и «маска недели» из товаров, цвета плашек, ширина сайта
 ```
 
 Запускать без `--user` (тест очищает корзину текущего пользователя) и после `sample-delivery.php`. Код выхода 1 — есть падения.

@@ -16,6 +16,13 @@
 .lc :focus-visible{outline:none;box-shadow:var(--lc-focus-ring)}
 .lc [hidden]{display:none!important}
 
+/* Site width: page sections, header and footer share one content width and side padding.
+   Below ~1920px the content fills the screen minus the padding; Elementor's kit width is overridden. */
+:root{--lc-site-max:1400px;--lc-site-pad:32px}
+@media (max-width:1024px){:root{--lc-site-pad:24px}}
+@media (max-width:767px){:root{--lc-site-pad:16px}}
+.elementor .e-con.e-parent{--container-max-width:var(--lc-site-max)}
+
 .lc-visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* headings */
@@ -61,7 +68,7 @@
 /* tags / badges */
 .lc .lc-tag{display:inline-block;padding:5px 10px;font-size:10.5px;font-weight:var(--lc-fw-strong);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;line-height:1.3;background:var(--lc-color-accent);color:var(--lc-color-heading)}
 .lc .lc-tag--sale{background:var(--lc-color-primary);color:#fff;font-family:var(--lc-font-heading);font-weight:400;letter-spacing:0;font-size:12px}
-.lc .lc-tag--new{background:var(--lc-color-primary);color:#fff}
+.lc .lc-tag--new{background:var(--lc-tag-new-bg,#DDE7DA);color:var(--lc-tag-new-fg,#3D5A40)}
 .lc .lc-tag--featured{background:var(--lc-color-surface);color:var(--lc-color-primary);border:1px solid var(--lc-color-border-strong)}
 .lc .lc-tag--oos{background:var(--lc-color-surface);color:var(--lc-color-text-muted)}
 

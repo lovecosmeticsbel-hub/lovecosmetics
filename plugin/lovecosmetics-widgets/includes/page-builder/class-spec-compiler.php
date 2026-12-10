@@ -39,7 +39,7 @@ final class Spec_Compiler {
 	private const DEVICES = array( '', '_tablet', '_mobile' );
 
 	/** Side padding per device (design token --lc-side-pad). */
-	private const SIDE_PAD = array( 20, 20, 16 );
+	private const SIDE_PAD = array( 32, 24, 16 ); // Matches --lc-site-pad in core.css.
 
 	public static function compile( array $spec ): array {
 		$sections = array_values( array_filter( (array) ( $spec['sections'] ?? array() ), static fn( $s ) => ! empty( $s['widget'] ) ) );

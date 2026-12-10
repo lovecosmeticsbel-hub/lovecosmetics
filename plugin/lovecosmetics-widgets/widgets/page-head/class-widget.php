@@ -192,8 +192,8 @@ class Page_Head extends Widget_Base {
 			$text = str_replace( '{products}', Term_Query::count_label( Term_Context::product_count( $term ), Term_Context::forms( (string) $s['products_forms'] ) ), $text );
 		}
 		if ( str_contains( $text, '{brands}' ) ) {
-			$brands = get_terms( array( 'taxonomy' => 'product_brand', 'hide_empty' => true, 'fields' => 'count' ) );
-			$text   = str_replace( '{brands}', Term_Query::count_label( is_wp_error( $brands ) ? 0 : (int) $brands, Term_Context::forms( (string) $s['brands_forms'] ) ), $text );
+			$brands = count( Term_Query::terms( 'product_brand', array( 'hide_empty' => true ) ) ); // Same brands the shopper can open.
+			$text   = str_replace( '{brands}', Term_Query::count_label( $brands, Term_Context::forms( (string) $s['brands_forms'] ) ), $text );
 		}
 		return $text;
 	}

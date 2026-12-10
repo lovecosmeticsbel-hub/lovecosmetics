@@ -20,7 +20,6 @@ final class Woo_Skin {
 
 	public static function enqueue(): void {
 		$file = 'assets/css/woo-skin.css';
-		$ver  = ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? (string) filemtime( LCW_DIR . $file ) : LCW_VERSION;
-		wp_enqueue_style( self::HANDLE, LCW_URL . $file, array( Assets::CORE_HANDLE ), $ver );
+		wp_enqueue_style( self::HANDLE, LCW_URL . $file, array( Assets::CORE_HANDLE ), Assets::ver( $file ) );
 	}
 }

@@ -46,9 +46,9 @@ final class Assets {
 		return 'lcw-w-' . $slug;
 	}
 
-	/** Cache-busting by file mtime in development, plugin version otherwise. */
-	private static function ver( string $relative ): string {
+	/** ?ver= of a plugin file: its mtime, so every deploy busts browser caches; plugin version if unreadable. */
+	public static function ver( string $relative ): string {
 		$file = LCW_DIR . $relative;
-		return ( defined( 'WP_DEBUG' ) && WP_DEBUG && is_readable( $file ) ) ? (string) filemtime( $file ) : LCW_VERSION;
+		return is_readable( $file ) ? (string) filemtime( $file ) : LCW_VERSION;
 	}
 }

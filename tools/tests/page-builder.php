@@ -67,6 +67,15 @@ $check( 'content sections use the shared rhythm (no hand-set vertical padding)',
 $core = (string) file_get_contents( LCW_DIR . 'assets/css/core.css' );
 $check( 'empty sections take no room', str_contains( $core, '.e-con.e-parent:not(:has(.elementor-widget)){display:none}' ) );
 
+// Without WP_DEBUG too: a fixed ?ver= keeps the old CSS in visitors' browsers after a deploy.
+$assets = 'LoveCosmetics\Widgets\Assets';
+$check( 'asset version is the file mtime', (string) filemtime( LCW_DIR . 'widgets/header/style.css' ) === $assets::ver( 'widgets/header/style.css' ) );
+$check( 'missing file falls back to the plugin version', LCW_VERSION === $assets::ver( 'no/such/file.css' ) );
+wp_styles();
+do_action( 'wp_enqueue_scripts' );
+$src = wp_styles()->registered[ $assets::widget_handle( 'header' ) ]->ver ?? '';
+$check( 'widget styles are registered with it', (string) filemtime( LCW_DIR . 'widgets/header/style.css' ) === (string) $src, (string) $src );
+
 WP_CLI::log( sprintf( '%d passed, %d failed', $lc_passed, $lc_failed ) );
 if ( $lc_failed ) {
 	WP_CLI::halt( 1 );

@@ -12,6 +12,7 @@ use Elementor\Repeater;
 use LoveCosmetics\Widgets\Assets;
 use LoveCosmetics\Widgets\Brands\Brand_Profile;
 use LoveCosmetics\Widgets\Widget_Base;
+use LoveCosmetics\Widgets\Components\Card_Data;
 use LoveCosmetics\Widgets\Components\Chip;
 use LoveCosmetics\Widgets\Components\Icons;
 use LoveCosmetics\Widgets\Components\Link_Target;
@@ -143,11 +144,12 @@ class Hero extends Widget_Base {
 		);
 		$r->add_control( 'label', array( 'label' => esc_html__( 'Подпись', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'condition' => array( 'type' => array( 'photo', 'product', 'image' ) ) ) );
 		$r->add_control( 'sublabel', array( 'label' => esc_html__( 'Вторая строка подписи', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'condition' => array( 'type' => 'photo' ) ) );
-		$r->add_control( 'number', array( 'label' => esc_html__( 'Крупный текст', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'condition' => array( 'type' => 'promo' ) ) );
+		$r->add_control( 'number', array( 'label' => esc_html__( 'Крупный текст', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Пусто — скидка выбранного товара, например «−59%».', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'condition' => array( 'type' => 'promo' ) ) );
 		$r->add_control( 'text', array( 'label' => esc_html__( 'Текст', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 2, 'condition' => array( 'type' => 'promo' ) ) );
 		$r->add_control( 'code', array( 'label' => esc_html__( 'Промокод', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'condition' => array( 'type' => 'promo' ) ) );
-		$r->add_control( 'product', array( 'label' => esc_html__( 'Товар', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Фото и ссылка берутся из WooCommerce.', 'lovecosmetics-widgets' ), 'type' => Search_Select_Control::TYPE, 'search_type' => 'product', 'multiple' => false, 'label_block' => true, 'condition' => array( 'type' => 'product' ) ) );
-		$r->add_control( 'image', array( 'label' => esc_html__( 'Изображение', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Для товара — необязательно: заменит фото товара.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::MEDIA, 'default' => array( 'url' => '' ), 'condition' => array( 'type!' => 'promo' ) ) );
+		$r->add_control( 'cta', array( 'label' => esc_html__( 'Текст кнопки', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Показывается, когда у плитки есть ссылка и нет промокода.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'default' => esc_html__( 'Все акции', 'lovecosmetics-widgets' ), 'condition' => array( 'type' => 'promo' ) ) );
+		$r->add_control( 'product', array( 'label' => esc_html__( 'Товар', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Фото, название и цена берутся из WooCommerce. Для акции — фото и скидка.', 'lovecosmetics-widgets' ), 'type' => Search_Select_Control::TYPE, 'search_type' => 'product', 'multiple' => false, 'label_block' => true, 'condition' => array( 'type' => array( 'product', 'promo' ) ) ) );
+		$r->add_control( 'image', array( 'label' => esc_html__( 'Изображение', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Для товара и акции — необязательно: заменит фото товара.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::MEDIA, 'default' => array( 'url' => '' ) ) );
 		$r->add_control( 'image_alt', array( 'label' => esc_html__( 'Alt изображения', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'condition' => array( 'type' => array( 'photo', 'image' ) ) ) );
 		Link_Target::add_controls( $r, '', array( 'type' => array( 'photo', 'image', 'promo' ) ) );
 		$r->add_control( 'rows', array( 'label' => esc_html__( 'Высота', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SELECT, 'default' => '1', 'options' => array( '1' => esc_html__( '1 ряд', 'lovecosmetics-widgets' ), '2' => esc_html__( '2 ряда', 'lovecosmetics-widgets' ) ), 'separator' => 'before' ) );
@@ -354,37 +356,77 @@ class Hero extends Widget_Base {
 	}
 
 	private function render_promo_tile( array $tile, int $index ): void {
-		$link = Link_Target::resolve( $tile );
-		$code = trim( (string) $tile['code'] );
+		$product = $this->tile_product( $tile );
+		$code    = trim( (string) $tile['code'] );
+		$link    = Link_Target::resolve( $tile );
+		$link    = empty( $link['url'] ) && $product ? array( 'url' => $product->get_permalink() ) : $link;
 		// A promo code button cannot live inside a link, so a tile with a code is never a link.
 		$link = '' !== $code ? array( 'url' => '' ) : $link;
 		echo $this->tile_open( $tile, $index, 'promo', $link ); // phpcs:ignore WordPress.Security.EscapeOutput
-		if ( '' !== trim( (string) $tile['number'] ) ) {
-			echo '<p class="lc-hero__num">' . esc_html( $tile['number'] ) . '</p>';
+		$image = $this->product_image( $tile, $product, 'woocommerce_single', 'lc-hero__promo-img' );
+		echo $image; // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup.
+		echo '<span class="lc-hero__promo-body' . ( '' !== $image ? ' lc-hero__promo-body--img' : '' ) . '">';
+		$number = $this->promo_number( $tile, $product );
+		if ( '' !== $number ) {
+			echo '<span class="lc-hero__num">' . esc_html( $number ) . '</span>';
 		}
 		if ( '' !== trim( (string) $tile['text'] ) ) {
-			echo '<p class="lc-hero__promo-text">' . nl2br( esc_html( $tile['text'] ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped before nl2br.
+			echo '<span class="lc-hero__promo-text">' . nl2br( esc_html( $tile['text'] ) ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped before nl2br.
 		}
-		echo $this->promo_code_html( $code, 'lc-hero__code' ); // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '</span>';
+		if ( '' !== $code ) {
+			echo $this->promo_code_html( $code, 'lc-hero__code' ); // phpcs:ignore WordPress.Security.EscapeOutput
+		} elseif ( ! empty( $link['url'] ) && '' !== trim( (string) ( $tile['cta'] ?? '' ) ) ) {
+			printf( '<span class="lc-hero__cta">%s<span class="lc-hero__go">%s</span></span>', esc_html( $tile['cta'] ), Icons::svg( 'arrow-ur' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- icon markup.
+		}
 		echo $this->tile_close( $link ); // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 
+	/** The big text: as typed, else the picked product's discount ("−59%"), else nothing. */
+	private function promo_number( array $tile, ?\WC_Product $product ): string {
+		$typed = trim( (string) $tile['number'] );
+		if ( '' !== $typed || ! $product ) {
+			return $typed;
+		}
+		$discount = Card_Data::discount( $product );
+		return $discount > 0 ? '−' . $discount . '%' : '';
+	}
+
 	private function render_product_tile( array $tile, int $index ): void {
-		$id      = Term_Query::ids( $tile['product'] ?? '' )[0] ?? 0;
-		$product = $id ? wc_get_product( $id ) : null;
-		$visible = $product && $product->is_visible();
-		$link    = array( 'url' => $visible ? $product->get_permalink() : '' );
+		$product = $this->tile_product( $tile );
+		$link    = array( 'url' => $product ? $product->get_permalink() : '' );
 		echo $this->tile_open( $tile, $index, 'product', $link ); // phpcs:ignore WordPress.Security.EscapeOutput
 		if ( '' !== trim( (string) $tile['label'] ) ) {
 			echo '<span class="lc-hero__label">' . esc_html( $tile['label'] ) . '</span>';
 		}
-		$image_id = (int) ( $tile['image']['id'] ?? 0 ) ?: ( $visible ? (int) $product->get_image_id() : 0 );
-		if ( $image_id ) {
-			echo wp_get_attachment_image( $image_id, 'woocommerce_single', false, array( 'class' => 'lc-hero__tile-img', 'alt' => $visible ? $product->get_name() : '', 'loading' => 'lazy' ) );
-		} elseif ( $visible ) {
-			echo '<span class="lc-visually-hidden">' . esc_html( $product->get_name() ) . '</span>';
+		echo $this->product_image( $tile, $product, 'woocommerce_single', 'lc-hero__tile-img' ); // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup.
+		if ( $product ) {
+			$price = Card_Data::price( $product, true );
+			printf(
+				'<span class="lc-hero__glass lc-hero__pinfo"><span><span class="lc-hero__pname">%1$s</span><span class="lc-hero__price">%2$s%3$s</span></span><span class="lc-hero__go">%4$s</span></span>',
+				esc_html( $product->get_name() ),
+				wp_kses_post( $price['current'] ),
+				'' !== $price['regular'] ? '<s>' . wp_kses_post( $price['regular'] ) . '</s>' : '',
+				Icons::svg( 'arrow-ur' ) // phpcs:ignore WordPress.Security.EscapeOutput -- icon markup.
+			);
 		}
 		echo $this->tile_close( $link ); // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+
+	/** The tile's product when it is visible in the shop, else null. */
+	private function tile_product( array $tile ): ?\WC_Product {
+		$id      = Term_Query::ids( $tile['product'] ?? '' )[0] ?? 0;
+		$product = $id ? wc_get_product( $id ) : null;
+		return $product && $product->is_visible() ? $product : null;
+	}
+
+	/** The tile's own image, else the product photo. */
+	private function product_image( array $tile, ?\WC_Product $product, string $size, string $class ): string {
+		$image_id = (int) ( $tile['image']['id'] ?? 0 ) ?: ( $product ? (int) $product->get_image_id() : 0 );
+		if ( ! $image_id ) {
+			return '';
+		}
+		return (string) wp_get_attachment_image( $image_id, $size, false, array( 'class' => $class, 'alt' => $product ? $product->get_name() : '', 'loading' => 'lazy' ) );
 	}
 
 	private function render_image_tile( array $tile, int $index ): void {

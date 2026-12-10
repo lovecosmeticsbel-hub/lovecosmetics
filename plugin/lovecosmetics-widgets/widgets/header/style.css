@@ -1,5 +1,5 @@
 /* LC Хедер */
-.lc.lc-hdr{--lc-hdr-max:1400px;--lc-hdr-pad:20px;--lc-hdr-bg:color-mix(in srgb,var(--lc-color-bg) 88%,transparent);--lc-hdr-active:var(--lc-color-surface);position:relative;z-index:40}
+.lc.lc-hdr{--lc-hdr-max:calc(var(--lc-site-max,1400px) + 2*var(--lc-site-pad,32px));--lc-hdr-pad:var(--lc-site-pad,32px);--lc-hdr-bg:color-mix(in srgb,var(--lc-color-bg) 88%,transparent);--lc-hdr-active:var(--lc-color-surface);position:relative;z-index:40}
 /* the Elementor container holding a sticky header sticks to the top of the window */
 .e-con:has(> .elementor-widget-lc-header .lc-hdr--sticky),.e-con:has(> .e-con-inner > .elementor-widget-lc-header .lc-hdr--sticky){position:sticky;top:var(--lc-hdr-top,0px);z-index:50}
 /* the site-wide header (Site_Header, printed after <body>) sticks as a whole */
@@ -17,7 +17,7 @@
 
 .lc .lc-hdr__nav ul{display:flex;gap:4px;font-size:14px}
 .lc .lc-hdr__nav li{position:relative}
-.lc .lc-hdr__nav a{display:block;padding:9px 16px;border-radius:999px;color:var(--lc-color-heading);transition:background-color .2s}
+.lc .lc-hdr__nav a{display:block;white-space:nowrap;padding:9px 16px;border-radius:999px;color:var(--lc-color-heading);transition:background-color .2s}
 .lc .lc-hdr__nav a:hover,.lc .lc-hdr__nav :is(.current-menu-item,.current-menu-ancestor) > a{background:var(--lc-hdr-active)}
 .lc .lc-hdr__nav .sub-menu{position:absolute;left:0;top:100%;display:none;flex-direction:column;gap:0;min-width:220px;padding:8px;background:var(--lc-color-surface);border-radius:var(--lc-radius-md);box-shadow:var(--lc-shadow-2);z-index:5}
 .lc .lc-hdr__nav .sub-menu a{border-radius:var(--lc-radius-sm);padding:9px 12px}
@@ -81,6 +81,13 @@
 .lc .lc-hdr__mini .woocommerce-mini-cart__empty-message{margin:auto 0;padding:40px 0;text-align:center;color:var(--lc-color-text-muted)}
 .lc .lc-hdr__mini .blockUI.blockOverlay{background:var(--lc-color-bg)!important}
 
+/* narrow desktops: tighter menu; below 1200px the menu no longer fits in one line, so the burger takes over */
+@media (max-width:1439px){ .lc .lc-hdr__nav a{padding:9px 11px} }
+@media (max-width:1199px){
+	.lc .lc-hdr__nav{display:none}
+	.lc .lc-hdr__burger{display:flex}
+	.lc .lc-hdr__logo{margin-right:auto}
+}
 @media (max-width:1024px){
 	.lc .lc-hdr__nav{display:none}
 	.lc .lc-hdr__burger{display:flex}

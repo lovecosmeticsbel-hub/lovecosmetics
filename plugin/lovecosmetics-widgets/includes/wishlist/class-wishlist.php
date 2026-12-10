@@ -26,8 +26,8 @@ final class Wishlist {
 	}
 
 	public static function register_assets(): void {
-		wp_register_style( self::HANDLE, LCW_URL . 'assets/css/wishlist.css', array( Assets::CORE_HANDLE ), self::ver( 'assets/css/wishlist.css' ) );
-		wp_register_script( self::HANDLE, LCW_URL . 'assets/js/wishlist.js', array(), self::ver( 'assets/js/wishlist.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_register_style( self::HANDLE, LCW_URL . 'assets/css/wishlist.css', array( Assets::CORE_HANDLE ), Assets::ver( 'assets/css/wishlist.css' ) );
+		wp_register_script( self::HANDLE, LCW_URL . 'assets/js/wishlist.js', array(), Assets::ver( 'assets/js/wishlist.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 		// The heart style loads in the head together with the card style (otherwise it would only arrive in the footer).
 		$card = wp_styles()->query( Assets::CARD_HANDLE );
 		if ( $card && ! in_array( self::HANDLE, $card->deps, true ) ) {
@@ -74,10 +74,5 @@ final class Wishlist {
 			'ids'    => Store::get( $user ),
 		);
 		wp_add_inline_script( self::HANDLE, 'window.lcwWishlist=' . wp_json_encode( $config ) . ';', 'before' );
-	}
-
-	private static function ver( string $relative ): string {
-		$file = LCW_DIR . $relative;
-		return ( defined( 'WP_DEBUG' ) && WP_DEBUG && is_readable( $file ) ) ? (string) filemtime( $file ) : LCW_VERSION;
 	}
 }

@@ -75,13 +75,15 @@
           },
           {
             "type": "promo",
-            "number": "−59%",
+            "number": "",
             "text": "на эссенции Mixsoon\nи другие товары со скидкой",
             "rows": "1",
             "link_type": "url",
             "link": {
               "url": "@page:lc-sale-draft"
-            }
+            },
+            "product": "@product:fermentirovannaya-essencziya-kompleksnogo-dejstviya-s-bobami-mixsoon-mung-bean-seed-essence-100-ml",
+            "cta": "Все акции"
           },
           {
             "type": "product",
@@ -98,7 +100,7 @@
         "heading_title": "Категории",
         "heading_more_text": "Весь каталог",
         "heading_more_link": {
-          "url": "@term_link:product_cat:uhod-za-liczom"
+          "url": "@page:lc-catalog-draft"
         },
         "source": "manual",
         "hide_empty": "yes",
@@ -106,76 +108,31 @@
         "layout": "carousel",
         "arrows": "yes",
         "nav_position": "top",
+        "show_count": "",
+        "columns": 5,
+        "columns_tablet": 3.2,
+        "columns_mobile": 2.2,
+        "shape": "square",
         "items": [
           {
-            "term": "@product_cat:ochishhenie",
-            "name": "",
-            "tint": "#F6E6E4"
-          },
-          {
-            "term": "@product_cat:tonizirovanie",
-            "name": "",
-            "tint": "#F3DCDD"
-          },
-          {
-            "term": "@product_cat:syvorotki-i-ampuly",
-            "name": "Сыворотки и ампулы",
-            "tint": "#EFE8F3"
-          },
-          {
-            "term": "@product_cat:uvlazhnenie",
-            "name": "",
-            "tint": "#E6EFF3"
-          },
-          {
-            "term": "@product_cat:maski",
-            "name": "",
-            "tint": "#EAF0EA"
-          },
-          {
-            "term": "@product_cat:zashhita-ot-solncza",
-            "name": "SPF",
-            "tint": "#FBF0DC"
-          },
-          {
-            "term": "@product_cat:dlya-kozhi-vokrug-glaz",
-            "name": "",
-            "tint": "#F3E3DA"
-          },
-          {
-            "term": "@product_cat:pilingi",
-            "name": "",
-            "tint": "#F6E6E4"
-          },
-          {
-            "term": "@product_cat:patchi",
-            "name": "",
-            "tint": "#EFE8F3"
-          },
-          {
-            "term": "@product_cat:napravlennyj-uhod",
-            "name": "",
-            "tint": "#E6EFF3"
+            "term": "@product_cat:uhod-za-liczom",
+            "name": ""
           },
           {
             "term": "@product_cat:makiyazh",
-            "name": "",
-            "tint": "#F3E3DA"
+            "name": ""
           },
           {
             "term": "@product_cat:volosy",
-            "name": "",
-            "tint": "#E4ECF4"
+            "name": ""
           },
           {
             "term": "@product_cat:telo",
-            "name": "",
-            "tint": "#EAF0EA"
+            "name": ""
           },
           {
             "term": "@product_cat:nabory-i-boksy",
-            "name": "Наборы и боксы",
-            "tint": "#F3DCDD"
+            "name": ""
           }
         ]
       }

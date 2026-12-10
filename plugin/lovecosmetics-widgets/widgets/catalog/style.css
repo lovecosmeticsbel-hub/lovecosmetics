@@ -50,7 +50,8 @@
 .lc-cat .lc-cat__sort{width:auto;padding:10px 40px 10px 16px;border-radius:999px;appearance:none;-webkit-appearance:none;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238A3A44' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center}
 
 /* grid */
-.lc-cat .lc-cat__grid{--lc-cols:3;display:grid;grid-template-columns:repeat(var(--lc-cols),minmax(0,1fr));gap:28px 20px}
+/* at most --lc-cols columns, but a card never narrower than --lc-card-min: wide screens get more columns, narrow ones fewer */
+.lc-cat .lc-cat__grid{--lc-cols:5;--lc-card-min:230px;--lc-col-gap:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(var(--lc-card-min),calc((100% - (var(--lc-cols) - 1) * var(--lc-col-gap)) / var(--lc-cols))),1fr));gap:28px var(--lc-col-gap)}
 .lc-cat .lc-cat__item{min-width:0;display:flex}
 .lc-cat .lc-cat__item>*{flex:1}
 .lc-cat .lc-cat__empty{background:var(--lc-color-surface);border-radius:var(--lc-radius-lg);padding:48px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;color:var(--lc-color-text-muted)}
@@ -67,6 +68,7 @@
 /* tablet and mobile: filters become a drawer */
 @media (max-width:1024px){
 	.lc-cat{grid-template-columns:minmax(0,1fr)}
+	.lc-cat .lc-cat__grid{--lc-card-min:200px}
 	.lc-cat .lc-cat__filters,.lc-cat-sticky-yes .lc-cat .lc-cat__filters{position:fixed;inset:0 auto 0 0;top:0;width:min(360px,90vw);z-index:100000;border-radius:0 var(--lc-radius-lg) var(--lc-radius-lg) 0;overflow:auto;overscroll-behavior:contain;transform:translateX(-105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
 	.lc-cat .lc-cat__filters.is-open{transform:none;visibility:visible;box-shadow:var(--lc-shadow-3);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 	.lc-cat .lc-cat__backdrop{position:fixed;inset:0;z-index:99999;background:rgba(30,12,16,.35)}
@@ -75,7 +77,7 @@
 	.lc-cat .lc-cat__factions{position:sticky;bottom:-24px;background:inherit;padding:12px 0 24px;margin-bottom:-24px}
 }
 @media (max-width:767px){
-	.lc-cat .lc-cat__grid{--lc-cols:2;gap:20px 12px}
+	.lc-cat .lc-cat__grid{--lc-cols:2;--lc-card-min:0px;--lc-col-gap:12px;row-gap:20px}
 	.lc-cat .lc-cat__toolbar{gap:12px}
 	.lc-cat .lc-cat__found{order:3;width:100%}
 }

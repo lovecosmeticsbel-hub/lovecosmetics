@@ -32,18 +32,34 @@
 .lc-hero .lc-hero__go{width:40px;height:40px;border-radius:50%;background:var(--lc-color-primary);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .25s}
 .lc-hero a.lc-hero__tile:is(:hover,:focus-visible) .lc-hero__go{transform:rotate(45deg)}
 
-.lc-hero .lc-hero__tile--promo{background:#F3D3D4;padding:28px}
-.lc-hero .lc-hero__num{font-family:var(--lc-font-heading);font-size:clamp(64px,7vw,96px);font-weight:300;letter-spacing:-.05em;line-height:1;color:var(--lc-color-primary)}
+.lc-hero .lc-hero__tile--promo{background:#F3D3D4;padding:28px;container-type:inline-size;display:flex;flex-direction:column}
+.lc-hero .lc-hero__promo-body{position:relative;z-index:2;display:flex;flex-direction:column}
+.lc-hero .lc-hero__promo-body--img{max-width:62%}
+.lc-hero .lc-hero__promo-body--img .lc-hero__num{font-size:min(96px,22cqi)}
+.lc-hero .lc-hero__num{font-family:var(--lc-font-heading);font-size:clamp(64px,7vw,96px);font-size:min(96px,30cqi);white-space:nowrap;font-weight:300;letter-spacing:-.05em;line-height:1;color:var(--lc-color-primary)}
 .lc-hero .lc-hero__promo-text{font-size:15px;margin-top:10px;line-height:1.5}
+.lc-hero .lc-hero__promo-img{position:absolute;right:-4%;bottom:-8%;width:42%;height:84%;object-fit:contain;object-position:bottom right;mix-blend-mode:multiply;transform:rotate(8deg);transition:transform .5s cubic-bezier(.2,.7,.2,1);z-index:1;pointer-events:none}
+.lc-hero a.lc-hero__tile--promo:is(:hover,:focus-visible) .lc-hero__promo-img{transform:rotate(3deg) scale(1.04)}
 .lc-hero .lc-hero__code{position:absolute;left:28px;bottom:28px}
+.lc-hero .lc-hero__cta{position:relative;z-index:2;margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:14px;font-weight:var(--lc-fw-strong);color:var(--lc-color-heading)}
+.lc-hero .lc-hero__cta .lc-hero__go{width:34px;height:34px}
+.lc-hero a.lc-hero__tile:is(:hover,:focus-visible) .lc-hero__cta .lc-hero__go{transform:rotate(45deg)}
 
-.lc-hero .lc-hero__tile--product{display:flex;align-items:center;justify-content:center}
-.lc-hero .lc-hero__tile--product .lc-hero__tile-img{width:72%;height:72%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.lc-hero .lc-hero__tile--product{display:flex;align-items:flex-start;justify-content:center;background:radial-gradient(120% 90% at 50% 30%,#fff 0,#F8E8E7 60%,#F3D9D9 100%)}
+.lc-hero .lc-hero__tile--product .lc-hero__tile-img{width:auto;height:calc(100% - 118px);max-width:78%;margin-top:44px;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .lc-hero a.lc-hero__tile--product:is(:hover,:focus-visible) .lc-hero__tile-img{transform:scale(1.06) rotate(-3deg)}
+.lc-hero .lc-hero__tile--product .lc-hero__label{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.8);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.lc-hero .lc-hero__pinfo{left:14px;right:14px;bottom:14px;padding:12px 12px 12px 16px;border-radius:18px}
+.lc-hero .lc-hero__pname{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35}
+.lc-hero .lc-hero__price{display:flex;align-items:baseline;gap:8px;margin-top:2px;font-family:var(--lc-font-heading);font-size:18px;color:var(--lc-color-primary)}
+.lc-hero .lc-hero__price s{font-family:var(--lc-font-body);font-size:13px;color:var(--lc-color-text-muted)}
 .lc-hero .lc-hero__label{position:absolute;left:20px;top:18px;font-size:13px;font-weight:var(--lc-fw-strong);z-index:2}
 .lc-hero .lc-hero__tile--image .lc-hero__label{color:#fff}
 
-@media (max-width:1024px){
+/* below 1280px three columns squeeze the main slide: it takes the full row, tiles go under it */
+/* the «Ширины колонок» control writes its desktop value for every width above 1024px, so it is overridden here */
+@media (min-width:1025px) and (max-width:1279px){ .lc-hero{grid-template-columns:1fr 1fr!important} }
+@media (max-width:1279px){
 	.lc-hero{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(250px,auto)}
 	.lc-hero .lc-hero__main{grid-column:1/-1;grid-row:auto;min-height:520px}
 	.lc-hero .lc-hero__tile--rows-2{min-height:520px}

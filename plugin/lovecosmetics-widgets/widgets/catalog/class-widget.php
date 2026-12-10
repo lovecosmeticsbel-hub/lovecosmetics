@@ -108,11 +108,12 @@ class Catalog extends Widget_Base {
 		$this->add_responsive_control(
 			'columns',
 			array(
-				'label'           => esc_html__( 'Колонки', 'lovecosmetics-widgets' ),
+				'label'           => esc_html__( 'Колонки (не больше)', 'lovecosmetics-widgets' ),
+				'description'     => esc_html__( 'На узком экране колонок меньше: карточка не уже 230 px.', 'lovecosmetics-widgets' ),
 				'type'            => Controls_Manager::NUMBER,
 				'min'             => 1,
 				'max'             => 6,
-				'default'         => 3,
+				'default'         => 5,
 				'tablet_default'  => 3,
 				'mobile_default'  => 2,
 				'selectors'       => array( '{{WRAPPER}} .lc-cat__grid' => '--lc-cols: {{VALUE}};' ),

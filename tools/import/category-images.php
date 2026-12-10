@@ -20,6 +20,7 @@ const LCI_CATEGORY_IMAGES = array(
 	'zashhita-ot-solncza' => 'c-cat-spf',
 	'volosy'              => 'c-cat-volosy',
 	'makiyazh'            => 'c-cat-makiyazh',
+	'uhod-za-liczom'      => 'c-cat-syvorotki',
 );
 
 function lci_media_id( string $key ): int {
