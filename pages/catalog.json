@@ -12,7 +12,8 @@
         },
         "cart_link": {
           "url": "@page:lc-cart-draft"
-        }
+        },
+        "logo_source": "mark"
       },
       "container": {
         "padding": 0,
@@ -36,42 +37,16 @@
       "settings": {
         "show_heading": "",
         "shape": "chips",
-        "source": "manual",
+        "source": "top",
         "show_count": "",
         "all_text": "Все",
         "all_link": {
           "url": "@page:lc-catalog-draft"
         },
-        "items": [
-          {
-            "term": "@product_cat:ochishhenie",
-            "name": "Очищение"
-          },
-          {
-            "term": "@product_cat:tonery-i-essenczii",
-            "name": "Тонеры"
-          },
-          {
-            "term": "@product_cat:syvorotki-i-ampuly",
-            "name": "Сыворотки"
-          },
-          {
-            "term": "@product_cat:krema-dlya-licza",
-            "name": "Кремы"
-          },
-          {
-            "term": "@product_cat:zashhita-ot-solncza",
-            "name": "SPF"
-          },
-          {
-            "term": "@product_cat:maski",
-            "name": "Маски"
-          },
-          {
-            "term": "@product_cat:telo",
-            "name": "Тело"
-          }
-        ]
+        "hide_empty": "yes",
+        "orderby": "count",
+        "order": "DESC",
+        "limit": 0
       }
     },
     {
@@ -84,7 +59,7 @@
             "type": "category",
             "label": "Категория",
             "open": "yes",
-            "limit": 8
+            "limit": 0
           },
           {
             "type": "price",

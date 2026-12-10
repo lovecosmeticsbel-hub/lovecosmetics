@@ -13,6 +13,7 @@
 .lc .lc-hdr__bar{background:var(--lc-hdr-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .lc .lc-hdr__logo{display:flex;align-items:center;gap:10px;flex-shrink:0;font-family:var(--lc-font-heading);font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--lc-color-primary)}
 .lc .lc-hdr__logo img{height:40px;width:auto}
+.lc .lc-hdr__mark{width:40px;height:40px;flex-shrink:0;font-family:var(--lc-font-heading)}
 
 .lc .lc-hdr__nav ul{display:flex;gap:4px;font-size:14px}
 .lc .lc-hdr__nav li{position:relative}
@@ -92,6 +93,7 @@
 	.lc .lc-hdr__cart-label{display:none}
 	.lc .lc-hdr__cart-ico{display:block}
 	.lc .lc-hdr__logo{font-size:17px}
+	.lc .lc-hdr__mark{width:34px;height:34px}
 	.lc .lc-hdr__search{padding:14px 0 18px}
 	.lc .lc-hdr__search input[type=search]{height:44px;padding:0 14px}
 	.lc .lc-hdr__search .lc-btn{flex:none;height:44px;padding:0 18px}

@@ -12,7 +12,8 @@
         },
         "cart_link": {
           "url": "@page:lc-cart-draft"
-        }
+        },
+        "logo_source": "mark"
       },
       "container": {
         "padding": 0,
@@ -62,7 +63,8 @@
         "context_source": "auto",
         "context_id": "@product:lifting-syvorotka-s-povyshennoj-dozoj-peptidov-i-kollagena-purcell-82-high-dose-peptide-formula-30-ml-2",
         "limit": 8,
-        "layout": "carousel"
+        "layout": "carousel",
+        "nav_position": "top"
       }
     }
   ]

@@ -50,7 +50,7 @@ class Header extends Widget_Base {
 		$this->start_controls_section( 'section_brand', array( 'label' => esc_html__( 'Логотип и объявление', 'lovecosmetics-widgets' ) ) );
 		$this->add_control( 'ann_text', array( 'label' => esc_html__( 'Строка объявления (пусто — скрыть)', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'default' => 'Бесплатная доставка от 100 Br · Подарок к каждому заказу', 'label_block' => true ) );
 		$this->add_control( 'ann_link', array( 'label' => esc_html__( 'Ссылка объявления', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::URL, 'condition' => array( 'ann_text!' => '' ) ) );
-		$this->add_control( 'logo_source', array( 'label' => esc_html__( 'Логотип', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SELECT, 'default' => 'site', 'separator' => 'before', 'options' => array( 'site' => esc_html__( 'Логотип сайта (Внешний вид → Настроить)', 'lovecosmetics-widgets' ), 'image' => esc_html__( 'Картинка', 'lovecosmetics-widgets' ), 'text' => esc_html__( 'Только текст', 'lovecosmetics-widgets' ) ) ) );
+		$this->add_control( 'logo_source', array( 'label' => esc_html__( 'Логотип', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SELECT, 'default' => 'site', 'separator' => 'before', 'options' => array( 'site' => esc_html__( 'Логотип сайта (Внешний вид → Настроить)', 'lovecosmetics-widgets' ), 'image' => esc_html__( 'Картинка', 'lovecosmetics-widgets' ), 'mark' => esc_html__( 'Знак Lc и текст', 'lovecosmetics-widgets' ), 'text' => esc_html__( 'Только текст', 'lovecosmetics-widgets' ) ) ) );
 		$this->add_control( 'logo_image', array( 'label' => esc_html__( 'Картинка логотипа', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::MEDIA, 'condition' => array( 'logo_source' => 'image' ) ) );
 		$this->add_control( 'logo_text', array( 'label' => esc_html__( 'Текст логотипа (пусто — название сайта)', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'default' => 'lovecosmetics' ) );
 		$this->add_responsive_control( 'logo_height', array( 'label' => esc_html__( 'Высота логотипа', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SLIDER, 'size_units' => array( 'px' ), 'range' => array( 'px' => array( 'min' => 16, 'max' => 120 ) ), 'selectors' => array( '{{WRAPPER}} .lc-hdr__logo img' => 'height: {{SIZE}}{{UNIT}};' ) ) );
@@ -157,23 +157,35 @@ class Header extends Widget_Base {
 		echo '<p class="lc-hdr__ann">' . ( '' !== $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $text ) . '</a>' : esc_html( $text ) ) . '</p>';
 	}
 
+	/** The round «Lc» mark of the design; drawn in the heading font, coloured like the logo text. */
+	private const LOGO_MARK = '<svg class="lc-hdr__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="20" y="25.5" text-anchor="middle" font-size="14" font-style="italic" fill="currentColor">Lc</text></svg>';
+
 	private function render_logo( array $s ): void {
 		$name = '' !== trim( (string) $s['logo_text'] ) ? (string) $s['logo_text'] : get_bloginfo( 'name' );
-		$img  = '';
-		if ( 'image' === $s['logo_source'] && ! empty( $s['logo_image']['id'] ) ) {
-			$img = wp_get_attachment_image( (int) $s['logo_image']['id'], 'medium', false, array( 'alt' => '', 'loading' => 'eager' ) );
-		} elseif ( 'site' === $s['logo_source'] && has_custom_logo() ) {
-			$img = wp_get_attachment_image( (int) get_theme_mod( 'custom_logo' ), 'medium', false, array( 'alt' => '', 'loading' => 'eager' ) );
-		}
+		$img  = $this->logo_image( $s );
 		printf(
 			'<a class="lc-hdr__logo" href="%1$s" aria-label="%2$s">%3$s<span%4$s>%5$s</span></a>',
 			esc_url( home_url( '/' ) ),
 			/* translators: %s: site name */
 			esc_attr( sprintf( __( '%s — на главную', 'lovecosmetics-widgets' ), get_bloginfo( 'name' ) ) ),
-			$img, // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup.
-			'' !== $img ? ' class="lc-visually-hidden"' : '',
+			$img, // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup or the static mark.
+			'' !== $img && 'mark' !== $s['logo_source'] ? ' class="lc-visually-hidden"' : '',
 			esc_html( $name )
 		);
+	}
+
+	/** Markup shown before the logo text: an uploaded or site logo, the design's mark, or nothing. */
+	private function logo_image( array $s ): string {
+		if ( 'mark' === $s['logo_source'] ) {
+			return self::LOGO_MARK;
+		}
+		if ( 'image' === $s['logo_source'] && ! empty( $s['logo_image']['id'] ) ) {
+			return (string) wp_get_attachment_image( (int) $s['logo_image']['id'], 'medium', false, array( 'alt' => '', 'loading' => 'eager' ) );
+		}
+		if ( 'site' === $s['logo_source'] && has_custom_logo() ) {
+			return (string) wp_get_attachment_image( (int) get_theme_mod( 'custom_logo' ), 'medium', false, array( 'alt' => '', 'loading' => 'eager' ) );
+		}
+		return '';
 	}
 
 	/** A WordPress menu without item ids (the same menu may be printed twice: bar and drawer). */

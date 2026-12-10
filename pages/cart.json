@@ -12,7 +12,8 @@
         },
         "cart_link": {
           "url": "@page:lc-cart-draft"
-        }
+        },
+        "logo_source": "mark"
       },
       "container": {
         "padding": 0,
@@ -50,7 +51,8 @@
         "heading_more_text": "",
         "source": "bestsellers",
         "limit": 8,
-        "layout": "carousel"
+        "layout": "carousel",
+        "nav_position": "top"
       }
     }
   ]

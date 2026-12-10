@@ -14,7 +14,8 @@
         },
         "wishlist_link": {
           "url": "@page:lc-wishlist-draft"
-        }
+        },
+        "logo_source": "mark"
       },
       "container": {
         "padding": 0,

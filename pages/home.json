@@ -12,7 +12,8 @@
         },
         "cart_link": {
           "url": "@page:lc-cart-draft"
-        }
+        },
+        "logo_source": "mark"
       },
       "container": {
         "padding": 0,
@@ -35,29 +36,58 @@
             "btn_style": "light",
             "btn_link_type": "product_cat",
             "btn_link_product_cat": "@product_cat:uhod-za-liczom",
-            "disc_text": "новинка\nPDRN",
+            "disc_text": "лифтинг\nс пептидами",
             "disc_link_type": "product",
-            "disc_link_product": "@product:intensivno-uvlazhnyayushhaya-maska-s-pdrn-real-barrier-watery-hyal-serum-mask"
+            "disc_link_product": "@product:lifting-syvorotka-s-povyshennoj-dozoj-peptidov-i-kollagena-purcell-82-high-dose-peptide-formula-30-ml-2",
+            "image": "@media:p-hero-purcell-peptide"
+          },
+          {
+            "chip": "VT Cosmetics",
+            "title": "Витамин C\nдля сияния",
+            "text": "Капсульный крем VT убирает тусклость и выравнивает тон.",
+            "btn_text": "Подробнее",
+            "btn_style": "light",
+            "btn_link_type": "product",
+            "btn_link_product": "@product:osvetlyayushhij-kapsulnyj-krem-s-vitaminom-c-vt-cosmetics-vitamin-c-astaxanthin-capsule-cream-50-ml",
+            "image": "@media:p-hero-vt-vitamin-c"
+          },
+          {
+            "chip": "Lador",
+            "title": "Парфюм\nдля волос",
+            "text": "Масло Our Leaf питает сухие и окрашенные волосы, не утяжеляет и дарит аромат зелёной розы.",
+            "btn_text": "Подробнее",
+            "btn_style": "light",
+            "btn_link_type": "product",
+            "btn_link_product": "@product:uvlazhnyayushhee-maslo-dlya-volos-s-aromatom-zelyonoj-rozy-lador-perfumed-hair-oil-03-our-leaf-30-ml",
+            "image": "@media:p-hero-lador-oil"
           }
         ],
         "tiles": [
           {
-            "type": "product",
+            "type": "photo",
             "label": "Ритуал очищения",
+            "sublabel": "Гель-маска Round Lab с камелией",
             "rows": "2",
-            "product": "@product:gel-penka-s-czentelloj-dlya-delikatnogo-umyvaniya-cuskin-dr-solution-cicaming-cleanser-gel-foam-150-ml"
+            "image": "@media:l-cleansing",
+            "image_alt": "Девушка умывается пенкой",
+            "link_type": "product",
+            "link_product": "@product:gel-maska-dlya-ochishheniya-kozhi-c-kameliej-round-lab-camellia-deep-collagen-jelly-mask-cleanser-150-ml-2"
           },
           {
-            "type": "product",
-            "label": "Хит недели",
+            "type": "promo",
+            "number": "−59%",
+            "text": "на эссенции Mixsoon\nи другие товары со скидкой",
             "rows": "1",
-            "product": "@product:lifting-syvorotka-s-povyshennoj-dozoj-peptidov-i-kollagena-purcell-82-high-dose-peptide-formula-30-ml-2"
+            "link_type": "url",
+            "link": {
+              "url": "@page:lc-sale-draft"
+            }
           },
           {
             "type": "product",
             "label": "Маска недели",
             "rows": "1",
-            "product": "@product:ultratonkaya-tkanevaya-maska-s-czentelloj-medicube-super-cica-calming-mask"
+            "product": "@product:tkanevaya-lifting-maska-s-pdrn-i-peptidami-medicube-pdrn-pink-peptide-serum-mask"
           }
         ]
       }
@@ -71,24 +101,35 @@
           "url": "@term_link:product_cat:uhod-za-liczom"
         },
         "source": "manual",
+        "hide_empty": "yes",
+        "image_fallback": "yes",
+        "layout": "carousel",
+        "arrows": "yes",
+        "nav_position": "top",
         "items": [
           {
             "term": "@product_cat:ochishhenie",
+            "name": "",
             "tint": "#F6E6E4"
           },
           {
-            "term": "@product_cat:tonery-i-essenczii",
-            "name": "Тонеры",
+            "term": "@product_cat:tonizirovanie",
+            "name": "",
             "tint": "#F3DCDD"
           },
           {
             "term": "@product_cat:syvorotki-i-ampuly",
-            "name": "Сыворотки",
-            "tint": "#F8ECE6"
+            "name": "Сыворотки и ампулы",
+            "tint": "#EFE8F3"
           },
           {
-            "term": "@product_cat:krema-dlya-licza",
-            "name": "Кремы",
+            "term": "@product_cat:uvlazhnenie",
+            "name": "",
+            "tint": "#E6EFF3"
+          },
+          {
+            "term": "@product_cat:maski",
+            "name": "",
             "tint": "#EAF0EA"
           },
           {
@@ -97,17 +138,44 @@
             "tint": "#FBF0DC"
           },
           {
-            "term": "@product_cat:maski",
-            "tint": "#F9E3DA"
+            "term": "@product_cat:dlya-kozhi-vokrug-glaz",
+            "name": "",
+            "tint": "#F3E3DA"
+          },
+          {
+            "term": "@product_cat:pilingi",
+            "name": "",
+            "tint": "#F6E6E4"
+          },
+          {
+            "term": "@product_cat:patchi",
+            "name": "",
+            "tint": "#EFE8F3"
+          },
+          {
+            "term": "@product_cat:napravlennyj-uhod",
+            "name": "",
+            "tint": "#E6EFF3"
+          },
+          {
+            "term": "@product_cat:makiyazh",
+            "name": "",
+            "tint": "#F3E3DA"
+          },
+          {
+            "term": "@product_cat:volosy",
+            "name": "",
+            "tint": "#E4ECF4"
           },
           {
             "term": "@product_cat:telo",
-            "tint": "#F1E5DB"
+            "name": "",
+            "tint": "#EAF0EA"
           },
           {
             "term": "@product_cat:nabory-i-boksy",
-            "name": "Наборы",
-            "tint": "#F3D3D4"
+            "name": "Наборы и боксы",
+            "tint": "#F3DCDD"
           }
         ]
       }

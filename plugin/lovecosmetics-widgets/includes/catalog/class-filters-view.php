@@ -10,6 +10,9 @@ defined( 'ABSPATH' ) || exit;
 
 final class Filters_View {
 
+	/** More options than this, with no «Показать все» limit, scroll inside the group. */
+	private const SCROLL_AFTER = 12;
+
 	/** Group type => renderer method. */
 	private const RENDERERS = array(
 		'taxonomy' => 'taxonomy_group',
@@ -90,7 +93,7 @@ final class Filters_View {
 		$extra = '';
 		foreach ( $options as $i => $o ) {
 			$checked = $r->has_term( $taxonomy, $o['slug'] );
-			$html    = self::check( $name, $o['slug'], $o['name'], $counts ? $o['count'] : null, $checked );
+			$html    = self::check( $name, $o['slug'], $o['name'], $counts ? $o['count'] : null, $checked, (int) ( $o['depth'] ?? 0 ) );
 			// Checked options always stay visible.
 			if ( $limit && $i >= $limit && ! $checked ) {
 				$extra .= $html;
@@ -98,7 +101,9 @@ final class Filters_View {
 				$shown .= $html;
 			}
 		}
-		$out = '<div class="lc-fgroup__opts">' . $shown . '</div>';
+		// A long list (all categories as a tree) scrolls inside the group.
+		$long = count( $options ) > self::SCROLL_AFTER && ! $limit;
+		$out  = '<div class="lc-fgroup__opts' . ( $long ? ' lc-fgroup__opts--scroll' : '' ) . '">' . $shown . '</div>';
 		if ( '' !== $extra ) {
 			$more_id = wp_unique_id( 'lc-fmore-' );
 			$out    .= '<div class="lc-fgroup__opts lc-fgroup__extra" id="' . esc_attr( $more_id ) . '" hidden>' . $extra . '</div>';
@@ -145,14 +150,17 @@ final class Filters_View {
 		return '' === $out ? '' : '<div class="lc-fgroup__opts">' . $out . '</div>';
 	}
 
-	private static function check( string $name, string $value, string $label, ?int $count, bool $checked ): string {
+	/** Subcategories are indented by their depth in the tree (0 = top shown level). */
+	private static function check( string $name, string $value, string $label, ?int $count, bool $checked, int $depth = 0 ): string {
 		return sprintf(
-			'<label class="lc-check"><input type="checkbox" name="%1$s" value="%2$s"%3$s><span class="lc-check__label">%4$s</span>%5$s</label>',
+			'<label class="lc-check%6$s"%7$s><input type="checkbox" name="%1$s" value="%2$s"%3$s><span class="lc-check__label">%4$s</span>%5$s</label>',
 			esc_attr( $name ),
 			esc_attr( $value ),
 			checked( $checked, true, false ),
 			esc_html( $label ),
-			null === $count ? '' : '<span class="lc-check__count">' . esc_html( number_format_i18n( $count ) ) . '</span>'
+			null === $count ? '' : '<span class="lc-check__count">' . esc_html( number_format_i18n( $count ) ) . '</span>',
+			$depth > 0 ? ' lc-check--sub' : '',
+			$depth > 0 ? ' style="--lc-depth:' . (int) $depth . '"' : ''
 		);
 	}
 }

@@ -165,6 +165,8 @@ WP_CLI::log( 'Home page at the site root' );
 $home_page = get_page_by_path( 'lc-home-draft' );
 $check( 'site root shows the home page (Settings → Reading)', $home_page && 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === $home_page->ID );
 $check( 'home page address is the root, no path', $home_page && trailingslashit( home_url( '/' ) ) === get_permalink( $home_page ) );
+$home_html = $home_page ? (string) \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $home_page->ID ) : '';
+$check( 'header logo: the Lc mark before the visible site name', str_contains( $home_html, '<svg class="lc-hdr__mark"' ) && (bool) preg_match( '~lc-hdr__mark.*?</svg><span>[^<]+</span></a>~s', $home_html ) );
 $home_items = array_filter( (array) wp_get_nav_menu_items( 'lc-main' ), static fn( $i ) => 'Главная' === $i->title );
 $check( 'menu «Главная» leads to the root', 1 === count( $home_items ) && trailingslashit( home_url( '/' ) ) === trailingslashit( reset( $home_items )->url ) );
 $header_tpl = get_page_by_path( 'lc-site-header', OBJECT, 'elementor_library' );

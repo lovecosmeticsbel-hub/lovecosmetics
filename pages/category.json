@@ -12,7 +12,8 @@
         },
         "cart_link": {
           "url": "@page:lc-cart-draft"
-        }
+        },
+        "logo_source": "mark"
       },
       "container": {
         "padding": 0,

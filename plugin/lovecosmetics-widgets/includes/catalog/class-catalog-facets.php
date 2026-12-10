@@ -30,7 +30,10 @@ final class Catalog_Facets {
 	}
 
 	/**
-	 * @return array<int,array{slug:string,name:string,count:int}>
+	 * Terms that have products in the scope. Categories come as a tree in menu order (parents
+	 * before their children, depth 0 for the top shown level), so every subcategory is offered.
+	 *
+	 * @return array<int,array{slug:string,name:string,count:int,depth:int}>
 	 */
 	public function terms( string $taxonomy ): array {
 		if ( ! $this->ids || ! taxonomy_exists( $taxonomy ) ) {
@@ -41,13 +44,45 @@ final class Catalog_Facets {
 			return array();
 		}
 		$out = array();
-		foreach ( $terms as $term ) {
-			$count = $this->count_for( $term );
+		foreach ( $this->in_tree_order( $terms, $this->root( $taxonomy ) ) as $item ) {
+			$count = $this->count_for( $item['term'] );
 			if ( $count > 0 ) {
-				$out[] = array( 'slug' => $term->slug, 'name' => $term->name, 'count' => $count );
+				$out[] = array( 'slug' => $item['term']->slug, 'name' => $item['term']->name, 'count' => $count, 'depth' => $item['depth'] );
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * Terms depth-first from $root, keeping their order among siblings; flat taxonomies stay flat.
+	 *
+	 * @param \WP_Term[] $terms
+	 * @return array<int,array{term:\WP_Term,depth:int}>
+	 */
+	private function in_tree_order( array $terms, int $root ): array {
+		$children = array();
+		foreach ( $terms as $term ) {
+			$parent                = is_taxonomy_hierarchical( $term->taxonomy ) ? (int) $term->parent : $root;
+			$children[ $parent ][] = $term;
+		}
+		$out  = array();
+		$walk = static function ( int $parent, int $depth ) use ( &$walk, &$out, $children ): void {
+			foreach ( $children[ $parent ] ?? array() as $term ) {
+				$out[] = array( 'term' => $term, 'depth' => $depth );
+				$walk( (int) $term->term_id, $depth + 1 );
+			}
+		};
+		$walk( $root, 0 );
+		return $out;
+	}
+
+	/** Inside one category the tree starts at it (its subcategories), otherwise at the top. */
+	private function root( string $taxonomy ): int {
+		if ( 'product_cat' !== $taxonomy ) {
+			return 0;
+		}
+		$cats = array_values( array_filter( array_map( 'absint', (array) ( $this->base['category'] ?? array() ) ) ) );
+		return 1 === count( $cats ) ? $cats[0] : 0;
 	}
 
 	/** @return array{0:float,1:float}|null Lowest and highest price in the scope. */
@@ -81,9 +116,10 @@ final class Catalog_Facets {
 			'orderby'    => 'product_brand' === $taxonomy ? 'name' : 'menu_order',
 		);
 		if ( 'product_cat' === $taxonomy ) {
-			// Inside one category offer its subcategories, otherwise the top level.
-			$cats            = array_values( array_filter( array_map( 'absint', (array) ( $this->base['category'] ?? array() ) ) ) );
-			$args['parent']  = 1 === count( $cats ) ? $cats[0] : 0;
+			$root = $this->root( $taxonomy );
+			if ( $root ) {
+				$args['child_of'] = $root;
+			}
 			$args['exclude'] = array( (int) get_option( 'default_product_cat' ) );
 		}
 		return $args;

@@ -110,6 +110,32 @@ if ( $router::current_page() ) {
 $GLOBALS['wp_query']     = $original;
 $GLOBALS['wp_the_query'] = $original;
 
+WP_CLI::log( 'Brands without visible products' );
+// WordPress counts hidden (out-of-stock) products too; WooCommerce's visible count is what the shopper sees.
+$tq        = 'LoveCosmetics\Widgets\Components\Term_Query';
+$count_key = 'product_count_product_brand';
+$saved_cnt = get_term_meta( $brand->term_id, $count_key, true );
+update_term_meta( $brand->term_id, $count_key, 0 );
+$ids = wp_list_pluck( $tq::terms( 'product_brand', array( 'hide_empty' => true ) ), 'term_id' );
+$check( 'brand with 0 visible products is hidden', ! in_array( $brand->term_id, $ids, true ) );
+$ids = wp_list_pluck( $tq::terms( 'product_brand', array( 'hide_empty' => false ) ), 'term_id' );
+$check( 'shown when hide_empty is off', in_array( $brand->term_id, $ids, true ) );
+$limited = $tq::terms( 'product_brand', array( 'hide_empty' => true, 'limit' => 3 ) );
+$check( 'limit counts only non-empty brands', 3 === count( $limited ) && ! array_filter( $limited, static fn( $t ) => 0 === $tq::count( $t ) ) );
+'' === $saved_cnt ? delete_term_meta( $brand->term_id, $count_key ) : update_term_meta( $brand->term_id, $count_key, $saved_cnt );
+
+WP_CLI::log( 'Brand from the product name (tools/import/product-brands.php)' );
+define( 'LCPB_LIB_ONLY', true );
+require '/tools/import/product-brands.php';
+$lcpb_brands = lcpb_brand_index();
+$lcpb_slug   = static fn( string $title ) => ( $t = lcpb_match( $title, $lcpb_brands ) ) ? $t->slug : '';
+$check( 'brand by its full name', 'celimax' === $lcpb_slug( 'Слабокислотная пенка Celimax Derma Nature Relief 150 мл' ) );
+$check( 'punctuation in the name: Derma:B', 'dermab' === $lcpb_slug( 'Крем для тела Derma:B Ultra Moisture Body Cream 430' ) );
+$check( 'two-word brand: VT Cosmetics', 'vt-cosmetics' === $lcpb_slug( 'Маска VT Cosmetics Reedle Shot 100 2 Step Mask' ) );
+$check( 'alias: Manyo → Manyo Factory', 'manyo-factory' === $lcpb_slug( 'Сыворотка для губ Manyo Treatment Lip Serum 10 мл' ) );
+$check( 'whole words only: «Derma» alone is not Derma:B', 'celimax' === $lcpb_slug( 'Пенка Celimax Derma Nature' ) );
+$check( 'no brand in the name: nothing', '' === $lcpb_slug( 'Увлажняющий крем для лица 50 мл' ) );
+
 WP_CLI::log( sprintf( '%d passed, %d failed', $lc_passed, $lc_failed ) );
 if ( $lc_failed ) {
 	WP_CLI::halt( 1 );

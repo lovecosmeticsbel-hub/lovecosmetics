@@ -16,6 +16,8 @@
 .lc-cat .lc-fgroup__head::after{content:"+";color:var(--lc-color-primary);font-weight:400;font-size:18px;line-height:1}
 .lc-cat .lc-fgroup[open]>.lc-fgroup__head::after{content:"−"}
 .lc-cat .lc-fgroup__opts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.lc-cat .lc-fgroup__opts--scroll{max-height:340px;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin}
+.lc-cat .lc-check--sub{padding-left:calc(var(--lc-depth,1) * 18px);font-size:13px;color:var(--lc-color-text-muted,var(--lc-color-text))}
 .lc-cat .lc-fgroup__extra{margin-top:10px}
 .lc-cat .lc-fgroup__more{margin-top:12px;font-size:13px;color:var(--lc-color-primary);text-decoration:underline;text-underline-offset:3px}
 .lc-cat .lc-fgroup__price{display:flex;gap:8px;margin-top:14px}

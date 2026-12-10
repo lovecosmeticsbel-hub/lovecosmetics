@@ -34,6 +34,8 @@ if [ "$MODE" = "full" ]; then
 	done
 	echo "== Картинки макета и статьи журнала"
 	wp eval-file "$REPO/tools/import/design-media.php" --user="$ADMIN"
+	wp eval-file "$REPO/tools/import/category-images.php" --user="$ADMIN"
+	wp eval-file "$REPO/tools/import/product-brands.php" --user="$ADMIN"
 	wp eval-file "$REPO/tools/import/blog-posts.php" --user="$ADMIN"
 	echo "== Страницы, меню, настройки"
 	wp eval-file "$REPO/tools/deploy/site.php" --user="$ADMIN"

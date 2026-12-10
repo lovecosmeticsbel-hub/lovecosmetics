@@ -25,8 +25,17 @@ final class Term_Query {
 		if ( null === $args ) {
 			return array();
 		}
-		$terms = get_terms( $args );
-		return is_array( $terms ) ? array_values( $terms ) : array();
+		if ( ! $args['hide_empty'] ) {
+			$terms = get_terms( $args );
+			return is_array( $terms ) ? array_values( $terms ) : array();
+		}
+		// WordPress's own hide_empty still counts hidden (out-of-stock) products, so filter by the visible count
+		// and apply the limit afterwards: "0 товаров" cards must never show up.
+		$limit          = $args['number'];
+		$args['number'] = 0;
+		$terms          = get_terms( $args );
+		$terms          = is_array( $terms ) ? array_values( array_filter( $terms, static fn( \WP_Term $t ) => self::count( $t ) > 0 ) ) : array();
+		return $limit ? array_slice( $terms, 0, $limit ) : $terms;
 	}
 
 	/** get_terms() args, or null when the selection is empty (manual source with nothing picked). */

@@ -29,7 +29,8 @@
         "heading_more_text": "",
         "source": "bestsellers",
         "limit": 8,
-        "layout": "carousel"
+        "layout": "carousel",
+        "nav_position": "top"
       }
     }
   ]
