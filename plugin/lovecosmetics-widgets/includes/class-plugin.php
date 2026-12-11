@@ -76,6 +76,7 @@ final class Plugin {
 		Cli\Page_Command::register();
 		Shipping\Payment_Rules::register_hooks();
 		Components\Cart_Count::register_hooks();
+		Cart\Buy_Link::register_hooks();
 		Checkout\Page_Flags::register_hooks();
 		Checkout\Rate_Note::register_hooks();
 		Checkout\Templates::register_hooks();

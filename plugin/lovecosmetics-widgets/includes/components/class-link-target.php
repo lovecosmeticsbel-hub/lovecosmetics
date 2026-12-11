@@ -1,6 +1,7 @@
 <?php
 /**
- * "Where does this banner lead": a custom URL or a live WooCommerce object (product, category, brand).
+ * "Where does this banner lead": a custom URL, a live WooCommerce object (product, category, brand)
+ * or a link that puts a product in the cart.
  * Adds the controls to a repeater/widget and resolves them to an Elementor URL array,
  * so links follow the store when slugs change.
  */
@@ -8,6 +9,7 @@
 namespace LoveCosmetics\Widgets\Components;
 
 use Elementor\Controls_Manager;
+use LoveCosmetics\Widgets\Cart\Buy_Link;
 use LoveCosmetics\Widgets\Controls\Search_Select_Control;
 
 defined( 'ABSPATH' ) || exit;
@@ -18,6 +20,7 @@ final class Link_Target {
 	private const TYPES = array(
 		'url'           => null,
 		'product'       => 'product',
+		'add_to_cart'   => 'product',
 		'product_cat'   => 'product_cat',
 		'product_brand' => 'product_brand',
 	);
@@ -26,6 +29,7 @@ final class Link_Target {
 		return array(
 			'url'           => esc_html__( 'Ссылка (URL)', 'lovecosmetics-widgets' ),
 			'product'       => esc_html__( 'Товар', 'lovecosmetics-widgets' ),
+			'add_to_cart'   => esc_html__( 'Товар в корзину', 'lovecosmetics-widgets' ),
 			'product_cat'   => esc_html__( 'Категория', 'lovecosmetics-widgets' ),
 			'product_brand' => esc_html__( 'Бренд', 'lovecosmetics-widgets' ),
 		);
@@ -75,10 +79,15 @@ final class Link_Target {
 	}
 
 	private static function object_url( string $type, int $id ): string {
-		if ( 'product' === $type ) {
-			return 'publish' === get_post_status( $id ) ? (string) get_permalink( $id ) : '';
-		}
-		$url = get_term_link( $id, $type );
+		$urls = array(
+			'product'     => static fn( int $id ) => 'publish' === get_post_status( $id ) ? (string) get_permalink( $id ) : '',
+			'add_to_cart' => array( Buy_Link::class, 'url' ),
+		);
+		return ( $urls[ $type ] ?? array( self::class, 'term_url' ) )( $id, $type );
+	}
+
+	private static function term_url( int $id, string $taxonomy ): string {
+		$url = get_term_link( $id, $taxonomy );
 		return is_wp_error( $url ) ? '' : $url;
 	}
 }

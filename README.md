@@ -74,6 +74,7 @@ cd env && docker compose up -d          # http://localhost:8890 , логин —
 python3 -I tools/import/fetch.py tools/data          # снимок каталога (только чтение)
 tools/wp.sh eval-file /tools/import/import.php      # импорт в локальный WooCommerce
 tools/wp.sh eval-file /tools/import/design-media.php --user=admin   # картинки макета в медиатеку (только локально)
+tools/wp.sh eval-file /tools/import/gift-cards.php --user=admin     # подарочные сертификаты 50/100/200 Br как товары (после design-media)
 tools/wp.sh lcw page build /pages/home.json --user=admin --overwrite
 tools/wp.sh option update show_on_front page && tools/wp.sh option update page_on_front <id главной>   # главная по адресу / (Настройки → Чтение); логотип ведёт на /
 tools/wp.sh lcw page build /pages/catalog.json --user=admin --overwrite   # черновик каталога
@@ -161,6 +162,7 @@ tools/wp.sh eval-file /tools/tests/product-page.php          # страница 
 tools/wp.sh eval-file /tools/tests/product-card.php          # плашка скидки на карточке: у товара с объёмами — только у выбранного объёма со скидкой
 tools/wp.sh eval-file /tools/tests/blog.php                  # оглавление, время чтения, автор и товары статьи (nonce, права), страница статьи, рубрика, журнал
 tools/wp.sh eval-file /tools/tests/home.php                  # главная: главные категории без чисел, плитки «скидка» и «маска недели» из товаров, цвета плашек, ширина сайта
+tools/wp.sh eval-file /tools/tests/gift-cards.php            # подарочные сертификаты: товары 50/100/200 Br, кнопки на странице кладут их в корзину
 ```
 
 Запускать без `--user` (тест очищает корзину текущего пользователя) и после `sample-delivery.php`. Код выхода 1 — есть падения.

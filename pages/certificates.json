@@ -64,44 +64,36 @@
     {
       "widget": "lc-split",
       "settings": {
-        "image": "@media:l-ingredients",
-        "image_alt": "",
+        "image": "@media:gift-card-100",
+        "image_alt": "Подарочный сертификат LoveCosmetics",
         "photo_side": "right",
         "panel": "blush",
         "title": "Подарочные сертификаты",
-        "text": "<p>Номиналом 50, 100 и 200 Br. Электронные — приходят на почту за минуту.</p>",
+        "text": "<p>Номиналом 50, 100 и 200 Br. Выберите сумму — сертификат ляжет в корзину.</p>",
         "chips": [
           {
             "text": "50 Br",
             "active": "",
-            "link_type": "url",
-            "link": {
-              "url": "@page:lc-cart-draft"
-            }
+            "link_type": "add_to_cart",
+            "link_add_to_cart": "@product:podarochnyj-sertifikat-50"
           },
           {
             "text": "100 Br",
             "active": "yes",
-            "link_type": "url",
-            "link": {
-              "url": "@page:lc-cart-draft"
-            }
+            "link_type": "add_to_cart",
+            "link_add_to_cart": "@product:podarochnyj-sertifikat-100"
           },
           {
             "text": "200 Br",
             "active": "",
-            "link_type": "url",
-            "link": {
-              "url": "@page:lc-cart-draft"
-            }
+            "link_type": "add_to_cart",
+            "link_add_to_cart": "@product:podarochnyj-sertifikat-200"
           }
         ],
         "btn_text": "Купить сертификат",
         "btn_style": "primary",
-        "btn_link_type": "url",
-        "btn_link": {
-          "url": "@page:lc-cart-draft"
-        }
+        "btn_link_type": "add_to_cart",
+        "btn_link_add_to_cart": "@product:podarochnyj-sertifikat-100"
       }
     }
   ]

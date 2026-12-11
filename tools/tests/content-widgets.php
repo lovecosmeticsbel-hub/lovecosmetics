@@ -131,8 +131,7 @@ if ( isset( $built['lc-faq-draft'] ) ) {
 }
 if ( isset( $built['lc-certificates-draft'] ) ) {
 	$check( 'certificates page: 8 brands', 8 === substr_count( $built['lc-certificates-draft'], 'lc-cert__brand' ) );
-	$cart = get_page_by_path( 'lc-cart-draft' );
-	$check( 'certificates page: button leads to the cart draft', $cart && str_contains( $built['lc-certificates-draft'], 'href="' . get_permalink( $cart ) . '" class="lc-btn lc-btn--primary lc-split__btn"' ) );
+	$check( 'certificates page: button puts a certificate in the cart', (bool) preg_match( '~href="[^"]*add-to-cart=\d+[^"]*" class="lc-btn lc-btn--primary lc-split__btn"~', $built['lc-certificates-draft'] ) );
 }
 if ( isset( $built['lc-delivery-draft'] ) ) {
 	$faq = get_page_by_path( 'lc-faq-draft' );
