@@ -19,6 +19,7 @@ final class Assets {
 	public const COPY_HANDLE     = 'lcw-copy';
 	public const TIMER_HANDLE    = 'lcw-countdown';
 	public const MEGA_HANDLE     = 'lcw-mega-menu';
+	public const SWATCH_HANDLE   = 'lcw-swatches';
 
 	public static function register_hooks(): void {
 		add_action( 'init', array( self::class, 'register' ) );
@@ -26,12 +27,14 @@ final class Assets {
 
 	public static function register(): void {
 		wp_register_style( self::CORE_HANDLE, LCW_URL . 'assets/css/core.css', array( Token_Output::FONTS_HANDLE ), self::ver( 'assets/css/core.css' ) );
-		wp_register_style( self::CARD_HANDLE, LCW_URL . 'assets/css/card.css', array( self::CORE_HANDLE ), self::ver( 'assets/css/card.css' ) );
+		wp_register_style( self::SWATCH_HANDLE, LCW_URL . 'assets/css/swatches.css', array( self::CORE_HANDLE ), self::ver( 'assets/css/swatches.css' ) );
+		wp_register_style( self::CARD_HANDLE, LCW_URL . 'assets/css/card.css', array( self::CORE_HANDLE, self::SWATCH_HANDLE ), self::ver( 'assets/css/card.css' ) );
 		wp_register_script( self::CAROUSEL_HANDLE, LCW_URL . 'assets/js/carousel.js', array(), self::ver( 'assets/js/carousel.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 		wp_register_script( self::COPY_HANDLE, LCW_URL . 'assets/js/copy-code.js', array(), self::ver( 'assets/js/copy-code.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 		wp_register_script( self::TIMER_HANDLE, LCW_URL . 'assets/js/countdown.js', array(), self::ver( 'assets/js/countdown.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 		wp_register_script( self::MEGA_HANDLE, LCW_URL . 'assets/js/mega-menu.js', array(), self::ver( 'assets/js/mega-menu.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
-		wp_register_script( self::CART_HANDLE, LCW_URL . 'assets/js/card.js', array( 'jquery', 'wc-add-to-cart' ), self::ver( 'assets/js/card.js' ), array( 'in_footer' => true ) );
+		wp_register_script( self::SWATCH_HANDLE, LCW_URL . 'assets/js/swatches.js', array(), self::ver( 'assets/js/swatches.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_register_script( self::CART_HANDLE, LCW_URL . 'assets/js/card.js', array( 'jquery', 'wc-add-to-cart', self::SWATCH_HANDLE ), self::ver( 'assets/js/card.js' ), array( 'in_footer' => true ) );
 
 		foreach ( glob( LCW_DIR . 'widgets/*', GLOB_ONLYDIR ) as $dir ) {
 			$slug = basename( $dir );

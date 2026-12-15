@@ -1,6 +1,6 @@
 <?php
 /**
- * Integration tests: the product card's sale badge. For a product with volume chips the badge
+ * Integration tests: the product card's sale badge. For a product with a volume choice the badge
  * belongs to the chosen variation, not to the product as a whole. Builds its own products and
  * deletes them at the end:
  *   tools/wp.sh eval-file /tools/tests/product-card.php
@@ -54,10 +54,12 @@ $badge = static function ( string $html ): ?array {
 	return array( 'hidden' => '' !== $m[1], 'text' => $m[2] );
 };
 $chip_discounts = static function ( string $html ): array {
-	preg_match_all( '~<button type="button"[^>]*?data-discount="(\d+)"[^>]*>([^<]+)</button>~su', $html, $m, PREG_SET_ORDER );
+	if ( ! preg_match( '~data-lc-variants="([^"]*)"~', $html, $m ) ) {
+		return array();
+	}
 	$out = array();
-	foreach ( $m as $row ) {
-		$out[ trim( $row[2] ) ] = (int) $row[1];
+	foreach ( (array) json_decode( html_entity_decode( $m[1], ENT_QUOTES, 'UTF-8' ), true ) as $variant ) {
+		$out[ $variant['label'] ] = (int) $variant['discount'];
 	}
 	return $out;
 };
@@ -73,7 +75,7 @@ $check( 'variable product is on sale as a whole', $product->is_on_sale() );
 $check( 'card data: discount of the chosen variation is 0', 0 === Card_Data::from_product( $product, array() )['discount'] );
 $check( 'sale badge present but hidden', null !== $b && $b['hidden'] && '' === $b['text'], wp_json_encode( $b ) );
 $check( 'no visible discount anywhere on the card', ! preg_match( '~lc-tag--sale"[^>]*>−~u', $html ) );
-$check( 'chips carry each variation\'s discount', array( '50 мл' => 0, '100 мл' => 25 ) === $chip_discounts( $html ), wp_json_encode( $chip_discounts( $html ), JSON_UNESCAPED_UNICODE ) );
+$check( 'variation data carries each variation\'s discount', array( '50 мл' => 0, '100 мл' => 25 ) === $chip_discounts( $html ), wp_json_encode( $chip_discounts( $html ), JSON_UNESCAPED_UNICODE ) );
 $check( 'price of the chosen variation is not crossed out', ! str_contains( $html, 'lc-card__price--sale' ) );
 
 WP_CLI::log( 'Chosen variation with a discount' );
@@ -106,7 +108,7 @@ $simple->save();
 $check( 'simple product without sale: no badge', null === $badge( Product_Card::render( wc_get_product( $simple->get_id() ) ) ) );
 
 $script = (string) file_get_contents( LCW_DIR . 'assets/js/card.js' );
-$check( 'card.js switches the badge with the chip', str_contains( $script, 'data-lc-sale-badge' ) && str_contains( $script, 'chip.dataset.discount' ) );
+$check( 'card.js switches the badge with the chosen variation', str_contains( $script, 'data-lc-sale-badge' ) && str_contains( $script, 'lc:variant-change' ) && str_contains( $script, 'variant.discount' ) );
 
 WP_CLI::log( 'Carousel: arrows above the track, pagination under it (home, pages/home.json)' );
 $home = get_page_by_path( 'lc-home-draft' );

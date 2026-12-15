@@ -1,8 +1,9 @@
 /**
  * LC Товар: галерея и покупка.
  * - gallery: thumbnails swap the main photo;
- * - variations: option buttons pick a variation; price, stock, badge, photo, the hidden form
- *   fields and data-product_id of WooCommerce's AJAX add-to-cart button follow it;
+ * - variations: the choice itself is native radios/selects (swatches.js announces it with
+ *   `lc:variant-change`); price, «Выгода», stock, badge, photo and data-product_id of
+ *   WooCommerce's AJAX add-to-cart button follow the matching variation;
  * - quantity stepper keeps data-quantity and the "buy in one click" link in sync;
  * - sticky mobile bar appears once the main button has scrolled out of view.
  * Without JS the form still posts to WooCommerce (first variation pre-selected server-side).
@@ -54,8 +55,10 @@
 
 	function chosenAttrs(root) {
 		var chosen = {};
-		root.querySelectorAll('.lc-pdp__attr input[type=hidden]').forEach(function (input) {
-			chosen[input.name] = input.value;
+		root.querySelectorAll('.lc-pdp__form [data-lc-sw-key]').forEach(function (group) {
+			var key = group.dataset.lcSwKey;
+			var control = group.querySelector('select') || group.querySelector('input:checked');
+			chosen[key] = control ? control.value : '';
 		});
 		return chosen;
 	}
@@ -66,11 +69,12 @@
 
 	/** Strike out options that no in-stock variation has together with the other choices. */
 	function markAvailability(root, variations, chosen) {
-		root.querySelectorAll('[data-lc-opt]').forEach(function (btn) {
+		root.querySelectorAll('.lc-pdp__form [data-lc-sw-key] input[type=radio]').forEach(function (input) {
 			var probe = Object.assign({}, chosen);
-			probe[btn.dataset.lcOpt] = btn.dataset.value;
+			probe[input.name] = input.value;
 			var ok = variations.some(function (v) { return v.buyable && matches(v, probe); });
-			btn.classList.toggle('is-unavailable', !ok);
+			var opt = input.closest('.lc-sw__opt');
+			if (opt) opt.classList.toggle('is-unavailable', !ok);
 		});
 	}
 
@@ -87,6 +91,10 @@
 			el.hidden = !(discount > 0);
 			setText(el, discount > 0 ? '−' + discount + '%' : '');
 		});
+		if (state.save) {
+			state.save.hidden = !(view && price.save);
+			setText(state.save.querySelector('span'), view ? price.save : '');
+		}
 		setText(state.stickyPrice, view ? price.current : state.initial.currentText);
 	}
 
@@ -102,6 +110,9 @@
 		var texts = state.texts;
 		state.add.disabled = !buyable;
 		state.add.dataset.product_id = buyable ? String(view.id) : '';
+		// An "any value" variation needs the chosen values posted with it: the plain form does that, AJAX by id does not.
+		var anyValue = !!(view && Object.keys(view.attrs || {}).some(function (k) { return view.attrs[k] === ''; }));
+		state.add.classList.toggle('ajax_add_to_cart', !anyValue);
 		setText(state.add, buyable ? texts.add : (complete ? texts.oos : texts.choose));
 		if (state.variationInput) state.variationInput.value = view ? String(view.id) : '0';
 		if (state.qty && view && view.max) state.qty.max = view.max; else if (state.qty) state.qty.removeAttribute('max');
@@ -116,19 +127,13 @@
 		renderPrice(state, view);
 		renderStock(state, view);
 		renderCart(state, view, complete);
-		if (view && view.image) showImage(state.root, view.image.src, view.image.srcset);
-		else if (state.firstThumb) selectThumb(state.root, state.firstThumb);
+		var own = view && view.image && state.root.querySelector('[data-lc-thumb][data-id="' + view.image.id + '"]');
+		if (own) selectThumb(state.root, own);
+		else if (view && view.image) {
+			state.root.querySelectorAll('[data-lc-thumb]').forEach(function (t) { t.removeAttribute('aria-current'); });
+			showImage(state.root, view.image.src, view.image.srcset);
+		} else if (state.firstThumb) selectThumb(state.root, state.firstThumb);
 		else showImage(state.root, state.initial.src, state.initial.srcset);
-	}
-
-	function chooseOption(state, btn) {
-		var key = btn.dataset.lcOpt;
-		var group = btn.closest('.lc-pdp__attr');
-		group.querySelectorAll('[data-lc-opt]').forEach(function (b) {
-			b.setAttribute('aria-pressed', String(b === btn));
-		});
-		group.querySelector('input[name="' + key + '"]').value = btn.dataset.value;
-		applyVariation(state);
 	}
 
 	/* ── quantity, buy now ───────────────────────────────────────── */
@@ -196,6 +201,7 @@
 			current: current,
 			regular: root.querySelector('.lc-pdp__price [data-lc-regular]'),
 			discount: root.querySelector('[data-lc-discount]'),
+			save: root.querySelector('.lc-pdp__save'),
 			badge: root.querySelector('[data-lc-badge]'),
 			stock: stock,
 			stickyPrice: root.querySelector('[data-lc-sticky-price]'),
@@ -215,12 +221,11 @@
 
 		root.addEventListener('click', function (event) {
 			var thumb = event.target.closest('[data-lc-thumb]');
-			var opt = event.target.closest('[data-lc-opt]');
 			var stepBtn = event.target.closest('[data-lc-step]');
 			if (thumb) selectThumb(root, thumb);
-			else if (opt) chooseOption(state, opt);
 			else if (stepBtn) step(state, parseInt(stepBtn.dataset.lcStep, 10));
 		});
+		root.addEventListener('lc:variant-change', function () { applyVariation(state); });
 		if (state.qty) state.qty.addEventListener('change', function () { syncQuantity(state); });
 		if (state.variations.length) markAvailability(root, state.variations, chosenAttrs(root));
 		syncQuantity(state);

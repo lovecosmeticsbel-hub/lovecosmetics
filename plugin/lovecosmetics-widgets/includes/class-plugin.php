@@ -106,6 +106,9 @@ final class Plugin {
 		Seo\Sitemap::register_hooks();
 		Seo\Schema_Currency::register_hooks();
 		Analytics\Analytics::register_hooks();
+		Variations\Attribute_Display_Field::register_hooks();
+		Variations\Term_Swatch_Fields::register_hooks();
+		Variations\Swatch_Seed::register_hooks();
 		add_filter( 'woocommerce_shipping_methods', array( $this, 'register_shipping_methods' ) );
 		add_filter( 'woocommerce_payment_gateways', array( $this, 'register_payment_gateways' ) );
 

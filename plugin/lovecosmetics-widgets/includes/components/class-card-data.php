@@ -6,6 +6,9 @@
 
 namespace LoveCosmetics\Widgets\Components;
 
+use LoveCosmetics\Widgets\Variations\Swatch_Group;
+use LoveCosmetics\Widgets\Variations\Variation_Options;
+
 defined( 'ABSPATH' ) || exit;
 
 final class Card_Data {
@@ -14,7 +17,9 @@ final class Card_Data {
 	 * @param array $opts new_days, subtitle (none|short|attribute), subtitle_attr, image_size
 	 */
 	public static function from_product( \WC_Product $product, array $opts ): array {
-		$selected = self::default_variation( $product );
+		$size     = $opts['image_size'] ?? 'woocommerce_thumbnail';
+		$choice   = self::choice( $product );
+		$selected = $choice['selected'] ?? null;
 		$priced   = $selected ?? $product;
 
 		return array(
@@ -22,8 +27,8 @@ final class Card_Data {
 			'type'         => $product->get_type(),
 			'name'         => $product->get_name(),
 			'url'          => $product->get_permalink(),
-			'image'        => self::image( $product, $opts['image_size'] ?? 'woocommerce_thumbnail', true ),
-			'image_hover'  => self::hover_image( $product, $opts['image_size'] ?? 'woocommerce_thumbnail' ),
+			'image'        => self::image( $product, $size, true ),
+			'image_hover'  => self::hover_image( $product, $size ),
 			'brand'        => self::first_term( $product->get_id(), 'product_brand' ),
 			'category'     => self::deepest_category( $product->get_id() ),
 			'subtitle'     => self::subtitle( $product, $opts ),
@@ -35,7 +40,7 @@ final class Card_Data {
 			'review_count' => (int) $product->get_review_count(),
 			'in_stock'     => $product->is_in_stock(),
 			'stock_text'   => wp_strip_all_tags( wc_get_stock_html( $product ) ),
-			'chips'        => self::chips( $product, $selected ),
+			'variants'     => $choice ? Swatch_Group::card( $product, $choice['attribute'], $choice['variations'], $selected, $size ) : null,
 			'cart'         => self::cart( $product, $selected ),
 		);
 	}
@@ -158,53 +163,25 @@ final class Card_Data {
 	}
 
 	/**
-	 * Variation chosen by default: the product's default attributes, else the first in stock.
-	 * Only for variable products that vary by exactly one attribute (chips on the card).
+	 * Variation choice on the card: only for products that vary by exactly one attribute and
+	 * have no "any value" variation (those go to the product page). The chosen variation is
+	 * the default one when it can be bought, else the first in stock.
+	 *
+	 * @return array{attribute:array,variations:array,selected:?\WC_Product_Variation}|null
 	 */
-	private static function default_variation( \WC_Product $product ): ?\WC_Product_Variation {
+	private static function choice( \WC_Product $product ): ?array {
 		if ( ! $product instanceof \WC_Product_Variable || 1 !== count( $product->get_variation_attributes() ) ) {
 			return null;
 		}
-		$defaults = $product->get_default_attributes();
-		$first    = null;
-		foreach ( $product->get_children() as $child_id ) {
-			$variation = wc_get_product( $child_id );
-			if ( ! $variation instanceof \WC_Product_Variation || ! $variation->variation_is_visible() ) {
-				continue;
-			}
-			if ( $defaults && array_intersect_assoc( $variation->get_variation_attributes( false ), $defaults ) ) {
-				return $variation;
-			}
-			if ( ! $first && $variation->is_in_stock() ) {
-				$first = $variation;
-			}
+		$variations = Variation_Options::variations( $product );
+		if ( ! $variations || Variation_Options::has_any_value( $variations ) ) {
+			return null;
 		}
-		return $first;
-	}
-
-	private static function chips( \WC_Product $product, ?\WC_Product_Variation $selected ): array {
-		if ( ! $selected ) {
-			return array();
-		}
-		$attribute = array_key_first( $product->get_variation_attributes() );
-		$chips     = array();
-		foreach ( $product->get_children() as $child_id ) {
-			$variation = wc_get_product( $child_id );
-			if ( ! $variation instanceof \WC_Product_Variation || ! $variation->variation_is_visible() ) {
-				continue;
-			}
-			$value   = $variation->get_attribute( $attribute );
-			$price   = self::price( $variation, false );
-			$chips[] = array(
-				'variation_id' => $variation->get_id(),
-				'label'        => '' !== $value ? $value : $variation->get_name(),
-				'selected'     => $variation->get_id() === $selected->get_id(),
-				'available'    => $variation->is_in_stock() && $variation->is_purchasable(),
-				'price'        => $price,
-				'discount'     => self::discount( $variation ),
-			);
-		}
-		return $chips;
+		return array(
+			'attribute'  => Variation_Options::attributes( $product, $variations )[0],
+			'variations' => $variations,
+			'selected'   => Variation_Options::selected( $product, $variations ),
+		);
 	}
 
 	/** Add-to-cart view: native WooCommerce AJAX when possible, otherwise a link to the product. */

@@ -11,11 +11,14 @@ use Elementor\Controls_Manager;
 use Elementor\Repeater;
 use Elementor\Group_Control_Typography;
 use LoveCosmetics\Widgets\Widget_Base;
+use LoveCosmetics\Widgets\Assets;
 use LoveCosmetics\Widgets\Components\Icons;
 use LoveCosmetics\Widgets\Components\Term_Query;
 use LoveCosmetics\Widgets\Product\Buy_Data;
 use LoveCosmetics\Widgets\Product\Gallery_View;
 use LoveCosmetics\Widgets\Product\Product_Context;
+use LoveCosmetics\Widgets\Variations\Swatch_Group;
+use LoveCosmetics\Widgets\Variations\Swatches_View;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -48,8 +51,12 @@ class Product_Main extends Widget_Base {
 		return array_merge( parent::get_keywords(), array( 'товар', 'карточка', 'купить', 'корзина', 'галерея', 'product', 'add to cart' ) );
 	}
 
+	protected function extra_styles(): array {
+		return array( Assets::SWATCH_HANDLE );
+	}
+
 	protected function extra_scripts(): array {
-		return array( 'wc-add-to-cart' );
+		return array( 'wc-add-to-cart', Assets::SWATCH_HANDLE );
 	}
 
 	protected function register_controls() {
@@ -155,7 +162,7 @@ class Product_Main extends Widget_Base {
 		echo '<div class="lc-pdp__info">';
 		$this->render_head( $s, $product );
 		$this->render_price( $data['view'], $s );
-		$this->render_form( $s, $product, $data, $id );
+		$this->render_form( $s, $product, $data );
 		$this->render_perks( $s );
 		echo '</div>';
 		if ( 'yes' === $s['show_sticky'] ) {
@@ -218,25 +225,27 @@ class Product_Main extends Widget_Base {
 			$view['discount'] > 0 ? '' : ' hidden',
 			esc_html( $view['discount'] > 0 ? '−' . $view['discount'] . '%' : '' )
 		);
+		printf(
+			'<p class="lc-pdp__save" data-lc-save%1$s>%2$s <span>%3$s</span></p>',
+			'' === $p['save'] ? ' hidden' : '',
+			esc_html__( 'Выгода', 'lovecosmetics-widgets' ),
+			esc_html( $p['save'] )
+		);
 		if ( 'yes' === $s['show_stock'] ) {
 			printf( '<p class="lc-pdp__stock is-%1$s" data-lc-stock role="status">%2$s</p>', esc_attr( $view['stock']['state'] ), esc_html( $view['stock']['text'] ) );
 		}
 	}
 
 	/** WooCommerce's own add-to-cart form; the script switches it to AJAX and keeps it in sync. */
-	private function render_form( array $s, \WC_Product $product, array $data, string $id ): void {
+	private function render_form( array $s, \WC_Product $product, array $data ): void {
 		$view     = $data['view'];
 		$variable = $product instanceof \WC_Product_Variable;
 		printf( '<form class="lc-pdp__form cart" method="post" action="%1$s" enctype="multipart/form-data">', esc_url( $product->get_permalink() ) );
 
-		foreach ( $data['attributes'] as $i => $attr ) {
-			$label_id = $id . '-attr-' . $i;
-			$current  = $data['selected']['attrs'][ $attr['key'] ] ?? '';
-			printf( '<div class="lc-pdp__attr"><p class="lc-pdp__attr-label" id="%1$s">%2$s</p><div class="lc-pdp__opts" role="group" aria-labelledby="%1$s">', esc_attr( $label_id ), esc_html( $attr['label'] ) );
-			foreach ( $attr['options'] as $opt ) {
-				printf( '<button type="button" data-lc-opt="%1$s" data-value="%2$s" aria-pressed="%3$s">%4$s</button>', esc_attr( $attr['key'] ), esc_attr( $opt['value'] ), $opt['value'] === $current ? 'true' : 'false', esc_html( $opt['label'] ) );
-			}
-			printf( '</div><input type="hidden" name="%1$s" value="%2$s"></div>', esc_attr( $attr['key'] ), esc_attr( $current ) );
+		// Native radios/selects named attribute_pa_x inside form.cart: without JS the form still posts the choice.
+		$chosen = $data['selected']['attrs'] ?? array();
+		foreach ( $data['attributes'] as $attr ) {
+			echo Swatches_View::render( Swatch_Group::page( $attr, $data['variations'], $chosen ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		}
 
 		$buyable  = $view['buyable'];

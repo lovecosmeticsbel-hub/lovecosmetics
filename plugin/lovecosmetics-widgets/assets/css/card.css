@@ -42,13 +42,6 @@
 .lc .lc-card__stock{margin-top:8px;font-size:12px;color:var(--lc-color-success)}
 .lc .lc-card--oos .lc-card__stock{color:var(--lc-color-text-muted)}
 
-.lc .lc-card__chips{position:relative;z-index:2;display:flex;gap:6px;margin-top:12px;min-height:30px;overflow-x:auto;scrollbar-width:none}
-.lc .lc-card__chips::-webkit-scrollbar{display:none}
-.lc .lc-card__chips button{flex-shrink:0;border:1px solid var(--lc-color-border-strong);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:var(--lc-fw-strong);color:var(--lc-color-heading);background:var(--lc-color-surface);transition:background-color .25s,border-color .25s,color .25s}
-.lc .lc-card__chips button:hover{border-color:var(--lc-color-primary)}
-.lc .lc-card__chips button[aria-pressed="true"]{background:var(--lc-color-heading);border-color:var(--lc-color-heading);color:#fff}
-.lc .lc-card__chips button:disabled{color:#CDB7BA;background:#FBF6F5;text-decoration:line-through;cursor:not-allowed;border-style:dashed}
-
 .lc .lc-card__foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--lc-color-border)}
 .lc .lc-card__info>:nth-last-child(2){margin-bottom:16px}
 

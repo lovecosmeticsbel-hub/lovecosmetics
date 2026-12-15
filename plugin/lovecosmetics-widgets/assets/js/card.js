@@ -1,9 +1,9 @@
 /**
- * Product card behaviour: variation chips switch the shown price and the variation
- * that WooCommerce's native AJAX add-to-cart (wc-add-to-cart) will add.
- * The sale badge follows the chosen variation.
- * Event delegation: works for any number of cards and for cards added later (editor, AJAX).
- * Prices arrive as plain text and are written with textContent.
+ * Product card behaviour: when a variation is chosen (swatches.js → `lc:variant-change`),
+ * the card shows that variation — photo, price, old price, «Выгода», sale badge, stock —
+ * and WooCommerce's native AJAX add-to-cart (wc-add-to-cart) adds exactly it.
+ * Variation data comes once per card as JSON in data-lc-variants; prices are plain text
+ * written with textContent. Event delegation: works for cards added later (editor, AJAX).
  */
 (function () {
 	'use strict';
@@ -12,10 +12,23 @@
 		if (el) el.textContent = text || '';
 	}
 
+	function variants(group) {
+		if (!group.lcVariants) {
+			try {
+				group.lcVariants = JSON.parse(group.dataset.lcVariants || '{}');
+			} catch (e) {
+				group.lcVariants = {};
+			}
+		}
+		return group.lcVariants;
+	}
+
 	function setPrice(card, price) {
 		var wrap = card.querySelector('[data-lc-price]');
 		var regular = card.querySelector('[data-lc-regular]');
 		var save = card.querySelector('[data-lc-save]');
+		var from = wrap && wrap.querySelector('small');
+		if (from) from.remove();
 		setText(card.querySelector('[data-lc-current]'), price.current);
 		if (wrap) wrap.classList.toggle('lc-card__price--sale', !!price.regular);
 		if (regular) {
@@ -37,27 +50,49 @@
 		setText(badge, value > 0 ? '−' + value + '%' : '');
 	}
 
-	document.addEventListener('click', function (event) {
-		var chip = event.target.closest('.lc-card__chips button');
-		if (!chip || chip.disabled) return;
-		var card = chip.closest('[data-lc-card]');
-		chip.parentNode.querySelectorAll('button').forEach(function (b) {
-			b.setAttribute('aria-pressed', String(b === chip));
-		});
-		try {
-			setPrice(card, JSON.parse(chip.dataset.price));
-		} catch (e) { /* malformed data: keep the old price */ }
-		setDiscount(card, chip.dataset.discount);
-
-		var add = card.querySelector('.lc-card__add.ajax_add_to_cart');
-		if (add) {
-			add.dataset.product_id = chip.dataset.variationId;
-			add.classList.remove('added');
-			// wc-add-to-cart reads the button via jQuery .data(), which caches the first value.
-			if (window.jQuery) window.jQuery(add).removeData('product_id');
-			var url = new URL(add.href, window.location.href);
-			url.searchParams.set('add-to-cart', chip.dataset.variationId);
-			add.href = url.toString();
+	/** Variation photo in place of the product's; the hover photo pauses while it is shown. */
+	function setImage(card, image) {
+		var img = card.querySelector('.lc-card__img:not(.lc-card__img--hover)');
+		if (!img) return;
+		if (!img.dataset.lcSrc) {
+			img.dataset.lcSrc = img.getAttribute('src') || '';
+			img.dataset.lcSrcset = img.getAttribute('srcset') || '';
+			img.dataset.lcHover = card.classList.contains('lc-card--has-hover') ? '1' : '';
 		}
+		var src = image ? image.src : img.dataset.lcSrc;
+		var srcset = image ? image.srcset : img.dataset.lcSrcset;
+		img.removeAttribute('loading');
+		img.src = src;
+		if (srcset) img.srcset = srcset; else img.removeAttribute('srcset');
+		card.classList.toggle('lc-card--has-hover', !image && img.dataset.lcHover === '1');
+	}
+
+	function setStock(card, variant) {
+		setText(card.querySelector('.lc-card__stock'), variant.stock);
+		card.classList.toggle('lc-card--oos', !variant.in_stock);
+	}
+
+	function setCart(card, id) {
+		var add = card.querySelector('.lc-card__add.ajax_add_to_cart');
+		if (!add) return;
+		add.dataset.product_id = id;
+		add.classList.remove('added');
+		// wc-add-to-cart reads the button via jQuery .data(), which caches the first value.
+		if (window.jQuery) window.jQuery(add).removeData('product_id');
+		var url = new URL(add.href, window.location.href);
+		url.searchParams.set('add-to-cart', id);
+		add.href = url.toString();
+	}
+
+	document.addEventListener('lc:variant-change', function (event) {
+		var group = event.detail && event.detail.group;
+		var card = group && group.hasAttribute('data-lc-variants') && group.closest('[data-lc-card]');
+		var variant = card && variants(group)[event.detail.variationId];
+		if (!variant) return;
+		setPrice(card, variant.price);
+		setDiscount(card, variant.discount);
+		setImage(card, variant.image);
+		setStock(card, variant);
+		if (variant.buyable) setCart(card, event.detail.variationId);
 	});
 })();

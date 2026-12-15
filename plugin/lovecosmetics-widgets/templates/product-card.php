@@ -12,13 +12,14 @@
  */
 
 use LoveCosmetics\Widgets\Components\Icons;
+use LoveCosmetics\Widgets\Variations\Swatches_View;
 
 defined( 'ABSPATH' ) || exit;
 
 $lc_badges = array();
 if ( $show['badges'] ) {
-	// With variation chips the sale badge follows the chosen variation (card.js), so it is kept hidden when that one has no discount.
-	if ( $show['discount'] && ( $card['discount'] > 0 || $card['chips'] ) ) {
+	// With a variation choice the sale badge follows the chosen variation (card.js), so it is kept hidden when that one has no discount.
+	if ( $show['discount'] && ( $card['discount'] > 0 || $card['variants'] ) ) {
 		$lc_badges[] = array( 'sale', $card['discount'] > 0 ? '−' . $card['discount'] . '%' : '', 'data-lc-sale-badge' );
 	}
 	if ( $card['is_new'] && '' !== $labels['new'] ) {
@@ -102,18 +103,11 @@ $lc_classes = 'lc-card' . ( $card['in_stock'] ? '' : ' lc-card--oos' ) . ( $show
 			<p class="lc-card__stock"><?php echo esc_html( $card['stock_text'] ); ?></p>
 		<?php endif; ?>
 
-		<?php if ( $show['chips'] && $card['chips'] ) : ?>
-			<div class="lc-card__chips" role="group" aria-label="<?php esc_attr_e( 'Вариант', 'lovecosmetics-widgets' ); ?>">
-				<?php foreach ( $card['chips'] as $lc_chip ) : ?>
-					<button type="button"
-						aria-pressed="<?php echo $lc_chip['selected'] ? 'true' : 'false'; ?>"
-						data-variation-id="<?php echo esc_attr( $lc_chip['variation_id'] ); ?>"
-						data-price="<?php echo esc_attr( wp_json_encode( array_map( 'LoveCosmetics\\Widgets\\Components\\Card_Data::plain', $lc_chip['price'] ) ) ); ?>"
-						data-discount="<?php echo esc_attr( (string) $lc_chip['discount'] ); ?>"
-						<?php disabled( ! $lc_chip['available'] ); ?>><?php echo esc_html( $lc_chip['label'] ); ?></button>
-				<?php endforeach; ?>
-			</div>
-		<?php endif; ?>
+		<?php
+		if ( $show['chips'] && $card['variants'] ) {
+			echo Swatches_View::render( $card['variants'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+		}
+		?>
 
 		<div class="lc-card__foot">
 			<?php if ( $show['price'] && '' !== $lc_price['current'] ) : ?>

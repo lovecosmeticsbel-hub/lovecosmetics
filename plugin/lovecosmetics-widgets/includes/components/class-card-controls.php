@@ -102,8 +102,8 @@ trait Card_Controls {
 		$this->end_controls_tabs();
 
 		$this->add_control( 'chips_heading', array( 'label' => esc_html__( 'Варианты', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::HEADING, 'separator' => 'before' ) );
-		$this->add_control( 'chips_border', array( 'label' => esc_html__( 'Граница', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .lc-card__chips button' => 'border-color: {{VALUE}};' ) ) );
-		$this->add_control( 'chips_active_bg', array( 'label' => esc_html__( 'Фон выбранного', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .lc-card__chips button[aria-pressed="true"]' => 'background-color: {{VALUE}}; border-color: {{VALUE}};' ) ) );
+		$this->add_control( 'chips_border', array( 'label' => esc_html__( 'Граница', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .lc-sw--card .lc-sw__text, {{WRAPPER}} .lc-sw--card .lc-sw__select' => 'border-color: {{VALUE}};' ) ) );
+		$this->add_control( 'chips_active_bg', array( 'label' => esc_html__( 'Фон выбранного', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .lc-sw--card .lc-sw__input:checked + .lc-sw__text' => 'background-color: {{VALUE}}; border-color: {{VALUE}};', '{{WRAPPER}} .lc-sw--card .lc-sw__input:checked + .lc-sw__dot' => 'box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), 0 0 0 2px #fff, 0 0 0 4px {{VALUE}};' ) ) );
 		$this->end_controls_section();
 	}
 
