@@ -46,7 +46,7 @@ final class Term_Query {
 		$orderby = in_array( $q['orderby'] ?? '', self::ORDERBY, true ) ? $q['orderby'] : 'name';
 
 		if ( 'product_cat' === $taxonomy ) {
-			$exclude[] = (int) get_option( 'default_product_cat' ); // "Uncategorized" is never a showcase category.
+			$exclude[] = self::placeholder_category(); // "Uncategorized" is never a showcase category.
 		}
 
 		$args = array(
@@ -81,6 +81,16 @@ final class Term_Query {
 			$args['exclude'] = $exclude;
 		}
 		return $args;
+	}
+
+	/**
+	 * WooCommerce's "Uncategorized" (the default category while it is still that one): hidden from
+	 * menus, showcases and filters. 0 when a shop made a real category the default — that one stays.
+	 */
+	public static function placeholder_category(): int {
+		$id   = (int) get_option( 'default_product_cat' );
+		$term = $id ? get_term( $id, 'product_cat' ) : null;
+		return $term instanceof \WP_Term && 'uncategorized' === $term->slug ? $id : 0;
 	}
 
 	/** Visible product count (WooCommerce keeps it in term meta, respecting catalog visibility). */

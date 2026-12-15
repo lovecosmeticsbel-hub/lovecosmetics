@@ -120,7 +120,7 @@ final class Catalog_Facets {
 			if ( $root ) {
 				$args['child_of'] = $root;
 			}
-			$args['exclude'] = array( (int) get_option( 'default_product_cat' ) );
+			$args['exclude'] = array_filter( array( \LoveCosmetics\Widgets\Components\Term_Query::placeholder_category() ) );
 		}
 		return $args;
 	}

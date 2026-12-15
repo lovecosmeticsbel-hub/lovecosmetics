@@ -39,6 +39,11 @@ add_filter( 'get_terms', $reverse );
 $check( 'shop order holds when a plugin reorders get_terms()', $names( Category_Tree::nodes() ) === $names( $tree ) );
 remove_filter( 'get_terms', $reverse );
 $check( 'Uncategorized is never shown', ! in_array( 'Uncategorized', $names( $tree ), true ) );
+$masks       = get_term_by( 'slug', 'maski', 'product_cat' );
+$old_default = get_option( 'default_product_cat' );
+update_option( 'default_product_cat', $masks ? $masks->term_id : 0 );
+$check( 'a real category made the default stays in the menu (shop: «Маски»)', $masks && in_array( 'Маски', $names( $find( Category_Tree::nodes(), 'Уход за лицом' )['children'] ), true ) );
+update_option( 'default_product_cat', $old_default );
 $makeup = $find( $tree, 'Макияж' );
 foreach ( array( 'ББ кремы и тональные', 'Консилеры и скульпторы', 'Румяна', 'Фиксаторы и пудры', 'Для губ', 'Для глаз и бровей' ) as $name ) {
 	$check( "makeup has «{$name}»", in_array( $name, $names( $makeup['children'] ), true ) );

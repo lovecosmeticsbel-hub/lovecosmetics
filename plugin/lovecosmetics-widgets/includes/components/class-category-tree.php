@@ -22,7 +22,7 @@ final class Category_Tree {
 				'taxonomy'   => 'product_cat',
 				'hide_empty' => false,
 				'orderby'    => 'menu_order',
-				'exclude'    => array( (int) get_option( 'default_product_cat' ) ),
+				'exclude'    => array_filter( array( Term_Query::placeholder_category() ) ),
 			)
 		);
 		if ( ! is_array( $terms ) ) {
