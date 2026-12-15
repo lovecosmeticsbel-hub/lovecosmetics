@@ -1548,9 +1548,9 @@
     "semantic_hash": ""
   },
   "tools/import/category-tree.php": {
-    "mtime": 1797328056.609316,
-    "seen": 1797328069.450359,
-    "ast_hash": "2601f841cecef1d060cbd81472ff4bd8",
+    "mtime": 1797329549.5151389,
+    "seen": 1797329572.691066,
+    "ast_hash": "d86e4358a2587722848e5b9ceddce03e",
     "semantic_hash": ""
   },
   "tools/tests/catalog-menu.php": {
@@ -1560,9 +1560,9 @@
     "semantic_hash": ""
   },
   "tools/data/category-tree.json": {
-    "mtime": 1797328056.5711484,
-    "seen": 1797328069.4503522,
-    "ast_hash": "e80dcb7e110e7fe625eaed62b39ff489",
+    "mtime": 1797329549.4868603,
+    "seen": 1797329572.6910589,
+    "ast_hash": "b99df78f0924522aadac4f871ccfbbe4",
     "semantic_hash": ""
   }
 }

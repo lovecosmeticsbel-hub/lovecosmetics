@@ -1542,21 +1542,27 @@
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/components/class-category-tree.php": {
-    "mtime": 1797325962.7558064,
-    "seen": 1797326792.0910752,
-    "ast_hash": "8ac7a2040901ff0b69722e78f2343921",
+    "mtime": 1797328013.4275506,
+    "seen": 1797328069.4502668,
+    "ast_hash": "5cebe57a5849202408109ec1cf93582b",
     "semantic_hash": ""
   },
   "tools/import/category-tree.php": {
-    "mtime": 1797325933.2753513,
-    "seen": 1797326792.091163,
-    "ast_hash": "51dfcc4e6586632fbb34e8c63f370d8a",
+    "mtime": 1797328056.609316,
+    "seen": 1797328069.450359,
+    "ast_hash": "2601f841cecef1d060cbd81472ff4bd8",
     "semantic_hash": ""
   },
   "tools/tests/catalog-menu.php": {
-    "mtime": 1797326374.4333072,
-    "seen": 1797326792.091177,
-    "ast_hash": "efc67962d600121f95bbf818e2567a6b",
+    "mtime": 1797328067.0537357,
+    "seen": 1797328069.4503732,
+    "ast_hash": "2bf0e27ff81c4b44b1a649e325084c56",
+    "semantic_hash": ""
+  },
+  "tools/data/category-tree.json": {
+    "mtime": 1797328056.5711484,
+    "seen": 1797328069.4503522,
+    "ast_hash": "e80dcb7e110e7fe625eaed62b39ff489",
     "semantic_hash": ""
   }
 }

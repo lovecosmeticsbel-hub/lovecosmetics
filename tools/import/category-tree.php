@@ -2,7 +2,7 @@
 /**
  * Product category tree from tools/data/category-tree.json: names, parents and order of every category
  * in it, new categories created ("only_if_exists": put in place only where the shop has it), old ones folded in ("was": products, subcategories and the picture
- * move over, the old empty category is deleted), then a few products put in the new subcategories.
+ * move over, the old empty category is deleted), empty ones in "remove" deleted with their subcategories, then a few products put in the new subcategories.
  * Categories are found by slug, so the same run fits the local copy and the live shop. Idempotent.
  *   tools/wp.sh eval-file /tools/import/category-tree.php   (deploy.sh full runs it)
  */
@@ -87,7 +87,25 @@ function lcct_apply( array $nodes, int $parent ): void {
 	}
 }
 
+/** Deletes a category with its subcategories, only when none of them holds a product. */
+function lcct_remove( string $slug ): void {
+	$term = lcct_term( $slug );
+	if ( ! $term ) {
+		return;
+	}
+	$ids = array_merge( array( $term->term_id ), get_term_children( $term->term_id, 'product_cat' ) );
+	if ( array_filter( $ids, static fn( $id ) => lcct_products( (int) $id ) ) ) {
+		WP_CLI::warning( "{$slug}: в категории есть товары, не удалена" );
+		return;
+	}
+	foreach ( array_reverse( $ids ) as $id ) {
+		wp_delete_term( (int) $id, 'product_cat' );
+	}
+	WP_CLI::log( "  − {$term->name} (" . count( $ids ) . ')' );
+}
+
 lcct_apply( $lcct_data['tree'], 0 );
+array_map( 'lcct_remove', (array) ( $lcct_data['remove'] ?? array() ) );
 
 foreach ( (array) ( $lcct_data['products'] ?? array() ) as $product_slug => $cat_slugs ) {
 	$product = get_page_by_path( $product_slug, OBJECT, 'product' );
