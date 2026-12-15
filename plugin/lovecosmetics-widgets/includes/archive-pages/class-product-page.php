@@ -21,7 +21,8 @@ final class Product_Page {
 			return '';
 		}
 		$GLOBALS['product'] = $product;
-		if ( isset( WC()->structured_data ) ) {
+		// With Yoast the Product goes into its schema graph (Seo\Yoast_Product) instead of a separate script.
+		if ( isset( WC()->structured_data ) && ! \LoveCosmetics\Widgets\Seo\Yoast::active() ) {
 			WC()->structured_data->generate_product_data( $product );
 		}
 		return function_exists( 'wc_print_notices' ) ? (string) wc_print_notices( true ) : '';

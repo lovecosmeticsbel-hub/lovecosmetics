@@ -24,6 +24,7 @@ final class Yoast {
 		Yoast_Canonical::register_hooks();
 		Yoast_Sitemap::register_hooks();
 		Yoast_Schema::register_hooks();
+		Yoast_Product::register_hooks();
 		Yoast_Variables::register_hooks();
 		add_action( 'wp_head', array( self::class, 'drop_theme_description' ), 0 );
 	}

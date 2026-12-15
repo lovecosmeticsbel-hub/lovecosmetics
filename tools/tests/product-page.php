@@ -64,7 +64,11 @@ wc_add_notice( 'lc test notice', 'success' );
 $notices = Product_Page::before_content();
 $types   = wp_list_pluck( WC()->structured_data->get_data(), '@type' );
 $check( 'notices printed before the content', str_contains( $notices, 'lc test notice' ) );
-$check( 'Product structured data for the footer', in_array( 'Product', $types, true ), implode( ',', $types ) );
+if ( \LoveCosmetics\Widgets\Seo\Yoast::active() ) {
+	$check( 'no separate Product script next to Yoast\'s graph', ! in_array( 'Product', $types, true ), implode( ',', $types ) );
+} else {
+	$check( 'Product structured data for the footer', in_array( 'Product', $types, true ), implode( ',', $types ) );
+}
 $check( 'global $product is the viewed product', isset( $GLOBALS['product'] ) && $GLOBALS['product']->get_id() === $product->get_id() );
 
 $GLOBALS['wp_the_query'] = new WP_Query( array( 'pagename' => 'blog' ) );

@@ -105,6 +105,7 @@ final class Plugin {
 		Seo\Canonical::register_hooks();
 		Seo\Sitemap::register_hooks();
 		Seo\Schema_Currency::register_hooks();
+		Seo\Image_Alt::register_hooks();
 		Seo\Yoast::register_hooks();
 		Analytics\Analytics::register_hooks();
 		Variations\Attribute_Display_Field::register_hooks();

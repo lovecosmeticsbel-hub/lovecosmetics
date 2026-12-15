@@ -5,7 +5,10 @@
  * A value typed into Yoast's own fields for a page always wins over the template.
  *   %%lc_brand%%          brand of the product (product_brand)
  *   %%lc_product_desc%%   «Brand · category, 50 мл. Для сухой и нормальной кожи. Активные компоненты: …» + store tail
- *   %%lc_term_desc%%      «N средств: Brand1, Brand2, Brand3.» + store tail, for categories and brands
+ *   %%lc_term_desc%%      «N средств: Brand1, Brand2, Brand3.» + store tail, for categories and brands;
+ *                         for journal rubrics «N статей …» + the journal line. The term's own description,
+ *                         when it has one, comes first.
+ * Products with few attributes get the first sentence of their short description.
  */
 
 namespace LoveCosmetics\Widgets\Seo;
@@ -18,6 +21,13 @@ final class Yoast_Variables {
 
 	/** Google shows about this many characters of a description. */
 	private const MAX = 155;
+
+	/** Per taxonomy: what its items are called, the fallback lead without data, the closing line. */
+	private const TERMS = array(
+		'product_cat'   => array( 'forms' => array( 'средство', 'средства', 'средств' ), 'lead' => '%s: корейская косметика', 'tail' => 'store' ),
+		'product_brand' => array( 'forms' => array( 'средство', 'средства', 'средств' ), 'lead' => 'Корейская косметика %s', 'tail' => 'store' ),
+		'category'      => array( 'forms' => array( 'статья', 'статьи', 'статей' ), 'lead' => 'Статьи о теме «%s»', 'tail' => 'journal' ),
+	);
 
 	public static function register_hooks(): void {
 		add_action( 'wpseo_register_extra_replacements', array( self::class, 'register' ) );
@@ -32,6 +42,11 @@ final class Yoast_Variables {
 	/** The store's closing line of every generated description. */
 	public static function tail(): string {
 		return __( 'Оригинальная косметика: самовывоз в Гродно, доставка по Беларуси.', 'lovecosmetics-widgets' );
+	}
+
+	/** Closing line of journal rubrics. */
+	public static function journal_tail(): string {
+		return __( 'Журнал LoveCosmetics о корейском уходе за кожей.', 'lovecosmetics-widgets' );
 	}
 
 	/** @param mixed $var_name Unused (Yoast passes the variable name). @param mixed $args Post or term. */
@@ -54,12 +69,9 @@ final class Yoast_Variables {
 	public static function describe_product( \WC_Product $product ): string {
 		$head   = implode( ' · ', array_filter( array( self::first_term_name( $product->get_id(), 'product_brand' ), self::category( $product ) ) ) );
 		$volume = $product->is_type( 'variable' ) ? '' : self::volume( $product );
-		$parts  = array(
-			trim( $head . ( '' !== $volume ? ', ' . $volume : '' ) ),
-			self::skin( $product ),
-			self::actives( $product ),
-		);
-		$parts = array_values( array_filter( $parts ) );
+		$data   = array_values( array_filter( array( self::skin( $product ), self::actives( $product ) ) ) );
+		$lead   = count( $data ) < 2 ? self::first_sentence( $product->get_short_description() ?: $product->get_description() ) : '';
+		$parts  = array_values( array_filter( array_merge( array( trim( $head . ( '' !== $volume ? ', ' . $volume : '' ) ), $lead ), $data ) ) );
 		while ( $parts ) {
 			$text = self::sentences( array_merge( $parts, array( self::tail() ) ) );
 			if ( mb_strlen( $text ) <= self::MAX ) {
@@ -71,13 +83,37 @@ final class Yoast_Variables {
 	}
 
 	public static function describe_term( \WP_Term $term ): string {
+		$kind   = self::TERMS[ $term->taxonomy ] ?? self::TERMS['product_cat'];
+		$tail   = 'journal' === $kind['tail'] ? self::journal_tail() : self::tail();
+		$name   = html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' );
 		$count  = (int) $term->count;
 		$brands = 'product_cat' === $term->taxonomy ? self::top_brands( $term ) : array();
-		$lead   = $count > 0
-			? Term_Query::count_label( $count, array( 'средство', 'средства', 'средств' ) )
-			: '';
-		$lead .= $brands ? ( '' !== $lead ? ': ' : '' ) . implode( ', ', $brands ) : '';
-		return self::sentences( array_filter( array( $lead, self::tail() ) ) );
+		$lead   = $count > 0 ? Term_Query::count_label( $count, $kind['forms'] ) : '';
+		$lead  .= $brands ? ( '' !== $lead ? ': ' : '' ) . implode( ', ', $brands ) : '';
+		$own    = self::first_sentence( $term->description );
+		if ( '' === $own && '' === $lead ) {
+			$lead = sprintf( $kind['lead'], $name );
+		}
+		foreach ( array( array( $own, $lead ), array( $own ), array( $lead ) ) as $parts ) {
+			$text = self::sentences( array_merge( array_filter( $parts ), array( $tail ) ) );
+			if ( mb_strlen( $text ) <= self::MAX ) {
+				return $text;
+			}
+		}
+		return $tail;
+	}
+
+	/** First sentence of a text without markup, cut to whole words when it is long. */
+	private static function first_sentence( string $html ): string {
+		$text = trim( (string) preg_replace( '~\s+~u', ' ', html_entity_decode( wp_strip_all_tags( strip_shortcodes( $html ) ), ENT_QUOTES, 'UTF-8' ) ) );
+		if ( '' === $text ) {
+			return '';
+		}
+		$text = preg_match( '~^(.{20,}?[.!?])(\s|$)~u', $text, $m ) ? $m[1] : $text;
+		if ( mb_strlen( $text ) > 100 ) {
+			$text = (string) preg_replace( '~\s+\S*$~u', '', mb_substr( $text, 0, 100 ) );
+		}
+		return rtrim( $text, ' ,;:—-' );
 	}
 
 	private static function product( $args ): ?\WC_Product {
@@ -166,6 +202,6 @@ final class Yoast_Variables {
 
 	/** Joins parts into sentences: each ends with a full stop. */
 	private static function sentences( array $parts ): string {
-		return implode( ' ', array_map( static fn( $p ) => rtrim( (string) $p, '. ' ) . '.', $parts ) );
+		return implode( ' ', array_map( static fn( $p ) => preg_match( '~[!?]$~u', rtrim( (string) $p ) ) ? rtrim( (string) $p ) : rtrim( (string) $p, '. ' ) . '.', $parts ) );
 	}
 }

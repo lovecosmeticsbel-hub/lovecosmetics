@@ -100,7 +100,9 @@ function lcy_titles( int $logo ): array {
 		'title-tax-product_brand'   => '%%term_title%% — корейская косметика в Гродно %%page%% %%sep%% %%sitename%%',
 		'metadesc-tax-product_brand' => '%%lc_term_desc%%',
 		'title-tax-category'   => '%%term_title%% — журнал %%page%% %%sep%% %%sitename%%',
+		'metadesc-tax-category' => '%%lc_term_desc%%',
 		'schema-article-type-post' => 'BlogPosting',
+		'schema-page-type-product' => 'ItemPage',
 	);
 	foreach ( get_post_types( array( 'public' => true ) ) as $type ) {
 		$titles[ "noindex-$type" ] = ! in_array( $type, LCY_INDEXED_TYPES, true );
@@ -126,17 +128,40 @@ const LCY_CRAWL = array(
 	'enable_llms_txt'           => true,
 );
 
-/** The front page is a page: its title and description live in the page's own Yoast fields. */
+/** Site page slug => [title, description] in the page's own Yoast fields (set only while empty). */
+const LCY_PAGE_META = array(
+	'catalog'           => array( 'Каталог корейской косметики в Гродно %%sep%% %%sitename%%', 'Каталог оригинальной корейской косметики: уход за лицом, телом и волосами, макияж. Самовывоз в Гродно, доставка по Беларуси, бесплатно от 100 Br.' ),
+	'brendy'            => array( 'Бренды корейской косметики %%sep%% %%sitename%%', 'Все бренды корейской косметики в LoveCosmetics: только оригинальная продукция от официальных дистрибьюторов. Самовывоз в Гродно и доставка по Беларуси.' ),
+	'akczii'            => array( 'Акции и скидки на корейскую косметику %%sep%% %%sitename%%', 'Корейская косметика со скидкой: все акции LoveCosmetics на одной странице. Цены обновляются автоматически, доставка по Беларуси бесплатно от 100 Br.' ),
+	'oplata-i-dostavka' => array( 'Оплата и доставка по Беларуси %%sep%% %%sitename%%', 'Доставка по Беларуси Европочтой и Белпочтой, бесплатно от 100 Br, самовывоз в Гродно в день заказа. Оплата картой онлайн, через ЕРИП или при получении.' ),
+	'about-us'          => array( 'О магазине корейской косметики %%sep%% %%sitename%%', 'LoveCosmetics — магазин оригинальной корейской косметики в Гродно: поставки от официальных дистрибьюторов, понятный разбор составов и помощь в подборе ухода.' ),
+	'contact-us'        => array( 'Контакты магазина в Гродно %%sep%% %%sitename%%', 'Контакты LoveCosmetics: шоурум на Найдуса, 1 в Гродно, телефон +375 33 304-10-05, e-mail hello@lovecosmetics.by. Самовывоз в день заказа после 16:00.' ),
+	'faq-page'          => array( 'Вопросы и ответы о заказе и доставке %%sep%% %%sitename%%', 'Ответы на частые вопросы: как оформить и изменить заказ, сроки доставки, самовывоз в Гродно, способы оплаты и возврат товара.' ),
+	'sertifikaty'       => array( 'Подарочные сертификаты и декларации %%sep%% %%sitename%%', 'Подарочные сертификаты LoveCosmetics на 50, 100 и 200 Br, а также декларации соответствия ЕАЭС на продукцию магазина.' ),
+	'blog'              => array( 'Журнал о корейском уходе %%sep%% %%sitename%%', 'Журнал LoveCosmetics о корейском уходе: разбираем ингредиенты, ритуалы и средства простыми словами.' ),
+);
+
+function lcy_fill( int $post_id, string $title, string $desc ): int {
+	$filled = 0;
+	foreach ( $post_id ? array( '_yoast_wpseo_title' => $title, '_yoast_wpseo_metadesc' => $desc ) : array() as $key => $value ) {
+		if ( '' === (string) get_post_meta( $post_id, $key, true ) ) {
+			update_post_meta( $post_id, $key, $value );
+			++$filled;
+		}
+	}
+	return $filled;
+}
+
+/** Title and description of the front page and the store's information pages. */
 function lcy_front_page(): void {
 	$front = (int) get_option( 'page_on_front' );
 	$meta  = array(
 		'_yoast_wpseo_title'    => 'LoveCosmetics — оригинальная корейская косметика в Гродно с доставкой по Беларуси',
 		'_yoast_wpseo_metadesc' => 'Корейская уходовая и декоративная косметика от официальных поставщиков. Самовывоз в Гродно в день заказа, доставка по всей Беларуси.',
 	);
-	foreach ( $front ? $meta : array() as $key => $value ) {
-		if ( '' === (string) get_post_meta( $front, $key, true ) ) {
-			update_post_meta( $front, $key, $value );
-		}
+	lcy_fill( $front, $meta['_yoast_wpseo_title'], $meta['_yoast_wpseo_metadesc'] );
+	foreach ( LCY_PAGE_META as $slug => [ $title, $desc ] ) {
+		lcy_fill( lcy_page( $slug ), $title, $desc );
 	}
 }
 

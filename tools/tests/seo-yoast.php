@@ -12,6 +12,7 @@
 defined( 'ABSPATH' ) || exit;
 
 use LoveCosmetics\Widgets\Components\Term_Query;
+use LoveCosmetics\Widgets\Seo\Image_Alt;
 use LoveCosmetics\Widgets\Seo\Indexing;
 use LoveCosmetics\Widgets\Seo\Yoast;
 use LoveCosmetics\Widgets\Seo\Yoast_Sitemap;
@@ -76,7 +77,42 @@ $cat  = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => true, 'nu
 $tdsc = Yoast_Variables::describe_term( $cat );
 $check( 'category: count once, then brands', 1 === preg_match( '~^' . preg_quote( Term_Query::count_label( (int) $cat->count, array( 'средство', 'средства', 'средств' ) ), '~' ) . ': [^.]+\. ~u', $tdsc ), $tdsc );
 $empty = new WP_Term( (object) array( 'term_id' => 0, 'name' => 'x', 'taxonomy' => 'product_brand', 'count' => 0 ) );
-$check( 'empty brand: store line only', Yoast_Variables::tail() === Yoast_Variables::describe_term( $empty ) );
+$check( 'empty brand without text: named lead + store line', 'Корейская косметика x. ' . Yoast_Variables::tail() === Yoast_Variables::describe_term( $empty ) );
+$rubric = new WP_Term( (object) array( 'term_id' => 0, 'name' => 'Уход', 'taxonomy' => 'category', 'count' => 2, 'description' => '' ) );
+$check( 'journal rubric: articles, journal line', '2 статьи. ' . Yoast_Variables::journal_tail() === Yoast_Variables::describe_term( $rubric ), Yoast_Variables::describe_term( $rubric ) );
+$own = new WP_Term( (object) array( 'term_id' => 0, 'name' => 'y', 'taxonomy' => 'product_brand', 'count' => 3, 'description' => '<p>Бренд основан в Сеуле в 2015 году. Второе предложение.</p>' ) );
+$check( 'term description first sentence leads', str_starts_with( Yoast_Variables::describe_term( $own ), 'Бренд основан в Сеуле в 2015 году. 3 средства.' ), Yoast_Variables::describe_term( $own ) );
+foreach ( wc_get_products( array( 'status' => 'publish', 'limit' => -1 ) ) as $any ) {
+	if ( mb_strlen( Yoast_Variables::describe_product( $any ) ) > 155 ) {
+		$check( 'every product description ≤ 155', false, $any->get_name() );
+		break;
+	}
+}
+
+/* ── Photo alt texts ──────────────────────────────────────────────── */
+
+WP_CLI::log( 'Photo alt texts' );
+$with_gallery = null;
+foreach ( wc_get_products( array( 'status' => 'publish', 'limit' => 50 ) ) as $candidate ) {
+	if ( $candidate->get_image_id() && $candidate->get_gallery_image_ids() ) {
+		$with_gallery = $candidate;
+		break;
+	}
+}
+if ( $with_gallery ) {
+	$texts = Image_Alt::texts( $with_gallery );
+	$ids   = array_keys( $texts );
+	$saved = array_map( static fn( $id ) => get_post_meta( $id, '_wp_attachment_image_alt', true ), $ids );
+	update_post_meta( $ids[0], '_wp_attachment_image_alt', '' );
+	update_post_meta( $ids[1], '_wp_attachment_image_alt', 'ручной текст' );
+	Image_Alt::fill( $with_gallery );
+	$check( 'main photo: product name', $with_gallery->get_name() === get_post_meta( $ids[0], '_wp_attachment_image_alt', true ) );
+	$check( 'text typed by hand kept', 'ручной текст' === get_post_meta( $ids[1], '_wp_attachment_image_alt', true ) );
+	$check( 'gallery photo text numbered', str_ends_with( $texts[ $ids[1] ], '— фото 2' ) );
+	foreach ( $ids as $i => $id ) {
+		update_post_meta( $id, '_wp_attachment_image_alt', $saved[ $i ] );
+	}
+}
 
 /* ── Sitemap ──────────────────────────────────────────────────────── */
 
@@ -150,7 +186,13 @@ foreach ( $pages as $name => $url ) {
 	if ( 'product' === $name ) {
 		preg_match( '~<meta name="description" content="([^"]*)"~', $head, $d );
 		$check( 'product: description from the template', str_contains( html_entity_decode( $d[1] ?? '' ), Yoast_Variables::tail() ), $d[1] ?? '' );
-		$check( 'product: one Product in JSON-LD', preg_match_all( '~"@type":\s*"Product"~', $html ) <= 1 );
+		$check( 'product: one JSON-LD script (Yoast graph only)', 1 === substr_count( $html, 'application/ld+json' ) );
+		$prod = array_values( array_filter( $g, static fn( $p ) => 'Product' === ( $p['@type'] ?? '' ) ) );
+		$check( 'product: Product in the graph, tied to its page', 1 === count( $prod ) && ! empty( $prod[0]['mainEntityOfPage']['@id'] ) );
+		$offer = (array) ( $prod[0]['offers'][0] ?? array() );
+		$check( 'product: offer in BYN, sold by the store', 'BYN' === ( $offer['priceCurrency'] ?? '' ) && str_ends_with( (string) ( $offer['seller']['@id'] ?? '' ), '#organization' ), wp_json_encode( $offer ) );
+		$check( 'product: brand from product_brand', ! empty( $prod[0]['brand']['name'] ) );
+		$check( 'product: page is an ItemPage', in_array( 'ItemPage', $types( $g ), true ) );
 	}
 	if ( 'article' === $name ) {
 		$article = array_values( array_filter( $g, static fn( $p ) => array_intersect( (array) ( $p['@type'] ?? array() ), array( 'Article', 'BlogPosting' ) ) ) );
