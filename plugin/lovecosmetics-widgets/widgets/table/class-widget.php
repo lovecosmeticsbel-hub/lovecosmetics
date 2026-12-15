@@ -1,7 +1,8 @@
 <?php
 /**
- * LC Таблица: a simple 2–4 column table (payment methods, prices) in a white card;
- * the first column is bold. On mobile each row becomes a card with column labels.
+ * LC Таблица: a simple 2–6 column table (payment methods, prices, product comparisons) in a
+ * white card; the first column is bold and can be marked up as row headers, an optional caption
+ * describes the table. On mobile each row becomes a card with column labels.
  */
 
 namespace LoveCosmetics\Widgets\Widgets_Lib;
@@ -15,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 
 class Table extends Widget_Base {
 
-	private const MAX_COLS = 4;
+	private const MAX_COLS = 6;
 
 	protected function slug(): string {
 		return 'table';
@@ -30,15 +31,15 @@ class Table extends Widget_Base {
 	}
 
 	public function get_keywords() {
-		return array_merge( parent::get_keywords(), array( 'таблица', 'оплата', 'цены', 'table', 'price' ) );
+		return array_merge( parent::get_keywords(), array( 'таблица', 'оплата', 'цены', 'table', 'price', 'сравнение', 'comparison' ) );
 	}
 
 	protected function register_controls() {
 		$this->add_heading_controls( array( 'title' => 'Способы оплаты' ) );
 
 		$this->start_controls_section( 'section_cols', array( 'label' => esc_html__( 'Колонки', 'lovecosmetics-widgets' ) ) );
-		$this->add_control( 'cols', array( 'label' => esc_html__( 'Число колонок', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SELECT, 'default' => '3', 'options' => array( '2' => '2', '3' => '3', '4' => '4' ) ) );
-		$defaults = array( 'Способ', 'Как', 'Зачисление', '' );
+		$this->add_control( 'cols', array( 'label' => esc_html__( 'Число колонок', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SELECT, 'default' => '3', 'options' => array_combine( array_map( 'strval', range( 2, self::MAX_COLS ) ), array_map( 'strval', range( 2, self::MAX_COLS ) ) ) ) );
+		$defaults = array( 'Способ', 'Как', 'Зачисление', '', '', '' );
 		for ( $c = 1; $c <= self::MAX_COLS; $c++ ) {
 			$this->add_control(
 				'head_' . $c,
@@ -51,6 +52,8 @@ class Table extends Widget_Base {
 				)
 			);
 		}
+		$this->add_control( 'row_headers', array( 'label' => esc_html__( 'Первая колонка — заголовки строк', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Для сравнительных таблиц: в первой колонке — что сравниваем (параметр или товар).', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SWITCHER, 'default' => '', 'separator' => 'before' ) );
+		$this->add_control( 'caption', array( 'label' => esc_html__( 'Подпись к таблице', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Что сравнивается и по каким данным. Видна под таблицей.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true ) );
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'section_rows', array( 'label' => esc_html__( 'Строки', 'lovecosmetics-widgets' ) ) );
@@ -102,6 +105,10 @@ class Table extends Widget_Base {
 		echo '<div class="lc lc-table">';
 		$this->render_heading();
 		echo '<div class="lc-table__box"><table class="lc-table__table">';
+		if ( '' !== trim( (string) ( $s['caption'] ?? '' ) ) ) {
+			echo '<caption class="lc-table__caption">' . esc_html( $s['caption'] ) . '</caption>';
+		}
+		$row_head = 'yes' === ( $s['row_headers'] ?? '' );
 		if ( $has_head ) {
 			echo '<thead><tr>';
 			foreach ( $heads as $head ) {
@@ -114,10 +121,13 @@ class Table extends Widget_Base {
 			echo '<tr class="lc-table__row elementor-repeater-item-' . esc_attr( $row['_id'] ?? '' ) . '">';
 			foreach ( range( 1, $cols ) as $c ) {
 				$value = (string) ( $row[ 'col' . $c ] ?? '' );
+				$cell  = 1 === $c && $row_head ? 'th scope="row"' : 'td';
 				printf(
-					'<td class="lc-table__cell" data-label="%1$s">%2$s</td>',
+					'<%1$s class="lc-table__cell" data-label="%2$s">%3$s</%4$s>',
+					$cell, // phpcs:ignore WordPress.Security.EscapeOutput -- one of two literals.
 					esc_attr( $heads[ $c - 1 ] ),
-					1 === $c ? '<b>' . esc_html( $value ) . '</b>' : esc_html( $value )
+					1 === $c ? '<b>' . esc_html( $value ) . '</b>' : esc_html( $value ),
+					strtok( $cell, ' ' )
 				);
 			}
 			echo '</tr>';

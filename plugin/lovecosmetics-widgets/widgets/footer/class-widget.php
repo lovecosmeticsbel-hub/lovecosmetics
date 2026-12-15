@@ -117,7 +117,7 @@ class Footer extends Widget_Base {
 	private function register_bottom_controls(): void {
 		$this->start_controls_section( 'section_bottom', array( 'label' => esc_html__( 'Нижняя строка', 'lovecosmetics-widgets' ) ) );
 		$this->add_control( 'copyright', array( 'label' => esc_html__( 'Копирайт', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'default' => '© {year} LoveCosmetics. Оригинальная корейская косметика', 'description' => esc_html__( '{year} — текущий год.', 'lovecosmetics-widgets' ) ) );
-		$this->add_control( 'payments', array( 'label' => esc_html__( 'Способы оплаты (через запятую)', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'default' => 'VISA, MC, БЕЛКАРТ, ЕРИП' ) );
+		$this->add_control( 'payments', array( 'label' => esc_html__( 'Способы оплаты (через запятую)', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'default' => '', 'description' => esc_html__( 'Пусто — значки не выводятся.', 'lovecosmetics-widgets' ) ) );
 		$this->end_controls_section();
 	}
 

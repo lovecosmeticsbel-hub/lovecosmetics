@@ -1,7 +1,8 @@
 <?php
 /**
  * LC Features — one widget for "icon/illustration + title + text" blocks:
- * ingredients (intro column + cards), store benefits strip, plain cards, numbered skincare steps.
+ * ingredients (intro column + cards), store benefits strip, plain cards, numbered skincare steps
+ * (cards in a row, or a vertical step-by-step instruction; no HowTo markup — Google no longer shows it).
  */
 
 namespace LoveCosmetics\Widgets\Widgets_Lib;
@@ -17,7 +18,10 @@ defined( 'ABSPATH' ) || exit;
 
 class Features extends Widget_Base {
 
-	private const LAYOUTS = array( 'intro', 'strip', 'cards', 'steps' );
+	private const LAYOUTS = array( 'intro', 'strip', 'cards', 'steps', 'steps-list' );
+
+	/** Layouts rendered as an ordered list. */
+	private const ORDERED = array( 'steps', 'steps-list' );
 
 	protected function slug(): string {
 		return 'features';
@@ -62,6 +66,7 @@ class Features extends Widget_Base {
 					'strip' => esc_html__( 'Полоса преимуществ (иконка слева)', 'lovecosmetics-widgets' ),
 					'cards' => esc_html__( 'Карточки по центру', 'lovecosmetics-widgets' ),
 					'steps' => esc_html__( 'Шаги с номерами', 'lovecosmetics-widgets' ),
+					'steps-list' => esc_html__( 'Пошаговая инструкция (шаги списком)', 'lovecosmetics-widgets' ),
 				),
 			)
 		);
@@ -154,11 +159,12 @@ class Features extends Widget_Base {
 			$this->render_intro( $s );
 		}
 		if ( $items ) {
-			echo 'steps' === $layout ? '<ol class="lc-feat__list">' : '<ul class="lc-feat__list">';
+			$list = in_array( $layout, self::ORDERED, true ) ? 'ol' : 'ul';
+			echo '<' . $list . ' class="lc-feat__list">'; // phpcs:ignore WordPress.Security.EscapeOutput -- literal tag.
 			foreach ( $items as $index => $item ) {
 				$this->render_item( $item, (int) $index, $s );
 			}
-			echo 'steps' === $layout ? '</ol>' : '</ul>';
+			echo '</' . $list . '>'; // phpcs:ignore WordPress.Security.EscapeOutput -- literal tag.
 		}
 		echo '</div>';
 		printf( '</%s>', esc_attr( $wrapper ) );

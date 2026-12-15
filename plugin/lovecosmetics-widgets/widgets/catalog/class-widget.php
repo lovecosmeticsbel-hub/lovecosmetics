@@ -312,6 +312,9 @@ class Catalog extends Widget_Base {
 		$request = Catalog_Request::from_globals( $this->group_taxonomies( $groups ), Catalog_Query::orders(), $this->default_order( $s ), 'yes' === ( $s['use_search'] ?? '' ) );
 		$base    = array_merge( $base, array( 'search' => $request->search ) );
 		$query   = Catalog_Query::run( $base, $request, (int) $s['per_page'] );
+		if ( '' !== $request->search ) {
+			do_action( 'lcw/catalog/search', $request->search, (int) $query->found_posts );
+		}
 
 		$id      = 'lc-cat-' . $this->get_id();
 		$form_id = $id . '-form';
@@ -577,7 +580,8 @@ class Catalog extends Widget_Base {
 			);
 			return;
 		}
-		[ $show, $opts ] = $this->card_settings( $s );
+		[ $show, $opts ]   = $this->card_settings( $s );
+		$opts['list_name'] = $this->list_name( $s, $r );
 		echo '<ul class="lc-cat__grid">';
 		foreach ( $q->posts as $post ) {
 			$product = wc_get_product( $post );
@@ -586,6 +590,15 @@ class Catalog extends Widget_Base {
 			}
 		}
 		echo '</ul>';
+	}
+
+	/** Name of the listing for analytics: search results, the category / brand shown, or the catalog. */
+	private function list_name( array $s, Catalog_Request $r ): string {
+		if ( '' !== $r->search ) {
+			return __( 'Поиск', 'lovecosmetics-widgets' );
+		}
+		$term = $this->scope_term_name( $s );
+		return '' !== $term ? $term : __( 'Каталог', 'lovecosmetics-widgets' );
 	}
 
 	/** The listing URL that keeps the visitor's search query (and nothing else). */

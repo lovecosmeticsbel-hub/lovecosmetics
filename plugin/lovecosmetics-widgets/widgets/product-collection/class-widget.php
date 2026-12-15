@@ -232,7 +232,8 @@ class Product_Collection extends Widget_Base {
 			return;
 		}
 
-		[ $show, $opts ] = $this->card_settings( $s );
+		[ $show, $opts ]   = $this->card_settings( $s );
+		$opts['list_name'] = trim( (string) $s['heading_title'] ) ?: __( 'Подборка товаров', 'lovecosmetics-widgets' );
 		$intro    = 'yes' === $s['show_intro'];
 		$track_id = 'lc-track-' . $this->get_id();
 		$classes  = 'lc lc-pcol' . ( $intro ? ' lc-pcol--intro' : '' );

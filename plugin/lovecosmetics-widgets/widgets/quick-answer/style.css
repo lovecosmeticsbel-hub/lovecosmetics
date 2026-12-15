@@ -1,0 +1,25 @@
+/* LC Быстрый ответ — question heading, short answer paragraph, details, related links. */
+.lc-qa{max-width:760px}
+.lc-qa.lc-qa--card{background:var(--lc-color-surface);border-radius:var(--lc-radius-lg);padding:32px 36px}
+.lc-qa .lc-qa__q{font-family:var(--lc-font-heading);font-weight:var(--lc-fw-heading);font-size:clamp(22px,2.2vw,28px);letter-spacing:var(--lc-ls-heading);line-height:var(--lc-lh-heading);color:var(--lc-color-heading);overflow-wrap:break-word;scroll-margin-top:96px}
+.lc-qa h3.lc-qa__q{font-size:clamp(19px,1.8vw,22px)}
+.lc-qa .lc-qa__answer{margin-top:14px;font-size:17px;line-height:1.65;color:var(--lc-color-text)}
+.lc-qa .lc-qa__hint{margin-top:8px;font-size:12px;color:var(--lc-color-text-muted);border:1px dashed var(--lc-color-border-strong);border-radius:var(--lc-radius-sm);padding:6px 10px}
+.lc-qa .lc-qa__details{margin-top:16px;font-size:15px;line-height:1.7;color:var(--lc-color-text-muted)}
+.lc-qa .lc-qa__details>*+*{margin-top:.8em}
+.lc-qa .lc-qa__details ul{list-style:disc;padding-left:1.2em}
+.lc-qa .lc-qa__details ol{list-style:decimal;padding-left:1.2em}
+.lc-qa .lc-qa__details li+li{margin-top:.3em}
+.lc-qa .lc-qa__details a{color:var(--lc-color-primary);text-decoration:underline;text-underline-offset:3px}
+.lc-qa .lc-qa__links{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.lc-qa .lc-qa__links-label{font-size:13px;font-weight:600;color:var(--lc-color-text-muted)}
+.lc-qa .lc-qa__links ul{display:flex;flex-wrap:wrap;gap:8px}
+.lc-qa .lc-qa__links a{display:inline-flex;padding:8px 14px;border-radius:999px;border:1px solid var(--lc-color-border-strong);font-size:14px;color:var(--lc-color-heading);transition:background-color .25s,border-color .25s,color .25s,box-shadow .25s}
+.lc-qa.lc-qa--card .lc-qa__links a{background:var(--lc-color-bg)}
+.lc-qa .lc-qa__links a:is(:hover,:focus-visible){border-color:var(--lc-color-primary);color:var(--lc-color-primary)}
+
+@media (max-width:767px){
+	.lc-qa.lc-qa--card{padding:22px 18px;border-radius:var(--lc-radius-md)}
+	.lc-qa .lc-qa__answer{font-size:16px}
+	.lc-qa .lc-qa__q{scroll-margin-top:80px}
+}

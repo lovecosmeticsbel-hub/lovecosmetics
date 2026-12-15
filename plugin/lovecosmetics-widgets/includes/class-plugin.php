@@ -48,6 +48,10 @@ final class Plugin {
 		Widgets_Lib\Not_Found::class,
 		Widgets_Lib\Account::class,
 		Widgets_Lib\Wishlist::class,
+		Widgets_Lib\Quick_Answer::class,
+		Widgets_Lib\Author_Card::class,
+		Widgets_Lib\Sources::class,
+		Widgets_Lib\Expert_Tip::class,
 	);
 
 	private static ?Plugin $instance = null;
@@ -83,6 +87,7 @@ final class Plugin {
 		Checkout\Templates::register_hooks();
 		Checkout\Phone_Field::register_hooks();
 		Checkout\Callback_Note::register_hooks();
+		Emails\Emails::register_hooks();
 		Site_Parts\Output::register_hooks();
 		Site_Parts\Settings_Page::register_hooks();
 		Archive_Pages\Router::register_hooks();
@@ -96,6 +101,11 @@ final class Plugin {
 		Not_Found\Settings_Page::register_hooks();
 		Wishlist\Wishlist::register_hooks();
 		Account\Page_Flag::register_hooks();
+		Seo\Robots::register_hooks();
+		Seo\Canonical::register_hooks();
+		Seo\Sitemap::register_hooks();
+		Seo\Schema_Currency::register_hooks();
+		Analytics\Analytics::register_hooks();
 		add_filter( 'woocommerce_shipping_methods', array( $this, 'register_shipping_methods' ) );
 		add_filter( 'woocommerce_payment_gateways', array( $this, 'register_payment_gateways' ) );
 

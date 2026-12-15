@@ -1,4 +1,4 @@
-/* LC Таблица — table in a white card; rows become cards on mobile. */
+/* LC Таблица — table in a white card (comparison tables scroll sideways when wide); rows become cards on mobile. */
 .lc-table{--lc-table-line:var(--lc-color-border)}
 .lc-table .lc-table__box{background:var(--lc-color-surface);border-radius:var(--lc-radius-lg);padding:8px 28px;font-size:14px}
 .lc-table .lc-table__table{width:100%;border-collapse:collapse;border:0;margin:0;background:none}
@@ -8,9 +8,13 @@
 .lc-table .lc-table__cell{color:var(--lc-color-text)}
 .lc-table .lc-table__cell b{font-weight:var(--lc-fw-strong);color:var(--lc-color-heading)}
 .lc-table tbody tr:last-child .lc-table__cell{border-bottom:0}
+.lc-table .lc-table__box{overflow-x:auto}
+.lc-table th.lc-table__cell{font-weight:inherit}
+.lc-table .lc-table__caption{caption-side:bottom;text-align:left;padding:12px 0 6px;font-size:13px;color:var(--lc-color-text-muted)}
 
 @media (max-width:767px){
-	.lc-table .lc-table__box{background:none;padding:0}
+	.lc-table .lc-table__box{background:none;padding:0;overflow:visible}
+	.lc-table .lc-table__caption{display:block;padding:10px 0 0}
 	.lc-table .lc-table__table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 	.lc-table .lc-table__table,.lc-table tbody{display:block}
 	.lc-table tbody{display:grid;gap:10px}

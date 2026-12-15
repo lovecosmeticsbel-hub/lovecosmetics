@@ -1,0 +1,18 @@
+/* LC Автор — avatar + name + bio from the WordPress profile, in a soft card. */
+.lc-author{display:flex;gap:20px;align-items:flex-start;background:var(--lc-color-surface);border-radius:var(--lc-radius-lg);padding:24px 28px;max-width:760px}
+.lc-author .lc-author__avatar{flex-shrink:0;width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--lc-color-surface-soft)}
+.lc-author .lc-author__body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lc-author .lc-author__label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--lc-color-text-muted)}
+.lc-author .lc-author__name{font-family:var(--lc-font-heading);font-weight:var(--lc-fw-heading);font-size:22px;letter-spacing:var(--lc-ls-heading);line-height:var(--lc-lh-heading);color:var(--lc-color-heading)}
+.lc-author .lc-author__bio{font-size:15px;line-height:1.65;color:var(--lc-color-text-muted)}
+.lc-author .lc-author__bio>*+*{margin-top:.6em}
+.lc-author .lc-author__bio a{color:var(--lc-color-primary);text-decoration:underline;text-underline-offset:3px}
+.lc-author .lc-author__links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:4px;font-size:14px}
+.lc-author .lc-author__links a{color:var(--lc-color-primary);border-bottom:1px solid currentColor;border-radius:2px;transition:color .25s,box-shadow .25s}
+.lc-author .lc-author__links a:is(:hover,:focus-visible){color:var(--lc-color-heading)}
+
+@media (max-width:767px){
+	.lc-author{padding:20px 18px;gap:14px;border-radius:var(--lc-radius-md)}
+	.lc-author .lc-author__avatar{width:56px;height:56px}
+	.lc-author .lc-author__name{font-size:19px}
+}

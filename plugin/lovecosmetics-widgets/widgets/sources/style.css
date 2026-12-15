@@ -1,0 +1,10 @@
+/* LC Источники — numbered list of sources: linked title, publisher and note. */
+.lc-sources{max-width:760px}
+.lc-sources .lc-sources__list{list-style:decimal;padding-left:1.4em;display:grid;gap:10px;font-size:14px;line-height:1.55;color:var(--lc-color-text-muted)}
+.lc-sources .lc-sources__item::marker{color:var(--lc-color-text-muted);font-variant-numeric:tabular-nums}
+.lc-sources .lc-sources__title{color:var(--lc-color-heading);font-weight:500}
+.lc-sources a.lc-sources__title{color:var(--lc-color-primary);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;border-radius:2px;transition:color .25s,box-shadow .25s}
+.lc-sources a.lc-sources__title:is(:hover,:focus-visible){color:var(--lc-color-heading)}
+.lc-sources .lc-sources__meta{display:block;font-size:13px;margin-top:2px}
+.lc-sources .lc-sec-head{margin-bottom:16px}
+.lc-sources .lc-sec-head .lc-h2{font-size:clamp(20px,2vw,24px)}

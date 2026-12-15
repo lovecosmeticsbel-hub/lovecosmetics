@@ -1,0 +1,138 @@
+{
+  "title": "LC тест: блоки для ответов в поиске",
+  "slug": "lc-test-seo-blocks",
+  "status": "draft",
+  "sections": [
+    {
+      "widget": "lc-page-head",
+      "settings": {
+        "term_source": "none",
+        "title_source": "manual",
+        "title": "Тест блоков статьи",
+        "lead_source": "manual",
+        "lead": "Черновик для проверки вёрстки: быстрый ответ, шаги, сравнение, совет, вопросы, автор, источники. Тексты — заглушки."
+      }
+    },
+    {
+      "widget": "lc-quick-answer",
+      "settings": {
+        "question": "Тестовый вопрос в заголовке H2?",
+        "question_tag": "h2",
+        "anchor": "test-question",
+        "variant": "card",
+        "answer": "Это пример краткого ответа: один абзац сразу после заголовка, который понятен без остального текста. Здесь должен стоять настоящий ответ на вопрос покупателя, проверенный по данным товара или производителя, без лишних вступлений и рекламных оборотов, примерно на сорок–шестьдесят слов.",
+        "details": "<p>Подробное пояснение идёт после краткого ответа: детали, оговорки, списки.</p><ul><li>Первый пункт списка</li><li>Второй пункт списка</li></ul>",
+        "links_label": "Смотрите также",
+        "links": [
+          { "text": "Уход за лицом", "link_type": "product_cat", "link_product_cat": "@product_cat:uhod-za-liczom" },
+          { "text": "Маски", "link_type": "product_cat", "link_product_cat": "@product_cat:maski" }
+        ]
+      }
+    },
+    {
+      "widget": "lc-quick-answer",
+      "settings": {
+        "question": "Тестовый вопрос в заголовке H3 без карточки?",
+        "question_tag": "h3",
+        "variant": "plain",
+        "answer": "Второй пример краткого ответа без фона и без ссылок. Абзац стоит сразу за заголовком вопроса.",
+        "links": []
+      }
+    },
+    {
+      "widget": "lc-features",
+      "settings": {
+        "show_heading": "yes",
+        "heading_title": "Пошаговая инструкция",
+        "heading_tag": "h2",
+        "layout": "steps-list",
+        "item_tag": "h3",
+        "items": [
+          { "media": "none", "title": "Шаг первый", "text": "Текст первого шага.\nВторая строка того же шага." },
+          { "media": "image", "image": "@media:l-cleansing", "title": "Шаг второй с картинкой", "text": "Текст второго шага; картинка справа, на телефоне — под текстом." },
+          { "media": "icon", "icon": "drop", "title": "Шаг третий с иконкой", "text": "Текст третьего шага." }
+        ]
+      }
+    },
+    {
+      "widget": "lc-table",
+      "settings": {
+        "show_heading": "yes",
+        "heading_title": "Сравнительная таблица",
+        "heading_tag": "h2",
+        "cols": "5",
+        "head_1": "Параметр",
+        "head_2": "Вариант A",
+        "head_3": "Вариант B",
+        "head_4": "Вариант C",
+        "head_5": "Вариант D",
+        "row_headers": "yes",
+        "caption": "Подпись: что сравнивается и откуда данные.",
+        "rows": [
+          { "col1": "Строка 1", "col2": "значение", "col3": "значение", "col4": "значение", "col5": "значение" },
+          { "col1": "Строка 2", "col2": "значение", "col3": "значение", "col4": "значение", "col5": "значение" },
+          { "col1": "Строка 3", "col2": "значение", "col3": "значение", "col4": "значение", "col5": "значение" }
+        ]
+      }
+    },
+    {
+      "widget": "lc-expert-tip",
+      "settings": {
+        "variant": "tip",
+        "title": "Заголовок совета",
+        "text": "<p>Текст совета специалиста. Подпись ниже — из профиля автора страницы в WordPress.</p>",
+        "author_source": "post"
+      }
+    },
+    {
+      "widget": "lc-expert-tip",
+      "settings": {
+        "variant": "important",
+        "text": "<p>Пример блока «Важно» без заголовка и без подписи.</p>"
+      }
+    },
+    {
+      "widget": "lc-faq",
+      "settings": {
+        "show_nav": "",
+        "schema": "",
+        "items": [
+          { "group": "", "question": "Тестовый вопрос аккордеона?", "answer": "Ответ раскрывается по клику; без JS работает через details." },
+          { "group": "", "question": "Второй тестовый вопрос?", "answer": "Второй ответ." }
+        ]
+      }
+    },
+    {
+      "widget": "lc-author-card",
+      "settings": {
+        "source": "post",
+        "label": "Автор статьи",
+        "show_website": "yes"
+      }
+    },
+    {
+      "widget": "lc-sources",
+      "settings": {
+        "show_heading": "yes",
+        "heading_title": "Источники",
+        "heading_tag": "h2",
+        "rel": "plain",
+        "new_tab": "yes",
+        "items": [
+          { "title": "Пример: страница производителя", "url": { "url": "https://example.com/" }, "publisher": "Производитель", "note": "дата обращения" },
+          { "title": "Пример: ссылка с nofollow", "url": { "url": "https://example.org/" }, "publisher": "Издание", "rel": "nofollow" },
+          { "title": "Пример: печатный источник без ссылки", "publisher": "Издательство", "note": "год" }
+        ]
+      }
+    },
+    {
+      "widget": "lc-posts",
+      "settings": {
+        "show_heading": "yes",
+        "heading_title": "Связанные статьи",
+        "source": "latest",
+        "limit": 3
+      }
+    }
+  ]
+}

@@ -7,7 +7,7 @@
  * @var array  $card    View model from Card_Data::from_product().
  * @var array  $show    Feature toggles.
  * @var array  $labels  Texts.
- * @var array  $extras  Integration HTML (wishlist, quick view) — already escaped by the integration.
+ * @var array  $extras  Integration HTML (wishlist, quick view) and card attributes (attrs) — already escaped by the integration.
  * @var string $tag     Heading tag for the product name.
  */
 
@@ -34,7 +34,7 @@ if ( $show['badges'] ) {
 $lc_price   = $card['price'];
 $lc_classes = 'lc-card' . ( $card['in_stock'] ? '' : ' lc-card--oos' ) . ( $show['hover_image'] && $card['image_hover'] ? ' lc-card--has-hover' : '' );
 ?>
-<article class="<?php echo esc_attr( $lc_classes ); ?>" data-lc-card data-product-id="<?php echo esc_attr( $card['id'] ); ?>">
+<article class="<?php echo esc_attr( $lc_classes ); ?>" data-lc-card data-product-id="<?php echo esc_attr( $card['id'] ); ?>"<?php echo $extras['attrs'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped by the integration. ?>>
 	<?php if ( $show['image'] ) : ?>
 		<div class="lc-card__media">
 			<?php

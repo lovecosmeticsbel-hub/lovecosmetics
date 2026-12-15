@@ -81,7 +81,7 @@ final class Rest_Controller {
 		foreach ( $ids as $id ) {
 			$product = wc_get_product( $id );
 			if ( $product instanceof \WC_Product && $product->is_visible() ) {
-				$html .= '<li class="lc-track__item">' . Product_Card::render( $product, array(), array( 'heading_tag' => 'h3' ) ) . '</li>';
+				$html .= '<li class="lc-track__item">' . Product_Card::render( $product, array(), array( 'heading_tag' => 'h3', 'list_name' => __( 'Избранное', 'lovecosmetics-widgets' ) ) ) . '</li>';
 			}
 		}
 		return new \WP_REST_Response( array( 'ids' => $ids, 'html' => $html ) );

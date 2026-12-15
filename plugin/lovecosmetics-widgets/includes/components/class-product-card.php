@@ -45,7 +45,7 @@ final class Product_Card {
 
 	/**
 	 * @param array $show   Feature toggles, see SHOW_DEFAULTS.
-	 * @param array $opts   Card_Data options plus 'heading_tag' and 'labels'.
+	 * @param array $opts   Card_Data options plus 'heading_tag', 'labels' and 'list_name' (the list the card is shown in, for analytics).
 	 */
 	public static function render( \WC_Product $product, array $show = array(), array $opts = array() ): string {
 		$card   = Card_Data::from_product( $product, $opts );
@@ -57,6 +57,8 @@ final class Product_Card {
 		$extras = array(
 			'wishlist'   => $show['wishlist'] ? (string) apply_filters( 'lcw/card/wishlist_html', '', $product ) : '',
 			'quick_view' => $show['quick_view'] ? (string) apply_filters( 'lcw/card/quick_view_html', '', $product, $labels['quick'] ) : '',
+			// Extra attributes of the card element (leading space, escaped by the integration), e.g. analytics data.
+			'attrs'      => (string) apply_filters( 'lcw/card/item_attr', '', $product, (string) ( $opts['list_name'] ?? '' ) ),
 		);
 
 		$template = locate_template( 'lovecosmetics-widgets/product-card.php' ) ?: LCW_DIR . 'templates/product-card.php';

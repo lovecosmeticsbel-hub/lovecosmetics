@@ -206,7 +206,7 @@ class Article extends Widget_Base {
 	private function render_products( array $products, array $s ): void {
 		printf( '<aside class="lc-art__aside" aria-label="%1$s"><b>%2$s</b><div class="lc-art__cards">', esc_attr( $s['products_title'] ), esc_html( $s['products_title'] ) );
 		foreach ( $products as $product ) {
-			echo Product_Card::render( $product, self::CARD_SHOW, array( 'heading_tag' => 'p' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the card template.
+			echo Product_Card::render( $product, self::CARD_SHOW, array( 'heading_tag' => 'p', 'list_name' => __( 'Средства из статьи', 'lovecosmetics-widgets' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the card template.
 		}
 		echo '</div></aside>';
 	}

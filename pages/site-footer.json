@@ -8,6 +8,7 @@
     {
       "widget": "lc-footer",
       "settings": {
+        "payments": "",
         "columns": [
           { "title": "Магазин", "menu": "@nav_menu:lc-footer-shop" },
           { "title": "Покупателям", "menu": "@nav_menu:lc-footer-help" },
