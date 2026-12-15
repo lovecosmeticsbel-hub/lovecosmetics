@@ -1,17 +1,17 @@
 # Graph Report - lovecosmetics-widgets  (2026-12-15)
 
 ## Corpus Check
-- 226 files · ~136,782 words
+- 229 files · ~138,011 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 36 file(s) not represented in the graph (top: .css 34, (none) 1, .ini 1)
 
 ## Summary
-- 1749 nodes · 3007 edges · 148 communities (47 shown, 101 thin omitted)
+- 1769 nodes · 3044 edges · 156 communities (40 shown, 116 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 114 edges (avg confidence: 0.83)
 - Token cost: 368,655 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1c00a4c0`
+- Built from commit: `73636766`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -37,7 +37,7 @@
 - Posts
 - Catalog Facets & Filters
 - Catalog Request & Toolbar
-- Categories
+- Brand_Profile
 - Product Variation Script
 - Product Collection Widget
 - Promotions
@@ -47,13 +47,12 @@
 - .get_keywords
 - Widget_Base
 - Brands
-- catalog/class-widget.php
-- .all
-- Product Importer
+- Card_Data
+- .count
 - Page_Head
 - Carousel Scroll JS
-- Elementor\Controls_Manager
-- .svg
+- Link_Target
+- Catalog_Menu
 - Features
 - Product Query
 - Not_Found
@@ -78,24 +77,26 @@
 - .add_button_style_controls
 - Certificates Widget
 - Header Menu JS
-- Settings
-- Sample Variations Import
+- Categories
 - Plugin
 - Search_Controller
 - Cart JS
 - Split
-- sample-delivery.php
+- .ids
 - Track_Layout
-- Category_Tree
+- .add_heading_controls
 - 404 Settings Page
 - Countdown JS
+- .with_term
 - Autoloader
+- Mini_Cart
 - Manager_Gateway
+- Line_Price
 - Product Reviews JS
 - Product Card JS
 - Copy Code JS
 - product-brands.php
-- home.php
+- Totals
 - 404 Settings
 - Account Tabs JS
 - Product Tabs JS
@@ -135,26 +136,28 @@
 - category-tree.php
 - Rate_Limit
 - Shipping_Options
-- catalog-menu.php
+- Search_Target
+- Buy_Link
 - import/gift-cards.php
 - Contact_Validator
 - Cart_Count
+- Templates
 - Field_Groups
-- .count
+- Rate_Note
 - checkout/script.js
-- Icons
+- Elementor\Group_Control_Typography
 
 ## God Nodes (most connected - your core abstractions)
 1. `Widget_Base` - 66 edges
 2. `Catalog` - 37 edges
 3. `Hero` - 31 edges
-4. `Deal` - 25 edges
-5. `Header` - 25 edges
+4. `Header` - 26 edges
+5. `Deal` - 25 edges
 6. `Posts` - 23 edges
 7. `Catalog_Request` - 23 edges
-8. `Catalog_Facets` - 20 edges
-9. `Brands` - 20 edges
-10. `Cart` - 20 edges
+8. `Cart` - 20 edges
+9. `Catalog_Facets` - 20 edges
+10. `Brands` - 20 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Purcell 82% High Dose Peptide Formula bottle (hero image)` --semantically_similar_to--> `Pink lotion bottle with blank Korean-label (product mockup)`  [INFERRED] [semantically similar]
@@ -179,19 +182,15 @@
 - **Serum product images** — tools_data_design_img_p_serum_clear, tools_data_design_img_p_serum_pink, tools_data_design_img_p_serum_red [INFERRED 0.85]
 - **Shop promo chip icons (deal, glow, korea)** — plugin_lovecosmetics_widgets_assets_img_chips_deal_hourglass_chip, plugin_lovecosmetics_widgets_assets_img_chips_glow_droplet_chip, plugin_lovecosmetics_widgets_assets_img_chips_korea_hibiscus_chip [INFERRED 0.85]
 
-## Communities (148 total, 101 thin omitted)
-
-### Community 1 - "Deal"
-Cohesion: 0.07
-Nodes (5): Card_Data, {closure#1}(), Chip, Buy_Data, Deal
+## Communities (156 total, 116 thin omitted)
 
 ### Community 3 - "Archive Page Router"
 Cohesion: 0.06
 Nodes (7): Product_Page, Router, Settings_Page, Settings, Types, Page_Content, Not_Found
 
 ### Community 4 - "Site Parts System"
-Cohesion: 0.25
-Nodes (4): {closure#1}(), Output, Part, Visibility
+Cohesion: 0.11
+Nodes (7): {closure#1}(), Output, Part, Parts, Settings_Page, Settings, Visibility
 
 ### Community 5 - "JSON Page Builder"
 Cohesion: 0.06
@@ -218,7 +217,7 @@ Cohesion: 0.07
 Nodes (33): depends_on, entrypoint, environment, image, profiles, user, volumes, environment (+25 more)
 
 ### Community 11 - "Contacts Widget"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (3): Map_Embed, Social_Networks, Contacts
 
 ### Community 12 - "Product Tabs & Descriptions"
@@ -237,37 +236,21 @@ Nodes (4): Gallery_View, Review_Form, Product_Main, Product_Reviews
 Cohesion: 0.19
 Nodes (3): Page_Flag, Page_Flags, Page_Widgets
 
-### Community 21 - "Categories"
-Cohesion: 0.05
-Nodes (8): Brand_Fields, Brand_Profile, {closure#1}(), Categories, {closure#1}(), lcc_demo_posts(), lcc_ids_by_slug(), lcc_restore_brands()
+### Community 21 - "Brand_Profile"
+Cohesion: 0.12
+Nodes (5): Brand_Fields, Brand_Profile, lcc_demo_posts(), lcc_ids_by_slug(), lcc_restore_brands()
 
 ### Community 22 - "Product Variation Script"
 Cohesion: 0.24
 Nodes (19): applyVariation(), boot(), chooseOption(), chosenAttrs(), forgetJqData(), init(), initSticky(), isComplete() (+11 more)
 
-### Community 27 - "Assets"
-Cohesion: 0.17
-Nodes (3): Reading_Time, Assets, Woo_Skin
-
-### Community 28 - ".get_keywords"
-Cohesion: 0.08
-Nodes (3): Info_Cards, Stats, Table
-
-### Community 33 - "Product Importer"
-Cohesion: 0.24
-Nodes (10): lc_image(), lc_import_attributes(), lc_import_products(), lc_import_terms(), lc_log(), lc_money(), lc_product_attributes(), lc_product_by_src() (+2 more)
+### Community 33 - ".count"
+Cohesion: 0.05
+Nodes (26): {closure#1}(), Category_Tree, {closure#1}(), {closure#2}(), lc_image(), lc_import_attributes(), lc_import_products(), lc_import_terms() (+18 more)
 
 ### Community 35 - "Carousel Scroll JS"
 Cohesion: 0.30
 Nodes (13): hookElementor(), init(), atEnd(), atStart(), buildDots(), go(), maxScroll(), pages() (+5 more)
-
-### Community 37 - ".svg"
-Cohesion: 0.24
-Nodes (4): Catalog_Menu, {closure#2}(), {closure#3}(), {closure#2}()
-
-### Community 44 - "Hero"
-Cohesion: 0.07
-Nodes (4): Term_Context, {closure#1}(), Hero, Text
 
 ### Community 45 - "Kit_Sync"
 Cohesion: 0.09
@@ -282,8 +265,12 @@ Cohesion: 0.36
 Nodes (10): boot(), clean(), loadPage(), readLocal(), removeFromPage(), render(), save(), setPageState() (+2 more)
 
 ### Community 50 - "deal/class-widget.php"
-Cohesion: 0.17
-Nodes (3): Term_Query, Search_Select_Control, Product_Context
+Cohesion: 0.15
+Nodes (4): Reading_Time, Term_Query, Search_Select_Control, Product_Context
+
+### Community 52 - "Mega_Menu"
+Cohesion: 0.22
+Nodes (4): Mega_Menu, {closure#2}(), {closure#3}(), {closure#2}()
 
 ### Community 55 - "Contacts Form JS"
 Cohesion: 0.44
@@ -301,17 +288,13 @@ Nodes (8): boot(), close(), filterBrands(), headerBottom(), init(), jumpToLetter
 Cohesion: 0.35
 Nodes (11): boot(), close(), goBack(), goTo(), init(), open(), resetScreens(), setOpenerState() (+3 more)
 
-### Community 67 - "Sample Variations Import"
-Cohesion: 0.57
-Nodes (5): {closure#1}(), lc_apply(), lc_candidates(), lc_make_variable(), lc_remember()
-
 ### Community 70 - "Cart JS"
 Cohesion: 0.48
 Nodes (5): scheduleUpdate(), send(), step(), submit(), swap()
 
-### Community 75 - "Category_Tree"
-Cohesion: 0.21
-Nodes (3): Category_Tree, {closure#1}(), {closure#2}()
+### Community 73 - ".ids"
+Cohesion: 0.24
+Nodes (3): Term_Context, {closure#1}(), {closure#2}()
 
 ### Community 78 - "Countdown JS"
 Cohesion: 0.60
@@ -358,36 +341,28 @@ Cohesion: 0.67
 Nodes (3): Purcell 82% High Dose Peptide Formula bottle (hero image), Pink lotion bottle with blank Korean-label (product mockup), Dewy Glow pink essence toner pads jar with tweezers
 
 ### Community 137 - "category-tree.php"
-Cohesion: 0.42
-Nodes (8): {closure#1}(), {closure#2}(), lcct_apply(), lcct_fold(), lcct_products(), lcct_remove(), lcct_resolve(), lcct_term()
-
-### Community 142 - "catalog-menu.php"
-Cohesion: 0.06
-Nodes (4): Buy_Link, Line_Price, Totals, {closure#6}()
-
-### Community 152 - ".count"
 Cohesion: 0.40
-Nodes (3): lc_reviews_apply(), lc_reviews_revert(), lc_revert()
+Nodes (8): {closure#1}(), {closure#2}(), lcct_apply(), lcct_fold(), lcct_products(), lcct_remove(), lcct_resolve(), lcct_term()
 
 ## Knowledge Gaps
 - **51 isolated node(s):** `Purcell 82% High Dose Peptide Formula bottle (hero image)`, `Dewy Glow pink essence toner pads jar with tweezers`, `Cleansing category image (TOCOBO Coconut Clay Cleansing Foam tube)`, `SPF category image (TOCOBO Vita Airy Sun Primer SPF50+ tube)`, `Bifida Barrier Toner (CU Dr. Solution, skin barrier care)` (+46 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 542 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **101 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 547 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **116 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Widget_Base` connect `Widget_Base` to `Deal`, `Account`, `Blog Article Widgets`, `Contacts Widget`, `Product Tabs & Descriptions`, `Product_Main`, `Posts`, `Product Collection Widget`, `Promotions`, `Footer`, `Assets`, `.get_keywords`, `Brands`, `Icons`, `Elementor\Controls_Manager`, `Features`, `Not_Found`, `FAQ Widget & JSON-LD`, `Photo_Banners`, `Hero`, `deal/class-widget.php`, `.add_button_style_controls`, `Certificates Widget`, `Split`, `Track_Layout`?**
-  _High betweenness centrality (0.162) - this node is a cross-community bridge._
+- **Why does `Widget_Base` connect `Widget_Base` to `Deal`, `Account`, `Blog Article Widgets`, `Contacts Widget`, `Product Tabs & Descriptions`, `Product_Main`, `Posts`, `Product Collection Widget`, `Promotions`, `Footer`, `.get_keywords`, `Brands`, `Elementor\Group_Control_Typography`, `Page_Head`, `Link_Target`, `Features`, `Not_Found`, `FAQ Widget & JSON-LD`, `Photo_Banners`, `deal/class-widget.php`, `Mega_Menu`, `.add_button_style_controls`, `Certificates Widget`, `Elementor\Repeater`, `Split`, `Track_Layout`, `.add_heading_controls`?**
+  _High betweenness centrality (0.158) - this node is a cross-community bridge._
 - **What connects `Purcell 82% High Dose Peptide Formula bottle (hero image)`, `Dewy Glow pink essence toner pads jar with tweezers`, `Cleansing category image (TOCOBO Coconut Clay Cleansing Foam tube)` to the rest of the system?**
   _51 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Deal` be split into smaller, more focused modules?**
-  _Cohesion score 0.07320024198427103 - nodes in this community are weakly interconnected._
-- **Why does `Assets` connect `Assets` to `Icons`, `Elementor\Controls_Manager`, `Plugin`, `Site Parts System`, `.__construct`, `deal/class-widget.php`, `catalog/class-widget.php`?**
-  _High betweenness centrality (0.088) - this node is a cross-community bridge._
+  _Cohesion score 0.11182795698924732 - nodes in this community are weakly interconnected._
+- **Why does `Assets` connect `Assets` to `Elementor\Group_Control_Typography`, `Site Parts System`, `Link_Target`, `.__construct`, `class-plugin.php`, `deal/class-widget.php`, `catalog/class-widget.php`?**
+  _High betweenness centrality (0.068) - this node is a cross-community bridge._
 - **Should `Archive Page Router` be split into smaller, more focused modules?**
   _Cohesion score 0.05568627450980392 - nodes in this community are weakly interconnected._
-- **Why does `Description_Sections` connect `Product Tabs & Descriptions` to `Archive Page Router`, `Elementor\Controls_Manager`?**
+- **Why does `Description_Sections` connect `Product Tabs & Descriptions` to `deal/class-widget.php`, `Archive Page Router`?**
   _High betweenness centrality (0.055) - this node is a cross-community bridge._
-- **Should `JSON Page Builder` be split into smaller, more focused modules?**
-  _Cohesion score 0.061979648473635525 - nodes in this community are weakly interconnected._
+- **Should `Site Parts System` be split into smaller, more focused modules?**
+  _Cohesion score 0.10952380952380952 - nodes in this community are weakly interconnected._

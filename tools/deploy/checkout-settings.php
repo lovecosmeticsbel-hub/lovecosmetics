@@ -1,7 +1,8 @@
 <?php
 /**
  * Checkout settings of the shop: the shop in Belarus (Grodno), selling to the CIS and Belarus's
- * neighbours only, Belarus first in the address, the "pay after the manager's call" method first among payments, and a Белпочта
+ * neighbours only, Belarus first in the address, a required phone (the manager calls back), the "pay after the manager's call"
+ * method first among payments, and a Белпочта
  * delivery (payment through ЕРИП only) in every delivery zone that has methods but no Белпочта yet.
  * Idempotent: a second run changes nothing.
  *   tools/wp.sh eval-file /tools/deploy/checkout-settings.php --user=admin   (deploy.sh full runs it)
@@ -33,6 +34,8 @@ if ( ! str_starts_with( (string) get_option( 'woocommerce_default_country' ), 'B
 }
 update_option( 'woocommerce_default_customer_address', 'base' ); // An empty address starts in Belarus.
 WP_CLI::log( 'Страны: ' . implode( ', ', LCCS_COUNTRIES ) . '; по умолчанию Беларусь' );
+update_option( 'woocommerce_checkout_phone_field', 'required' ); // The manager calls back about every order.
+WP_CLI::log( 'Телефон в заказе обязателен' );
 
 $lccs_order = (array) get_option( 'woocommerce_gateway_order', array() );
 if ( 0 !== ( $lccs_order['lc_manager'] ?? null ) ) {

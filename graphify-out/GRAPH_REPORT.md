@@ -1,7 +1,7 @@
 # Graph Report - lovecosmetics-widgets  (2026-12-15)
 
 ## Corpus Check
-- 229 files · ~138,011 words
+- 229 files · ~138,037 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 36 file(s) not represented in the graph (top: .css 34, (none) 1, .ini 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 368,655 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `73636766`
+- Built from commit: `e10c1c95`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -155,8 +155,8 @@
 5. `Deal` - 25 edges
 6. `Posts` - 23 edges
 7. `Catalog_Request` - 23 edges
-8. `Cart` - 20 edges
-9. `Catalog_Facets` - 20 edges
+8. `Catalog_Facets` - 20 edges
+9. `Cart` - 20 edges
 10. `Brands` - 20 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -353,16 +353,16 @@ Nodes (8): {closure#1}(), {closure#2}(), lcct_apply(), lcct_fold(), lcct_product
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Widget_Base` connect `Widget_Base` to `Deal`, `Account`, `Blog Article Widgets`, `Contacts Widget`, `Product Tabs & Descriptions`, `Product_Main`, `Posts`, `Product Collection Widget`, `Promotions`, `Footer`, `.get_keywords`, `Brands`, `Elementor\Group_Control_Typography`, `Page_Head`, `Link_Target`, `Features`, `Not_Found`, `FAQ Widget & JSON-LD`, `Photo_Banners`, `deal/class-widget.php`, `Mega_Menu`, `.add_button_style_controls`, `Certificates Widget`, `Elementor\Repeater`, `Split`, `Track_Layout`, `.add_heading_controls`?**
-  _High betweenness centrality (0.158) - this node is a cross-community bridge._
+  _High betweenness centrality (0.144) - this node is a cross-community bridge._
 - **What connects `Purcell 82% High Dose Peptide Formula bottle (hero image)`, `Dewy Glow pink essence toner pads jar with tweezers`, `Cleansing category image (TOCOBO Coconut Clay Cleansing Foam tube)` to the rest of the system?**
   _51 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Deal` be split into smaller, more focused modules?**
   _Cohesion score 0.11182795698924732 - nodes in this community are weakly interconnected._
 - **Why does `Assets` connect `Assets` to `Elementor\Group_Control_Typography`, `Site Parts System`, `Link_Target`, `.__construct`, `class-plugin.php`, `deal/class-widget.php`, `catalog/class-widget.php`?**
-  _High betweenness centrality (0.068) - this node is a cross-community bridge._
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
 - **Should `Archive Page Router` be split into smaller, more focused modules?**
   _Cohesion score 0.05568627450980392 - nodes in this community are weakly interconnected._
-- **Why does `Description_Sections` connect `Product Tabs & Descriptions` to `deal/class-widget.php`, `Archive Page Router`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+- **Why does `Hero` connect `Hero` to `Card_Data`, `Deal`, `Page_Head`, `.with_term`, `catalog/class-widget.php`?**
+  _High betweenness centrality (0.045) - this node is a cross-community bridge._
 - **Should `Site Parts System` be split into smaller, more focused modules?**
   _Cohesion score 0.10952380952380952 - nodes in this community are weakly interconnected._
