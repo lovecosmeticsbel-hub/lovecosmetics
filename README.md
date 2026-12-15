@@ -29,7 +29,7 @@
 | `includes/archive-pages/` | страницы категорий (`/product-category/…`), брендов, товаров, рубрик блога и статей: вместо шаблона темы — выбранная страница Elementor (настройка «LoveCosmetics → Шаблоны страниц»); виджеты в режиме «Авто» подставляют открытую категорию, бренд, товар, рубрику или статью; для товара добавляется то, что выводил шаблон WooCommerce: уведомления и разметка schema.org Product (`Product_Page`). Общий вывод чужой страницы — `Components\Page_Content` (им же пользуется 404) |
 | `includes/blog/` | статьи блога: оглавление по `<h2>` (`Toc`), время чтения (`Reading_Time`), автор и «Средства из статьи» (`Article_Meta`, блок «Статья LoveCosmetics» в редакторе записи — `Article_Box`) |
 | `includes/newsletter/` | подписка из футера: REST `lcw/v1/subscribe` (nonce, ловушка для ботов, лимит), адрес — в хук `lcw_newsletter_subscribe` и на почту сайта; плагин адреса не хранит |
-| `includes/seo/` | индексация: `Indexing` (служебные страницы и суженные списки), `Robots` (noindex, follow и robots.txt), `Canonical` (архивы категорий, брендов и рубрик, страницы 2+ каталога и журнала), `Sitemap` (настройка /wp-sitemap.xml) |
+| `includes/seo/` | индексация: `Indexing` (служебные страницы и суженные списки), `Robots` (noindex, follow и robots.txt), `Canonical` (архивы категорий, брендов и рубрик, страницы 2+ каталога и журнала), `Sitemap` (настройка /wp-sitemap.xml); при активном Yoast SEO — `Yoast` и `Yoast_*`: те же правила через фильтры Yoast (robots.txt, canonical, карта, граф schema, переменные шаблонов) |
 | `includes/analytics/` | Google Analytics 4: настройки «LoveCosmetics → Аналитика», тег gtag (`Tag`), товары и суммы для событий (`Item_Data`), события корзины из хуков WooCommerce (`Event_Queue`), события страниц (`Page_Events`), данные чекаута (`Checkout_Data`), кто считается (`Tracker`); браузерная часть — `assets/js/analytics.js` |
 | `includes/variations/` | выбор вариаций в карточке и на странице товара: данные из WooCommerce (`Variation_Options`), вид атрибута «Товары → Атрибуты → Вид на сайте» и единица «мл» (`Attribute_Display`, опция `lcw_attribute_display`), цвет (HEX) и картинка значения на экране «Настроить значения» (`Term_Swatch`, мета `lcw_swatch_color` / `lcw_swatch_image`), модель группы (`Swatch_Group`) и разметка (`Swatches_View`); стили и скрипт — `assets/css/swatches.css`, `assets/js/swatches.js` (событие `lc:variant-change`) |
 | `includes/emails/`, `templates/woocommerce/emails/` | письма WooCommerce в стиле LoveCosmetics: общая рамка (логотип, палитра и шрифты из дизайн-системы, подвал с контактами и соцсетями из виджетов «LC Контакты» и «LC Футер»), тело всех писем о заказе (`lc-order.php`), блок заказа (фото, старая и акционная цена, скидка, промокод, выгода, доставка, итог, оплата), письмо менеджеру с контактами, адресом, артикулами и кнопкой в админку; тексты — `Emails\Copy`. Свой текст темы или заголовка в WooCommerce → Настройки → Email имеет приоритет. «Оплачен» пишется только при доказанной оплате (`Payment_State`). Шаблон темы `woocommerce/emails/…` имеет приоритет |
@@ -209,6 +209,7 @@ tools/wp.sh eval-file /tools/tests/gift-cards.php            # подарочн�
 tools/wp.sh eval-file /tools/tests/emails.php                # письма WooCommerce: рамка, цены и выгода, письмо менеджеру, «не оплачен», вёрстка для почтовых клиентов; HTML — tools/shots/emails/
 tools/wp.sh eval-file /tools/tests/seo-blocks.php            # быстрый ответ, автор, источники, совет, таблица-сравнение, пошаговая инструкция; черновик pages/test-seo-blocks.json
 tools/wp.sh eval-file /tools/tests/analytics-seo.php         # GA4: настройки, товары, события корзины, purchase один раз, карточка; SEO: robots.txt, noindex, canonical, карта сайта
+tools/wp.sh eval-file /tools/tests/seo-yoast.php             # Yoast: настройки магазина, переменные шаблонов, карта, robots.txt; на страницах по одному title, canonical, robots, графу (нужен Yoast и yoast-settings.php)
 tools/wp.sh eval-file /tools/tests/variation-swatches.php    # вариации: порядок и наличие, вид (кружки/кнопки/список), «+N», цвет и картинка значения, страница товара, корзина и заказ
 tools/wp.sh eval-file /tools/tests/catalog-menu.php          # дерево категорий, каталог по уровням в мобильном меню, выпадающий каталог на компьютере, акцентный шрифт категорий
 ```
@@ -241,6 +242,19 @@ bash ~/repositories/lovecosmetics/tools/deploy/deploy.sh ~/public_html plugin   
 ```
 
 `full` ставит тему Hello Elementor, загружает картинки макета и статьи журнала (`tools/import/blog-posts.php`) и собирает страницы из `pages/*.json` под адресами сайта (`tools/deploy/site.php`: `/catalog/`, `/brendy/`, `/akczii/`, `/about-us/`, `/oplata-i-dostavka/`, `/faq-page/`, `/sertifikaty/`, `/contact-us/`, `/wishlist/`, `/blog/`, новые `/poisk/` и `/stranica-ne-najdena/`), меню шапки и футера, шаблоны страниц, главную. Затем `tools/deploy/cleanup-demo.php` убирает в корзину демо-контент старой темы (демо-страницы, англоязычные записи 2020 года и «Привет, мир!», сохранённые секции Elementor) и возвращает брендам прежние тексты там, где они совпадают с `brand-profiles.json`. Страница магазина WooCommerce `/shop/` перенаправляет (301) на `/catalog/` (опция `lcw_shop_redirect` — id страницы каталога; поиск товаров `?s=…&post_type=product` не перенаправляется). Товары, заказы, клиенты и настройки магазина не трогаются. Повторный запуск пересобирает те же страницы (ручные правки в Elementor на них пропадут). Перед первым запуском — бэкап базы и файлов.
+
+## SEO на Yoast SEO
+
+Когда Yoast SEO (Free) активен, только он выводит title, description, canonical, robots, Open Graph, robots.txt, карту `/sitemap_index.xml` и граф schema.org. Модули `includes/seo/` подают ему свои правила через его фильтры: закрытые страницы и суженные списки — noindex, follow и вне карты; `?product-page=N` остаётся в canonical; в карте только товары, страницы, записи, категории, бренды и рубрики; правила robots.txt (`add-to-cart=`, `wc-ajax=` …) — в группе `*` Yoast; BreadcrumbList даёт только видимая цепочка «крошек»; автор статьи — из подписи статьи. Без Yoast те же модули работают на ядре WordPress.
+
+Настройки магазина — `tools/deploy/yoast-settings.php` (повторный запуск безопасен, ручные значения в полях страницы не трогает; `deploy.sh full` запускает его, если Yoast активен):
+- шаблоны: товар `Название | купить в Гродно, доставка по Беларуси`, категория и бренд с городом, описание товара `%%lc_product_desc%%` (бренд · категория, объём, тип кожи, 2 активных компонента + строка магазина, до 155 знаков), категории и бренда `%%lc_term_desc%%` (число средств и 3 главных бренда); title и description главной — в полях самой главной;
+- организация LoveCosmetics с логотипом (`tools/data/design-img/logo-mark.png`), e-mail, телефоном и Instagram; картинка для соцсетей по умолчанию (`og-default.png`);
+- архивы авторов и дат выключены, метки и служебные типы (шаблоны Elementor, вложения) — noindex;
+- чистка `<head>` без удаления параметров URL (`clean_permalinks` выключен: иначе пропадут `?product-page=`, фильтры, `utm_*`);
+- llms.txt со страницами магазина: о нас, контакты, каталог, доставка, FAQ, сертификаты, бренды, акции, журнал.
+
+Ботов для обучения ИИ скрипт не закрывает: решение за владельцем.
 
 ## Интеграции, которые подключаются на сайте
 

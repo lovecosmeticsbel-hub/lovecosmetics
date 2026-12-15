@@ -120,7 +120,11 @@ $check( 'article: default byline, date, reading time', str_contains( $html, 'А�
 $check( 'article: table of contents links to the sections', str_contains( $html, 'lc-art__toc' ) && str_contains( $html, 'href="#section-1"' ) && str_contains( $html, 'id="section-1"' ) );
 $check( 'article: products of the article', str_contains( $html, 'lc-art__aside' ) && str_contains( $html, 'lc-card' ) );
 $check( 'article: share (Telegram, copy link)', str_contains( $html, 't.me/share/url' ) && str_contains( $html, 'data-lc-copy="' . esc_attr( get_permalink( $post_id ) ) . '"' ) );
-$check( 'article: schema.org Article', str_contains( $html, '"@type":"Article"' ) );
+if ( \LoveCosmetics\Widgets\Seo\Yoast::active() ) {
+	$check( 'article: no own Article next to Yoast\'s graph', ! str_contains( $html, '"@type":"Article"' ) );
+} else {
+	$check( 'article: schema.org Article', str_contains( $html, '"@type":"Article"' ) );
+}
 $check( 'article: «Читайте также» without this post', str_contains( $html, 'Читайте также' ) && ! str_contains( $html, 'lc-post__link" href="' . esc_url( get_permalink( $post_id ) ) . '"' ) );
 
 $cat = get_term_by( 'name', 'Ингредиенты', 'category' );

@@ -15,9 +15,12 @@ defined( 'ABSPATH' ) || exit;
 final class Sitemap {
 
 	/** Taxonomies that have their own pages on the site. */
-	private const TAXONOMIES = array( 'product_cat', 'product_brand', 'category' );
+	public const TAXONOMIES = array( 'product_cat', 'product_brand', 'category' );
 
 	public static function register_hooks(): void {
+		if ( Yoast::active() ) {
+			return; // Yoast replaces the core sitemap; see Yoast_Sitemap.
+		}
 		add_filter( 'wp_sitemaps_add_provider', array( self::class, 'provider' ), 10, 2 );
 		add_filter( 'wp_sitemaps_taxonomies', array( self::class, 'taxonomies' ) );
 		add_filter( 'wp_sitemaps_posts_query_args', array( self::class, 'posts_query' ), 10, 2 );

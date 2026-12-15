@@ -213,6 +213,9 @@ class Article extends Widget_Base {
 
 	/** schema.org Article for search engines. */
 	private function render_schema( \WP_Post $post, array $s ): void {
+		if ( \LoveCosmetics\Widgets\Seo\Yoast::active() ) {
+			return; // Yoast's graph has the Article; Seo\Yoast_Schema gives it this author.
+		}
 		$data  = array(
 			'@context'      => 'https://schema.org',
 			'@type'         => 'Article',

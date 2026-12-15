@@ -9,6 +9,7 @@ namespace LoveCosmetics\Widgets\Seo;
 
 use LoveCosmetics\Widgets\Catalog\Catalog_Request;
 use LoveCosmetics\Widgets\Catalog\Shop_Redirect;
+use LoveCosmetics\Widgets\Archive_Pages\Settings as Archive_Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -41,7 +42,8 @@ final class Indexing {
 			array_map( static fn( string $w ): string => '"widgetType":"' . $w . '"', self::SERVICE_WIDGETS ),
 			array( self::SEARCH_MARK )
 		);
-		$ids          = array_merge( $ids, self::pages_with_marks( $marks ) );
+		// Pages chosen as templates of archives (Шаблоны страниц): the archives are the real pages.
+		$ids          = array_merge( $ids, self::pages_with_marks( $marks ), array_values( Archive_Settings::get() ) );
 		self::$closed = array_values( array_unique( array_filter( $ids, static fn( int $id ): bool => $id > 0 ) ) );
 		return self::$closed;
 	}

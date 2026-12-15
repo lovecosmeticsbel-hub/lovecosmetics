@@ -13,11 +13,14 @@ defined( 'ABSPATH' ) || exit;
 final class Robots {
 
 	/** Action URLs, not pages (WooCommerce itself already disallows add-to-cart links). */
-	private const DISALLOW = array( '/*remove_item=', '/*?wc-ajax=', '/*&wc-ajax=' );
+	public const DISALLOW = array( '/*remove_item=', '/*?wc-ajax=', '/*&wc-ajax=' );
 
 	public static function register_hooks(): void {
 		add_filter( 'wp_robots', array( self::class, 'meta' ), 20 );
-		add_filter( 'robots_txt', array( self::class, 'txt' ), 10, 2 );
+		if ( ! Yoast::active() ) {
+			// With Yoast the rules go into its block (Yoast_Robots_Txt).
+			add_filter( 'robots_txt', array( self::class, 'txt' ), 10, 2 );
+		}
 	}
 
 	public static function meta( array $robots ): array {

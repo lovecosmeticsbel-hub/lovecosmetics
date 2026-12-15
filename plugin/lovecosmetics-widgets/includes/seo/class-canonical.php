@@ -19,6 +19,9 @@ final class Canonical {
 	private const TAXONOMIES = array( 'product_cat', 'product_brand', 'product_tag', 'category', 'post_tag' );
 
 	public static function register_hooks(): void {
+		if ( Yoast::active() ) {
+			return; // Yoast prints the canonical; see Yoast_Canonical.
+		}
 		add_action( 'wp_head', array( self::class, 'print_archive' ), 1 );
 		add_filter( 'get_canonical_url', array( self::class, 'paged_listing' ), 10, 2 );
 	}

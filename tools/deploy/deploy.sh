@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Puts the plugin and the LoveCosmetics design on a WordPress site, from this repository checkout.
-#   tools/deploy/deploy.sh <path to WordPress> full     plugin, theme, design images, category tree, gift certificates, checkout settings (countries, payment, Белпочта), journal, pages, menus, settings, demo cleanup
+#   tools/deploy/deploy.sh <path to WordPress> full     plugin, theme, design images, category tree, gift certificates, checkout settings (countries, payment, Белпочта), journal, pages, menus, settings, Yoast SEO settings (when Yoast is active), demo cleanup
 #   tools/deploy/deploy.sh <path to WordPress> plugin   only the plugin code (for later updates)
 # Products (except the gift certificates it adds and the categories the tree moves them to), orders, customers and shop settings are not touched. Take a backup before the first full run.
 set -euo pipefail
@@ -42,6 +42,10 @@ if [ "$MODE" = "full" ]; then
 	wp eval-file "$REPO/tools/import/blog-posts.php" --user="$ADMIN"
 	echo "== Страницы, меню, настройки"
 	wp eval-file "$REPO/tools/deploy/site.php" --user="$ADMIN"
+	if wp plugin is-active wordpress-seo; then
+		echo "== Yoast SEO: шаблоны, организация, карта, llms.txt"
+		wp eval-file "$REPO/tools/deploy/yoast-settings.php" --user="$ADMIN"
+	fi
 	echo "== Демо-контент старой темы в корзину, бренды — как были"
 	wp eval-file "$REPO/tools/deploy/cleanup-demo.php" --user="$ADMIN"
 fi
