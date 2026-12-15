@@ -144,14 +144,8 @@ function lcd_menu_item( array $item ): ?array {
 }
 
 function lcd_menus(): void {
+	// Desktop menu: the logo leads home, categories and brands live in the «Каталог» dropdown of the header.
 	lcd_menu( 'lc-main', 'LC Main', array(
-		array( 'Главная', 'home' ),
-		array( 'Каталог', 'page', 'catalog' ),
-		array( 'Уход за лицом', 'product_cat', 'uhod-za-liczom' ),
-		array( 'Макияж', 'product_cat', 'makiyazh' ),
-		array( 'Уход за волосами', 'product_cat', 'volosy' ),
-		array( 'Уход за телом', 'product_cat', 'telo' ),
-		array( 'Бренды', 'page', 'brendy' ),
 		array( 'Акции', 'page', 'akczii' ),
 		array( 'Блог', 'page', 'blog' ),
 		array( 'Контакты', 'page', 'contact-us' ),

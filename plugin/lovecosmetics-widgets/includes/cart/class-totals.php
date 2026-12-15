@@ -1,7 +1,8 @@
 <?php
 /**
  * Order summary rows of the WooCommerce cart, formatted by WooCommerce:
- * subtotal, each coupon (with its remove link), shipping, fees, taxes, total.
+ * subtotal (or, when labels ask for it and items are on sale: items at regular prices and the sale
+ * discount), each coupon (with its remove link), shipping, fees, taxes, total.
  * The coupon link works in the LC cart (data-lc-cart-link) and in WooCommerce's checkout script
  * (woocommerce-remove-coupon); without JavaScript it is a plain WooCommerce link.
  */
@@ -13,13 +14,13 @@ defined( 'ABSPATH' ) || exit;
 final class Totals {
 
 	/**
-	 * @param array  $labels subtotal, discount, shipping, shipping_later, free, total.
+	 * @param array  $labels subtotal, discount, shipping, shipping_later, free, total; optional regular and sale.
 	 * @param string $base   Page URL for coupon remove links.
 	 * @return array<int, array{label:string, value:string, class:string}> value is HTML.
 	 */
 	public static function rows( array $labels, string $base ): array {
 		$cart = WC()->cart;
-		$rows = array( array( 'label' => $labels['subtotal'], 'value' => $cart->get_cart_subtotal(), 'class' => 'subtotal' ) );
+		$rows = self::item_rows( $labels );
 		foreach ( $cart->get_coupons() as $code => $coupon ) {
 			$remove = add_query_arg( array( 'remove_coupon' => rawurlencode( $code ), 'woocommerce-cart-nonce' => wp_create_nonce( 'woocommerce-cart' ) ), $base );
 			$rows[] = array(
@@ -40,6 +41,28 @@ final class Totals {
 			}
 		}
 		return $rows;
+	}
+
+	/**
+	 * Items: one subtotal row, or "regular prices" and "sale discount" rows that add up to the same
+	 * subtotal — the total stays WooCommerce's own, so nothing is taken off twice.
+	 */
+	private static function item_rows( array $labels ): array {
+		$sale = isset( $labels['regular'], $labels['sale'] ) ? Line_Price::cart() : array( 'save' => 0.0 );
+		if ( round( $sale['save'], wc_get_price_decimals() ) <= 0 ) {
+			return array( array( 'label' => $labels['subtotal'], 'value' => WC()->cart->get_cart_subtotal(), 'class' => 'subtotal' ) );
+		}
+		return array(
+			array( 'label' => $labels['regular'], 'value' => wc_price( $sale['regular'] ), 'class' => 'regular' ),
+			array( 'label' => $labels['sale'], 'value' => '−' . wc_price( $sale['save'] ), 'class' => 'sale' ),
+		);
+	}
+
+	/** What the buyer saves: sale prices plus coupons. */
+	public static function benefit(): float {
+		$cart   = WC()->cart;
+		$coupon = (float) $cart->get_discount_total() + ( $cart->display_prices_including_tax() ? (float) $cart->get_discount_tax() : 0.0 );
+		return Line_Price::cart()['save'] + $coupon;
 	}
 
 	/** Chosen delivery: "Курьер · 7 Br", "Бесплатно", or "at checkout" when no address yet. */

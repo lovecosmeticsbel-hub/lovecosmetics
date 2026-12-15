@@ -1,5 +1,6 @@
 # Local admin login of the docker site
 env/local-credentials.txt
+env/mail.env
 
 # Store API snapshot of the live catalog: re-fetch with tools/import/fetch.py
 tools/data/*

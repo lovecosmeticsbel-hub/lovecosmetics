@@ -22,7 +22,11 @@
 .lc .lc-cart__unit del{margin-right:6px}
 .lc .lc-cart__unit ins{text-decoration:none}
 .lc .lc-cart__qty .lc-qty button{width:32px;height:36px}
-.lc .lc-cart__line{font-family:var(--lc-font-heading);font-weight:400;font-size:16px;color:var(--lc-cart-accent);white-space:nowrap;min-width:80px;text-align:right}
+.lc .lc-cart__line{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:140px;text-align:right}
+/* line price = the card price (card.css): sale amount in the brand colour, struck regular amount, the saving */
+.lc .lc-cart__line .lc-card__price{justify-content:flex-end;margin:0;font-size:16px}
+.lc .lc-cart__line .lc-card__save{margin:0}
+.lc .lc-cart__badge{margin-right:8px;padding:2px 7px;font-size:11px;vertical-align:1px}
 .lc .lc-cart__remove{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--lc-color-text-muted);transition:background-color .2s,color .2s}
 .lc .lc-cart__remove:hover{background:var(--lc-color-surface-soft);color:var(--lc-color-primary)}
 .lc .lc-cart__remove .lc-ico{width:16px;height:16px}
@@ -44,7 +48,9 @@
 .lc .lc-cart__rows dt{color:var(--lc-color-text-muted)}
 .lc .lc-cart__rows dd{text-align:right;color:var(--lc-color-heading)}
 .lc .lc-cart__ship-name{color:var(--lc-color-text-muted);font-size:13px}
-.lc .lc-cart__r--discount dd{color:var(--lc-cart-accent)}
+.lc .lc-cart__r--discount dd,.lc .lc-cart__r--sale dd{color:var(--lc-cart-accent)}
+.lc .lc-cart__benefit{display:flex;justify-content:space-between;gap:16px;margin:12px 0 0;padding:10px 14px;border-radius:var(--lc-radius-sm);background:color-mix(in srgb,var(--lc-color-success) 10%,transparent);font-size:13px;font-weight:var(--lc-fw-strong);color:var(--lc-color-success)}
+.lc .lc-cart__benefit b{font-weight:var(--lc-fw-strong);white-space:nowrap}
 .lc .lc-cart__code{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--lc-color-heading)}
 .lc .lc-cart__uncoupon{margin-left:4px;color:var(--lc-color-text-muted)}
 .lc .lc-cart__uncoupon:hover{color:var(--lc-color-primary)}

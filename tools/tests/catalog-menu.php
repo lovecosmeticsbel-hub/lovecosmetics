@@ -1,7 +1,7 @@
 <?php
 /**
  * Integration tests: the category tree (tools/import/category-tree.php), the drill-down catalog of the
- * mobile menu in LC Хедер, the phone menu and the accent font of the categories block.
+ * mobile menu in LC Хедер, the desktop «Каталог» dropdown, the phone menu and the accent font of the categories block.
  * Local site, after category-tree.php and building pages/home.json:
  *   tools/wp.sh eval-file /tools/tests/catalog-menu.php
  * Exits with code 1 on any failure.
@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 use LoveCosmetics\Widgets\Components\Catalog_Menu;
 use LoveCosmetics\Widgets\Components\Category_Tree;
+use LoveCosmetics\Widgets\Components\Mega_Menu;
+use LoveCosmetics\Widgets\Components\Term_Query;
 use LoveCosmetics\Widgets\Components\Page_Content;
 
 $lc_failed = 0;
@@ -73,7 +75,34 @@ preg_match( '~<nav class="lc-hdr__mnav".*?</nav>~s', $out, $mnav );
 preg_match_all( '~>([^<>]+)</a>~', $mnav[0] ?? '', $mitems );
 $check( 'phone menu has no category items', array( 'Главная', 'Бренды', 'Акции', 'Блог', 'Контакты' ) === $mitems[1], implode( ', ', $mitems[1] ) );
 preg_match( '~<nav class="lc-hdr__nav".*?</nav>~s', $out, $nav );
-$check( 'desktop menu has hair and body care', str_contains( $nav[0] ?? '', '>Уход за волосами</a>' ) && str_contains( $nav[0] ?? '', '>Уход за телом</a>' ) );
+preg_match_all( '~>([^<>]+)</a>~', $nav[0] ?? '', $items );
+$check( 'desktop menu: Акции, Блог, Контакты (categories and brands are in the dropdown)', array( 'Акции', 'Блог', 'Контакты' ) === $items[1], implode( ', ', $items[1] ) );
+$check( '«Каталог» button right after the logo, before the menu', (bool) preg_match( '~</a><button type="button" class="lc-hdr__catbtn" aria-expanded="false" aria-controls="([^"]+)-mega" data-lc-mega-toggle>.*?<span>Каталог</span></button><nav class="lc-hdr__nav"~s', $out, $btn ) );
+$check( 'the button controls the dropdown, hidden until opened', isset( $btn[1] ) && str_contains( $out, '<div class="lc-mega" id="' . $btn[1] . '-mega" hidden data-lc-mega>' ) );
+$check( 'dropdown brands link to the brands page', (bool) preg_match( '~class="lc-mega__top" href="[^"]+/lc-brands-draft/"[^>]*>.*?Бренды~s', $out ) );
+$check( 'dropdown script is loaded with the header', in_array( 'lcw-mega-menu', ( new LoveCosmetics\Widgets\Widgets_Lib\Header() )->get_script_depends(), true ) );
+
+WP_CLI::log( 'Desktop catalog dropdown' );
+$brands = Term_Query::terms( 'product_brand', array( 'orderby' => 'name', 'hide_empty' => true ) );
+$texts  = array( 'label' => 'Каталог', 'see_all' => 'Смотреть все', 'brands' => 'Бренды', 'brands_url' => home_url( '/brendy/' ), 'search' => 'Найти бренд', 'empty' => 'Нет', 'az' => 'Алфавит' );
+$mega   = Mega_Menu::html( 'd', $tree, $brands, $texts );
+preg_match_all( '~<(?:a|button) class="lc-mega__top[^"]*"[^>]*>.*?<span class="lc-mega__name">([^<]+)</span>~s', $mega, $tops );
+$check( 'left column: main categories in shop order, then brands', array_merge( $names( $tree ), array( 'Бренды' ) ) === $tops[1], implode( ', ', $tops[1] ) );
+$check( 'every main category has an icon', count( $tree ) + 1 === substr_count( $mega, '<span class="lc-mega__icon' ) );
+$check( 'first category active, its pane shown, the others hidden', str_contains( $mega, '<a class="lc-mega__top is-active" href="' . esc_url( $face['url'] ) . '"' ) && str_contains( $mega, '<section class="lc-mega__pane" id="d-mp' . $face['id'] . '">' ) && count( $tree ) === substr_count( $mega, '" hidden>' ) );
+$cleansing = $find( $face['children'], 'Очищение' );
+$check( 'subcategory is a column heading link with its children', (bool) preg_match( '~<a class="lc-mega__head" href="' . preg_quote( esc_url( $cleansing['url'] ), '~' ) . '">Очищение</a><ul><li><a href="[^"]+">' . preg_quote( esc_html( $cleansing['children'][0]['name'] ), '~' ) . '</a>~', $mega ) );
+$links = 0;
+array_walk_recursive( $tree, static function ( $v, $k ) use ( &$links ) { $links += 'url' === $k ? 1 : 0; } );
+$check( 'every category and subcategory is a link', $links <= substr_count( $mega, 'href=' ) && ! str_contains( $mega, 'href=""' ) );
+$check( 'category pane: title and «Смотреть все» to the category', str_contains( $mega, '<a class="lc-mega__cat" href="' . esc_url( $face['url'] ) . '">Уход за лицом</a><a class="lc-mega__all" href="' . esc_url( $face['url'] ) . '">Смотреть все' ) );
+$check( 'brands pane: search field and A–Z buttons', str_contains( $mega, 'data-lc-mega-search' ) && substr_count( $mega, 'data-lc-mega-letter=' ) === substr_count( $mega, 'data-lc-mega-group>' ) && substr_count( $mega, 'data-lc-mega-letter=' ) > 3 );
+$check( 'every brand with products is listed, by name', count( $brands ) > 0 && count( $brands ) === substr_count( $mega, 'data-lc-mega-brand=' ) );
+$check( 'brand without products is left out', ! array_filter( $brands, static fn( $b ) => Term_Query::count( $b ) < 1 ) );
+$check( 'no brands item when brands are off', ! str_contains( Mega_Menu::html( 'd', $tree, array(), $texts ), 'lc-mega__pane--brands' ) );
+$check( 'no dropdown without categories and brands', '' === Mega_Menu::html( 'd', array(), array(), $texts ) );
+$css = file_get_contents( LCW_DIR . 'widgets/header/style.css' );
+$check( 'dropdown and button exist on desktop only (tablet keeps the burger)', str_contains( $css, '.lc .lc-hdr__catbtn,.lc .lc-mega{display:none}' ) && str_contains( $css, '@media (min-width:1025px){' ) && str_contains( $css, "@media (max-width:1024px){\n\t.lc .lc-hdr__nav{display:none}\n\t.lc .lc-hdr__burger{display:flex}" ) );
 
 WP_CLI::log( 'Accent font' );
 $css = file_get_contents( LCW_DIR . 'widgets/categories/style.css' );

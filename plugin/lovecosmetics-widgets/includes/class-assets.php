@@ -18,6 +18,7 @@ final class Assets {
 	public const CARD_HANDLE     = 'lcw-card';
 	public const COPY_HANDLE     = 'lcw-copy';
 	public const TIMER_HANDLE    = 'lcw-countdown';
+	public const MEGA_HANDLE     = 'lcw-mega-menu';
 
 	public static function register_hooks(): void {
 		add_action( 'init', array( self::class, 'register' ) );
@@ -29,6 +30,7 @@ final class Assets {
 		wp_register_script( self::CAROUSEL_HANDLE, LCW_URL . 'assets/js/carousel.js', array(), self::ver( 'assets/js/carousel.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 		wp_register_script( self::COPY_HANDLE, LCW_URL . 'assets/js/copy-code.js', array(), self::ver( 'assets/js/copy-code.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 		wp_register_script( self::TIMER_HANDLE, LCW_URL . 'assets/js/countdown.js', array(), self::ver( 'assets/js/countdown.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_register_script( self::MEGA_HANDLE, LCW_URL . 'assets/js/mega-menu.js', array(), self::ver( 'assets/js/mega-menu.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 		wp_register_script( self::CART_HANDLE, LCW_URL . 'assets/js/card.js', array( 'jquery', 'wc-add-to-cart' ), self::ver( 'assets/js/card.js' ), array( 'in_footer' => true ) );
 
 		foreach ( glob( LCW_DIR . 'widgets/*', GLOB_ONLYDIR ) as $dir ) {

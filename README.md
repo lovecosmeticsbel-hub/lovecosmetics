@@ -153,6 +153,7 @@ tools/wp.sh eval-file /tools/import/blog-posts.php --user=admin                 
 
 ```bash
 tools/wp.sh eval-file /tools/tests/checkout.php      # доставка по сумме, «Белпочта → только ЕРИП», разметка чекаута, AJAX-фрагменты
+tools/wp.sh eval-file /tools/tests/cart.php                  # цены по акции в корзине: строка, «Ваш заказ», выгода, итог как на оформлении (без --user)
 tools/wp.sh eval-file /tools/tests/site-parts.php    # шапка и подвал: где выводятся, где нет, очистка селекторов; подписка из футера
 tools/wp.sh eval-file /tools/tests/content-widgets.php       # «О нас», доставка, FAQ (JSON-LD), сертификаты, экранирование
 tools/wp.sh eval-file /tools/tests/contacts-404-search.php   # форма контактов, карта, страница 404, поиск по каталогу (?q=)
@@ -165,7 +166,7 @@ tools/wp.sh eval-file /tools/tests/product-card.php          # плашка ск
 tools/wp.sh eval-file /tools/tests/blog.php                  # оглавление, время чтения, автор и товары статьи (nonce, права), страница статьи, рубрика, журнал
 tools/wp.sh eval-file /tools/tests/home.php                  # главная: главные категории без чисел, плитки «скидка» и «маска недели» из товаров, цвета плашек, ширина сайта
 tools/wp.sh eval-file /tools/tests/gift-cards.php            # подарочные сертификаты: товары 50/100/200 Br, кнопки на странице кладут их в корзину
-tools/wp.sh eval-file /tools/tests/catalog-menu.php          # дерево категорий, каталог по уровням в мобильном меню, акцентный шрифт категорий
+tools/wp.sh eval-file /tools/tests/catalog-menu.php          # дерево категорий, каталог по уровням в мобильном меню, выпадающий каталог на компьютере, акцентный шрифт категорий
 ```
 
 Запускать без `--user` (тест очищает корзину текущего пользователя) и после `sample-delivery.php`. Код выхода 1 — есть падения.

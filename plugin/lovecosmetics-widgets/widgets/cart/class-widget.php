@@ -9,7 +9,9 @@
 namespace LoveCosmetics\Widgets\Widgets_Lib;
 
 use Elementor\Controls_Manager;
+use LoveCosmetics\Widgets\Assets;
 use LoveCosmetics\Widgets\Widget_Base;
+use LoveCosmetics\Widgets\Cart\Line_Price;
 use LoveCosmetics\Widgets\Cart\Shipping_Progress;
 use LoveCosmetics\Widgets\Cart\Totals;
 use LoveCosmetics\Widgets\Components\Icons;
@@ -38,6 +40,11 @@ class Cart extends Widget_Base {
 		return array( 'wc-cart-fragments' );
 	}
 
+	/** Prices and the sale badge look like on the product cards. */
+	protected function extra_styles(): array {
+		return array( Assets::CARD_HANDLE );
+	}
+
 	protected function register_controls() {
 		$this->start_controls_section( 'section_links', array( 'label' => esc_html__( 'Корзина', 'lovecosmetics-widgets' ) ) );
 		$this->add_control( 'checkout_link', array( 'label' => esc_html__( 'Страница оформления (пусто — оформление WooCommerce)', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::URL ) );
@@ -56,11 +63,17 @@ class Cart extends Widget_Base {
 			'coupon_btn'     => array( 'Кнопка промокода', 'Применить' ),
 			'update_text'    => array( 'Кнопка «Обновить» (видна без JavaScript)', 'Обновить корзину' ),
 			'subtotal_text'  => array( 'Строка «Товары»', 'Товары' ),
-			'discount_text'  => array( 'Строка скидки', 'Скидка' ),
+			'regular_text'   => array( 'Товары без скидки (есть товары по акции)', 'Товары без скидки' ),
+			'sale_text'      => array( 'Скидка на товары по акции', 'Скидка на товары' ),
+			'discount_text'  => array( 'Строка скидки по промокоду', 'Промокод' ),
 			'shipping_text'  => array( 'Строка доставки', 'Доставка' ),
 			'later_text'     => array( 'Доставка ещё не посчитана', 'при оформлении' ),
 			'free_text'      => array( 'Бесплатно', 'Бесплатно' ),
 			'total_text'     => array( 'Строка итога', 'К оплате' ),
+			'benefit_text'   => array( 'Общая выгода', 'Ваша выгода' ),
+			'save_text'      => array( 'Выгода по товару', 'Выгода' ),
+			'sale_label'     => array( 'Цена по акции (для экранных дикторов)', 'Цена по акции:' ),
+			'old_label'      => array( 'Старая цена (для экранных дикторов)', 'Старая цена:' ),
 			'progress_text'  => array( 'До бесплатной доставки ({sum})', 'До бесплатной доставки — {sum}' ),
 			'progress_done'  => array( 'Доставка уже бесплатная', 'Доставка бесплатно' ),
 			'progress_cheap' => array( 'До более дешёвой доставки ({sum}, {cost})', 'Ещё {sum} — и доставка {cost}' ),
@@ -157,7 +170,9 @@ class Cart extends Widget_Base {
 
 		echo '<li class="lc-cart__row">';
 		printf( '<a class="lc-cart__thumb" href="%1$s" tabindex="-1" aria-hidden="true">%2$s</a>', esc_url( $link ), $thumb ); // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup.
-		printf( '<div class="lc-cart__info"><a class="lc-cart__name" href="%1$s">%2$s</a>%3$s<p class="lc-cart__unit">%4$s</p></div>', esc_url( $link ), esc_html( $name ), wp_kses_post( wc_get_formatted_cart_item_data( $item ) ), wp_kses_post( WC()->cart->get_product_price( $product ) ) );
+		$price  = Line_Price::for_item( $item );
+		$badge  = $price['on_sale'] ? '<span class="lc-tag lc-tag--sale lc-cart__badge">−' . (int) $price['percent'] . '%</span>' : '';
+		printf( '<div class="lc-cart__info"><a class="lc-cart__name" href="%1$s">%2$s</a>%3$s<p class="lc-cart__unit">%4$s%5$s</p></div>', esc_url( $link ), esc_html( $name ), wp_kses_post( wc_get_formatted_cart_item_data( $item ) ), $badge, wp_kses_post( wc_price( $price['unit'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- badge holds an int.
 		echo '<div class="lc-cart__qty">';
 		if ( $product->is_sold_individually() ) {
 			printf( '<span>1</span><input type="hidden" name="cart[%s][qty]" value="1">', esc_attr( $key ) );
@@ -174,9 +189,26 @@ class Cart extends Widget_Base {
 			);
 		}
 		echo '</div>';
-		printf( '<b class="lc-cart__line">%s</b>', wp_kses_post( WC()->cart->get_product_subtotal( $product, $item['quantity'] ) ) );
+		$this->render_line_price( $s, $price );
 		printf( '<a class="lc-cart__remove" href="%1$s" aria-label="%2$s" data-lc-cart-link>%3$s</a>', esc_url( $remove ), esc_attr( str_replace( '{name}', $name, (string) $s['remove_label'] ) ), Icons::svg( 'close' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 		echo '</li>';
+	}
+
+	/** Line total like the card price: sale amount, struck regular amount and the saving; else the plain amount. */
+	private function render_line_price( array $s, array $price ): void {
+		if ( ! $price['on_sale'] ) {
+			printf( '<div class="lc-cart__line"><p class="lc-card__price">%s</p></div>', wp_kses_post( wc_price( $price['line'] ) ) );
+			return;
+		}
+		printf(
+			'<div class="lc-cart__line"><p class="lc-card__price lc-card__price--sale"><span class="lc-visually-hidden">%1$s</span><span>%2$s</span><s><span class="lc-visually-hidden">%3$s</span>%4$s</s></p><p class="lc-card__save">%5$s <span>%6$s</span></p></div>',
+			esc_html( $s['sale_label'] ),
+			wp_kses_post( wc_price( $price['line'] ) ),
+			esc_html( $s['old_label'] ),
+			wp_kses_post( wc_price( $price['line_regular'] ) ),
+			esc_html( $s['save_text'] ),
+			wp_kses_post( wc_price( $price['save'] ) )
+		);
 	}
 
 	private function render_summary( array $s, string $id ): void {
@@ -194,6 +226,8 @@ class Cart extends Widget_Base {
 		}
 		$labels = array(
 			'subtotal'       => esc_html( $s['subtotal_text'] ),
+			'regular'        => esc_html( $s['regular_text'] ),
+			'sale'           => esc_html( $s['sale_text'] ),
 			'discount'       => esc_html( $s['discount_text'] ),
 			'shipping'       => esc_html( $s['shipping_text'] ),
 			'shipping_later' => (string) $s['later_text'],
@@ -205,6 +239,10 @@ class Cart extends Widget_Base {
 		}
 		echo '</dl>';
 		printf( '<dl class="lc-cart__total"><div><dt>%1$s</dt><dd>%2$s</dd></div></dl>', esc_html( $s['total_text'] ), wp_kses_post( WC()->cart->get_total() ) );
+		$benefit = Totals::benefit();
+		if ( round( $benefit, wc_get_price_decimals() ) > 0 ) {
+			printf( '<p class="lc-cart__benefit">%1$s <b>%2$s</b></p>', esc_html( $s['benefit_text'] ), wp_kses_post( wc_price( $benefit ) ) );
+		}
 		printf( '<a class="lc-btn lc-btn--primary lc-cart__checkout" href="%1$s">%2$s</a>', esc_url( $this->link( $s, 'checkout_link', wc_get_checkout_url() ) ), esc_html( $s['checkout_text'] ) );
 		if ( '' !== trim( (string) $s['secure_text'] ) ) {
 			echo '<p class="lc-cart__secure">' . Icons::svg( 'lock' ) . esc_html( $s['secure_text'] ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -223,12 +261,13 @@ class Cart extends Widget_Base {
 		return str_replace( '{sum}', $sum, (string) $s['progress_text'] );
 	}
 
-	/** The layout always shows the discount line: "—" until a coupon is applied. */
+	/** The layout always shows the coupon line, after the item rows: "—" until a coupon is applied. */
 	private static function with_discount_row( array $rows, string $label ): array {
 		if ( in_array( 'discount', array_column( $rows, 'class' ), true ) ) {
 			return $rows;
 		}
-		array_splice( $rows, 1, 0, array( array( 'label' => $label, 'value' => '—', 'class' => 'discount-none' ) ) );
+		$after = count( array_intersect( array_column( $rows, 'class' ), array( 'subtotal', 'regular', 'sale' ) ) );
+		array_splice( $rows, $after, 0, array( array( 'label' => $label, 'value' => '—', 'class' => 'discount-none' ) ) );
 		return $rows;
 	}
 

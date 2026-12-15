@@ -11,6 +11,9 @@
         "catalog_link": {
           "url": "@page:lc-catalog-draft"
         },
+        "brands_link": {
+          "url": "@page:lc-brands-draft"
+        },
         "wishlist_link": {
           "url": "#"
         },

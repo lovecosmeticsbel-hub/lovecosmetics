@@ -13,6 +13,9 @@
         "catalog_link": {
           "url": "@page:lc-catalog-draft"
         },
+        "brands_link": {
+          "url": "@page:lc-brands-draft"
+        },
         "search_page": {
           "url": "@page:lc-search-draft"
         },
