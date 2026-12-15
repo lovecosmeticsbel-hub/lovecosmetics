@@ -32,7 +32,7 @@ final class Token_Output {
 
 	private static function fonts_url( array $values ): string {
 		$families = array();
-		foreach ( array( 'font_heading', 'font_body', 'font_button' ) as $key ) {
+		foreach ( array( 'font_heading', 'font_body', 'font_button', 'font_accent' ) as $key ) {
 			$families[ $values[ $key ] ] = true;
 		}
 		$query = array();

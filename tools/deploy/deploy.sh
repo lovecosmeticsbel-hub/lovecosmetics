@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Puts the plugin and the LoveCosmetics design on a WordPress site, from this repository checkout.
-#   tools/deploy/deploy.sh <path to WordPress> full     plugin, theme, design images, gift certificates, journal, pages, menus, settings, demo cleanup
+#   tools/deploy/deploy.sh <path to WordPress> full     plugin, theme, design images, category tree, gift certificates, journal, pages, menus, settings, demo cleanup
 #   tools/deploy/deploy.sh <path to WordPress> plugin   only the plugin code (for later updates)
-# Products (except the gift certificates it adds), orders, customers and shop settings are not touched. Take a backup before the first full run.
+# Products (except the gift certificates it adds and the categories the tree moves them to), orders, customers and shop settings are not touched. Take a backup before the first full run.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -34,6 +34,7 @@ if [ "$MODE" = "full" ]; then
 	done
 	echo "== Картинки макета и статьи журнала"
 	wp eval-file "$REPO/tools/import/design-media.php" --user="$ADMIN"
+	wp eval-file "$REPO/tools/import/category-tree.php" --user="$ADMIN"
 	wp eval-file "$REPO/tools/import/category-images.php" --user="$ADMIN"
 	wp eval-file "$REPO/tools/import/product-brands.php" --user="$ADMIN"
 	wp eval-file "$REPO/tools/import/gift-cards.php" --user="$ADMIN"

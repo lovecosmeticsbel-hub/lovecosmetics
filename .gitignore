@@ -5,6 +5,7 @@ env/local-credentials.txt
 tools/data/*
 !tools/data/blog-posts.json
 !tools/data/brand-profiles.json
+!tools/data/category-tree.json
 !tools/data/design-img/
 
 # Screenshots and caches

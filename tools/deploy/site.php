@@ -149,6 +149,16 @@ function lcd_menus(): void {
 		array( 'Каталог', 'page', 'catalog' ),
 		array( 'Уход за лицом', 'product_cat', 'uhod-za-liczom' ),
 		array( 'Макияж', 'product_cat', 'makiyazh' ),
+		array( 'Уход за волосами', 'product_cat', 'volosy' ),
+		array( 'Уход за телом', 'product_cat', 'telo' ),
+		array( 'Бренды', 'page', 'brendy' ),
+		array( 'Акции', 'page', 'akczii' ),
+		array( 'Блог', 'page', 'blog' ),
+		array( 'Контакты', 'page', 'contact-us' ),
+	) );
+	// Phone menu: the header puts the category catalog above it, so no category items here.
+	lcd_menu( 'lc-mobile', 'LC Мобильное меню', array(
+		array( 'Главная', 'home' ),
 		array( 'Бренды', 'page', 'brendy' ),
 		array( 'Акции', 'page', 'akczii' ),
 		array( 'Блог', 'page', 'blog' ),

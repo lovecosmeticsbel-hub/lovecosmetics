@@ -11,6 +11,8 @@ use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
 use LoveCosmetics\Widgets\Widget_Base;
 use LoveCosmetics\Widgets\Components\Cart_Count;
+use LoveCosmetics\Widgets\Components\Catalog_Menu;
+use LoveCosmetics\Widgets\Components\Category_Tree;
 use LoveCosmetics\Widgets\Components\Icons;
 use LoveCosmetics\Widgets\Catalog\Search_Target;
 use LoveCosmetics\Widgets\Wishlist\Wishlist;
@@ -62,6 +64,9 @@ class Header extends Widget_Base {
 		$this->start_controls_section( 'section_menu', array( 'label' => esc_html__( 'Меню и кнопки', 'lovecosmetics-widgets' ) ) );
 		$this->add_control( 'menu', array( 'label' => esc_html__( 'Меню', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Меню WordPress (Внешний вид → Меню). Подпункты показываются в выпадающем списке и в мобильном меню.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SELECT, 'options' => self::menu_options(), 'default' => '' ) );
 		$this->add_control( 'mobile_menu', array( 'label' => esc_html__( 'Меню для телефона (пусто — то же)', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SELECT, 'options' => self::menu_options(), 'default' => '' ) );
+		$this->add_control( 'catalog_menu', array( 'label' => esc_html__( 'Каталог категорий в мобильном меню', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Пункт «Каталог» вверху мобильного меню: категории и подкатегории товаров по уровням, в порядке из Товары → Категории.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ) );
+		$this->add_control( 'catalog_link', array( 'label' => esc_html__( 'Ссылка «Весь каталог» (пусто — не показывать)', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::URL, 'options' => false, 'condition' => array( 'catalog_menu' => 'yes' ) ) );
+		$this->add_control( 'catalog_hide_empty', array( 'label' => esc_html__( 'Скрывать категории без товаров', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SWITCHER, 'default' => '', 'condition' => array( 'catalog_menu' => 'yes' ) ) );
 		$this->add_control( 'mobile_info', array( 'label' => esc_html__( 'Контакты внизу мобильного меню', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXTAREA, 'default' => "+375 (33) 304-10-05\nНайдуса, 1, пом. 208, Гродно" ) );
 		foreach ( array( 'search' => 'Поиск', 'account' => 'Личный кабинет', 'wishlist' => 'Избранное', 'cart' => 'Корзина' ) as $key => $label ) {
 			$this->add_control( 'show_' . $key, array( 'label' => esc_html( $label ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes', 'separator' => 'search' === $key ? 'before' : 'none' ) );
@@ -89,6 +94,10 @@ class Header extends Widget_Base {
 			'search_label'     => array( 'Поиск (для экранных дикторов)', 'Поиск' ),
 			'nav_label'        => array( 'Название меню (для экранных дикторов)', 'Основная навигация' ),
 			'close_label'      => array( 'Закрыть (для экранных дикторов)', 'Закрыть' ),
+			'catalog_title'    => array( 'Каталог в мобильном меню', 'Каталог' ),
+			'catalog_all'      => array( 'Ссылка на весь каталог', 'Весь каталог' ),
+			'catalog_see_all'  => array( 'Ссылка на всю категорию', 'Смотреть все' ),
+			'back_label'       => array( 'Назад (для экранных дикторов)', 'Назад' ),
 		);
 		foreach ( $texts as $key => [ $label, $default ] ) {
 			$this->add_control( $key, array( 'label' => esc_html( $label ), 'type' => Controls_Manager::TEXT, 'default' => $default, 'label_block' => true ) );
@@ -268,6 +277,11 @@ class Header extends Widget_Base {
 		printf( '<div class="lc-hdr__drawer lc-hdr__drawer--left" id="%1$s-menu" role="dialog" aria-modal="true" aria-label="%2$s" hidden data-lc-drawer>', esc_attr( $id ), esc_attr( $s['menu_label'] ) );
 		echo '<div class="lc-hdr__scrim" data-lc-close></div><div class="lc-hdr__panel">';
 		printf( '<div class="lc-hdr__panel-head"><span class="lc-hdr__panel-title">%1$s</span><button type="button" class="lc-hdr__icon" aria-label="%2$s" data-lc-close>%3$s</button></div>', esc_html( '' !== trim( (string) $s['logo_text'] ) ? $s['logo_text'] : get_bloginfo( 'name' ) ), esc_attr( $s['close_label'] ), Icons::svg( 'close' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+		$catalog = 'yes' === ( $s['catalog_menu'] ?? '' ) ? $this->catalog_screens( $s, $id ) : '';
+		echo '<div class="lc-hdr__screens"><div class="lc-hdr__screen is-root" data-lc-screen>';
+		if ( '' !== $catalog ) {
+			echo Catalog_Menu::opener( $id, (string) $s['catalog_title'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+		}
 		$this->render_nav( '' !== (string) $s['mobile_menu'] ? (string) $s['mobile_menu'] : (string) $s['menu'], 'lc-hdr__mnav', (string) $s['nav_label'], 3 );
 		if ( 'yes' === $s['show_account'] ) {
 			printf( '<a class="lc-hdr__mlink" href="%1$s">%2$s%3$s</a>', esc_url( wc_get_page_permalink( 'myaccount' ) ), esc_html( $s['account_label'] ), Icons::svg( 'user' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
@@ -279,7 +293,21 @@ class Header extends Widget_Base {
 		if ( '' !== trim( (string) $s['mobile_info'] ) ) {
 			echo '<p class="lc-hdr__minfo">' . nl2br( esc_html( $s['mobile_info'] ) ) . '</p>';
 		}
-		echo '</div></div>';
+		echo '</div>' . $catalog . '</div></div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Catalog_Menu.
+	}
+
+	private function catalog_screens( array $s, string $id ): string {
+		return Catalog_Menu::html(
+			$id,
+			Category_Tree::nodes( 'yes' === ( $s['catalog_hide_empty'] ?? '' ) ),
+			array(
+				'title'   => (string) $s['catalog_title'],
+				'all'     => (string) $s['catalog_all'],
+				'all_url' => (string) ( $s['catalog_link']['url'] ?? '' ),
+				'see_all' => (string) $s['catalog_see_all'],
+				'back'    => (string) $s['back_label'],
+			)
+		);
 	}
 
 	/** WooCommerce mini cart: div.widget_shopping_cart_content is refreshed by cart fragments. */

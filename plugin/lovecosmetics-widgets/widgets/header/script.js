@@ -1,6 +1,6 @@
 /**
  * LC Хедер: search panel toggle, side drawers (menu, mini cart) with focus trap, Escape and
- * scroll lock; the mini cart opens after WooCommerce's AJAX "add to cart" when enabled.
+ * scroll lock; screens of the mobile catalog (forward and back); the mini cart opens after WooCommerce's AJAX "add to cart" when enabled.
  */
 (function () {
 	'use strict';
@@ -29,12 +29,46 @@
 		openDrawer = drawer;
 	}
 
+	/* drill-down screens of the mobile menu (catalog → category → subcategory) */
+	function showScreen(drawer, screen, back) {
+		drawer.querySelectorAll('[data-lc-screen]').forEach(function (el) { el.hidden = el !== screen; });
+		screen.classList.toggle('is-back', !!back);
+		screen.classList.remove('is-in');
+		void screen.offsetWidth;
+		screen.classList.add('is-in');
+		var panel = drawer.querySelector('.lc-hdr__panel');
+		if (panel) panel.scrollTop = 0;
+		var focus = screen.querySelector('[data-lc-back]') || screen.querySelector(FOCUSABLE);
+		if (focus) focus.focus();
+	}
+
+	function goTo(drawer, id) {
+		var target = document.getElementById(id);
+		if (!target) return;
+		var stack = drawer.lcStack || (drawer.lcStack = []);
+		var current = Array.prototype.find.call(drawer.querySelectorAll('[data-lc-screen]'), function (el) { return !el.hidden; });
+		if (current) stack.push(current);
+		showScreen(drawer, target, false);
+	}
+
+	function goBack(drawer) {
+		var prev = (drawer.lcStack || []).pop();
+		if (prev) showScreen(drawer, prev, true);
+	}
+
+	function resetScreens(drawer) {
+		var root = drawer.querySelector('[data-lc-screen].is-root');
+		if (!root) return;
+		drawer.lcStack = [];
+		drawer.querySelectorAll('[data-lc-screen]').forEach(function (el) { el.hidden = el !== root; el.classList.remove('is-in', 'is-back'); });
+	}
+
 	function close(drawer, restoreFocus) {
 		drawer.classList.remove('is-open');
 		setOpenerState(drawer.id, false);
 		document.documentElement.style.overflow = '';
 		openDrawer = null;
-		window.setTimeout(function () { if (!drawer.classList.contains('is-open')) drawer.hidden = true; }, 350);
+		window.setTimeout(function () { if (!drawer.classList.contains('is-open')) { drawer.hidden = true; resetScreens(drawer); } }, 350);
 		if (restoreFocus !== false && opener && opener.focus) opener.focus();
 	}
 
@@ -65,7 +99,12 @@
 			var trigger = e.target.closest('[data-lc-open]');
 			var closer = e.target.closest('[data-lc-close]');
 			var search = e.target.closest('[data-lc-search-toggle]');
-			if (trigger) {
+			var go = e.target.closest('[data-lc-go]');
+			var back = e.target.closest('[data-lc-back]');
+			if (go || back) {
+				var host = (go || back).closest('[data-lc-drawer]');
+				if (go) goTo(host, go.dataset.lcGo); else goBack(host);
+			} else if (trigger) {
 				var drawer = document.getElementById(trigger.dataset.lcOpen);
 				if (drawer) { e.preventDefault(); open(drawer, trigger); }
 			} else if (closer && openDrawer) {

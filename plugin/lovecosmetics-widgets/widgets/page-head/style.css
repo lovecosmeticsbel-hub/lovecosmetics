@@ -15,4 +15,6 @@
 .lc-ph--band .lc-ph__lead{color:#F1CDCE}
 @media (max-width:767px){
 	.lc-ph--band .lc-ph__box{padding:30px 24px}
+	/* long category names ("Гидрофильные") must fit a phone: the title shrinks with the screen */
+	.lc-ph .lc-ph__title{font-size:min(var(--lc-fs-h1),8vw)}
 }

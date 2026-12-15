@@ -71,6 +71,7 @@ final class Token_Schema {
 					'font_heading'   => array( 'label' => __( 'Шрифт заголовков', 'lovecosmetics-widgets' ), 'type' => 'font', 'var' => 'font-heading', 'default' => 'Unbounded', 'kit' => 'lcheading' ),
 					'font_body'      => array( 'label' => __( 'Шрифт текста', 'lovecosmetics-widgets' ), 'type' => 'font', 'var' => 'font-body', 'default' => 'Manrope', 'kit' => 'lcbody' ),
 					'font_button'    => array( 'label' => __( 'Шрифт кнопок', 'lovecosmetics-widgets' ), 'type' => 'font', 'var' => 'font-button', 'default' => 'Manrope', 'kit' => 'lcbutton' ),
+					'font_accent'    => array( 'label' => __( 'Шрифт акцентов (категории, мобильное меню)', 'lovecosmetics-widgets' ), 'type' => 'font', 'var' => 'font-accent', 'default' => 'Inter Tight' ),
 					'fw_heading'     => array( 'label' => __( 'Насыщенность заголовков', 'lovecosmetics-widgets' ), 'type' => 'number', 'var' => 'fw-heading', 'default' => '400' ),
 					'fw_body'        => array( 'label' => __( 'Насыщенность текста', 'lovecosmetics-widgets' ), 'type' => 'number', 'var' => 'fw-body', 'default' => '400' ),
 					'fw_strong'      => array( 'label' => __( 'Насыщенность акцентов', 'lovecosmetics-widgets' ), 'type' => 'number', 'var' => 'fw-strong', 'default' => '600' ),

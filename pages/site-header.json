@@ -9,6 +9,10 @@
       "widget": "lc-header",
       "settings": {
         "menu": "@nav_menu:lc-main",
+        "mobile_menu": "@nav_menu:lc-mobile",
+        "catalog_link": {
+          "url": "@page:lc-catalog-draft"
+        },
         "search_page": {
           "url": "@page:lc-search-draft"
         },

@@ -1,0 +1,125 @@
+{
+  "tree": [
+    {
+      "slug": "uhod-za-liczom", "name": "Уход за лицом",
+      "children": [
+        {
+          "slug": "ochishhenie", "name": "Очищение",
+          "children": [
+            { "slug": "gidrofilnye-masla-i-balzamy", "name": "Гидрофильные масла и бальзамы", "was": [ "gidrofilnoe-maslo", "ochishhayushhie-balzamy" ] },
+            { "slug": "penki-i-geli-dlya-umyvaniya", "name": "Пенки и гели для умывания" },
+            { "slug": "micellyarnaya-voda", "name": "Мицеллярная вода" },
+            { "slug": "drugoe-dlya-snyatiya-makiyazha", "name": "Другое для снятия макияжа" }
+          ]
+        },
+        {
+          "slug": "pilingi", "name": "Пилинги",
+          "children": [
+            { "slug": "enzimnye-pudry", "name": "Энзимные пудры" },
+            { "slug": "piling-skatki", "name": "Пилинг-скатки" },
+            { "slug": "kislotnye-pilingi", "name": "Кислотные пилинги" }
+          ]
+        },
+        {
+          "slug": "tonizirovanie", "name": "Тонизирование",
+          "children": [
+            { "slug": "tonery-i-essenczii", "name": "Тонеры" },
+            { "slug": "pedy", "name": "Пэды" },
+            { "slug": "misty", "name": "Мисты" }
+          ]
+        },
+        { "slug": "syvorotki-i-ampuly", "name": "Сыворотки" },
+        {
+          "slug": "uvlazhnenie", "name": "Кремы",
+          "children": [
+            { "slug": "krema-dlya-licza", "name": "Кремы для лица" },
+            { "slug": "emulsii", "name": "Эмульсии" }
+          ]
+        },
+        { "slug": "dlya-kozhi-vokrug-glaz", "name": "Кремы вокруг глаз", "was": [ "krema-dlya-vek" ] },
+        { "slug": "patchi", "name": "Патчи" },
+        { "slug": "uhod-za-zonoj-dekolte", "name": "Уход за зоной декольте", "was": [ "krema-dlya-shei" ] },
+        { "slug": "zashhita-ot-solncza", "name": "SPF" },
+        { "slug": "balzamy-dlya-gub", "name": "Бальзамы для губ", "was": [ "uhod-dlya-gub" ] },
+        {
+          "slug": "napravlennyj-uhod", "name": "Точечные и локальные средства",
+          "children": [
+            { "slug": "patchi-i-krema-ot-akne", "name": "Патчи и крема от акне" }
+          ]
+        },
+        {
+          "slug": "maski", "name": "Маски",
+          "children": [
+            { "slug": "tkanevye-maski", "name": "Тканевые маски" },
+            { "slug": "gidrogelevye-maski", "name": "Гидрогелевые маски" },
+            { "slug": "smyvaemye-maski", "name": "Смываемые маски" },
+            { "slug": "maski-plenki", "name": "Маски-пленки" },
+            { "slug": "nochnye-maski", "name": "Ночные маски" },
+            { "slug": "alginatnye-maski", "name": "Альгинатные маски" },
+            { "slug": "ochishhayushhie-maski", "name": "Очищающие маски" }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "volosy", "name": "Уход за волосами",
+      "children": [
+        { "slug": "shampuni-dlya-volosy", "name": "Шампуни" },
+        { "slug": "pilingi-dlya-kozhi-golovy", "name": "Пилинги и тоники", "was": [ "toniki-i-maski-dlya-kozhi-golovy" ] },
+        { "slug": "maski-dlya-volos", "name": "Маски и кондиционеры", "was": [ "kondiczionery-dlya-volos" ] },
+        { "slug": "termozashhita-i-nesmyvaemyj-uhod", "name": "Несмываемый уход", "was": [ "masla-dlya-volos" ] },
+        { "slug": "stajling", "name": "Стайлинг" },
+        { "slug": "rascheski", "name": "Расчески и массажеры" }
+      ]
+    },
+    {
+      "slug": "makiyazh", "name": "Макияж",
+      "children": [
+        { "slug": "bb-i-tonalnye-krema", "name": "ББ кремы и тональные", "was": [ "kushony" ] },
+        { "slug": "baza-pod-makiyazh", "name": "База под макияж" },
+        { "slug": "konsilery-i-rumyana", "name": "Консилеры и скульпторы" },
+        { "slug": "rumyana", "name": "Румяна" },
+        { "slug": "fiksatory-dlya-makiyazha", "name": "Фиксаторы и пудры" },
+        {
+          "slug": "bleski-tinty-balzamy-dlya-gub", "name": "Для губ",
+          "children": [
+            { "slug": "balzamy-i-masla-dlya-gub", "name": "Бальзамы и масла" },
+            { "slug": "bleski-i-tinty", "name": "Блески и тинты" },
+            { "slug": "karandashi-dlya-gub", "name": "Карандаши" }
+          ]
+        },
+        { "slug": "dlya-glaz-i-brovej", "name": "Для глаз и бровей", "was": [ "tush-dlya-resnicz" ] }
+      ]
+    },
+    {
+      "slug": "telo", "name": "Уход за телом",
+      "children": [
+        { "slug": "geli-dlya-dusha", "name": "Гели для душа и скрабы" },
+        { "slug": "krema-dlya-tela-i-dlya-ruk", "name": "Кремы и лосьоны" },
+        { "slug": "dlya-ruk", "name": "Для рук" },
+        { "slug": "krema-dlya-nog", "name": "Для ног" },
+        { "slug": "dezodoranty", "name": "Дезодоранты" },
+        { "slug": "misty-dlya-tela", "name": "Мисты" },
+        { "slug": "uhod-za-polostyu-rta", "name": "Уход за полостью рта" }
+      ]
+    },
+    { "slug": "bombochki-dlya-vanny", "name": "Бомбочки для ванны" },
+    { "slug": "diffuzory", "name": "Диффузоры" },
+    {
+      "slug": "nabory-i-boksy", "name": "Наборы и Боксы",
+      "children": [
+        { "slug": "nabory", "name": "Наборы" },
+        { "slug": "travel-nabory", "name": "Travel наборы" }
+      ]
+    },
+    { "slug": "drugoe", "name": "Другое" }
+  ],
+  "products": {
+    "uvlazhnyayushhij-blesk-dlya-gub-sensulu-lip-gloss": [ "bleski-i-tinty" ],
+    "nabor-bleskov-glossy-gems-ot-sensulu": [ "bleski-i-tinty" ],
+    "stojkij-tint-dlya-gub-s-glyanczevym-finishem-romnd-the-juicy-lasting-tint": [ "bleski-i-tinty" ],
+    "tayushhij-ottenochnyj-balzam-dlya-gub-romnd-glasting-melting-balm": [ "balzamy-i-masla-dlya-gub" ],
+    "nabor-parfyumirovannyh-kremov-dlya-ruk-kamali": [ "dlya-ruk" ],
+    "kamali-krem-dlya-tela-i-ruk-parfyumirovannyj-250-ml": [ "dlya-ruk" ]
+  }
+}

@@ -27,6 +27,8 @@
 
 /* headings */
 .lc .lc-h1,.lc .lc-h2,.lc .lc-h3{font-family:var(--lc-font-heading);font-weight:var(--lc-fw-heading);letter-spacing:var(--lc-ls-heading);color:var(--lc-color-heading);line-height:var(--lc-lh-heading)}
+/* last resort: a word longer than the column breaks instead of running out of it */
+.lc .lc-h1,.lc .lc-h2{overflow-wrap:break-word}
 .lc .lc-h1{font-size:var(--lc-fs-h1)}
 .lc .lc-h2{font-size:var(--lc-fs-h2)}
 .lc .lc-h3{font-size:var(--lc-fs-h3)}
