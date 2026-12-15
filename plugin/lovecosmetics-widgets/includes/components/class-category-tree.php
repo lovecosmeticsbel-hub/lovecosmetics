@@ -31,11 +31,17 @@ final class Category_Tree {
 		if ( $hide_empty ) {
 			$terms = array_filter( $terms, static fn( \WP_Term $t ) => Term_Query::count( $t ) > 0 );
 		}
+		// Sorted here by WooCommerce's own "order" meta: plugins that reorder get_terms() must not win.
+		usort( $terms, static fn( \WP_Term $a, \WP_Term $b ) => array( self::order( $a ), $a->name ) <=> array( self::order( $b ), $b->name ) );
 		$by_parent = array();
 		foreach ( $terms as $term ) {
 			$by_parent[ (int) $term->parent ][] = $term;
 		}
 		return self::branch( $by_parent, 0 );
+	}
+
+	private static function order( \WP_Term $term ): int {
+		return (int) get_term_meta( $term->term_id, 'order', true );
 	}
 
 	private static function branch( array $by_parent, int $parent ): array {

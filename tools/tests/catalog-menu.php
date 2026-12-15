@@ -32,6 +32,10 @@ $find  = static function ( array $nodes, string $name ): array {
 WP_CLI::log( 'Category tree' );
 $tree = Category_Tree::nodes();
 $check( 'top level in the shop order', array( 'Уход за лицом', 'Уход за волосами', 'Макияж', 'Уход за телом', 'Бомбочки для ванны', 'Диффузоры', 'Наборы и Боксы', 'Другое' ) === $names( $tree ), implode( ', ', $names( $tree ) ) );
+$reverse = static fn( $terms ) => is_array( $terms ) ? array_reverse( $terms ) : $terms;
+add_filter( 'get_terms', $reverse );
+$check( 'shop order holds when a plugin reorders get_terms()', $names( Category_Tree::nodes() ) === $names( $tree ) );
+remove_filter( 'get_terms', $reverse );
 $check( 'Uncategorized is never shown', ! in_array( 'Uncategorized', $names( $tree ), true ) );
 $makeup = $find( $tree, 'Макияж' );
 foreach ( array( 'ББ кремы и тональные', 'Консилеры и скульпторы', 'Румяна', 'Фиксаторы и пудры', 'Для губ', 'Для глаз и бровей' ) as $name ) {

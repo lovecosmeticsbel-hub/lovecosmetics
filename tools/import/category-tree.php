@@ -1,7 +1,7 @@
 <?php
 /**
  * Product category tree from tools/data/category-tree.json: names, parents and order of every category
- * in it, new categories created, old ones folded in ("was": products, subcategories and the picture
+ * in it, new categories created ("only_if_exists": put in place only where the shop has it), old ones folded in ("was": products, subcategories and the picture
  * move over, the old empty category is deleted), then a few products put in the new subcategories.
  * Categories are found by slug, so the same run fits the local copy and the live shop. Idempotent.
  *   tools/wp.sh eval-file /tools/import/category-tree.php   (deploy.sh full runs it)
@@ -50,13 +50,16 @@ function lcct_fold( WP_Term $from, WP_Term $into ): void {
 }
 
 /** The category of a node: the existing one, else the first old one renamed, else a new one. */
-function lcct_resolve( array $node, int $parent ): WP_Term {
+function lcct_resolve( array $node, int $parent ): ?WP_Term {
 	$term = lcct_term( $node['slug'] );
 	$old  = array_values( array_filter( array_map( 'lcct_term', $node['was'] ?? array() ) ) );
 	if ( ! $term && $old ) {
 		$term = array_shift( $old );
 		wp_update_term( $term->term_id, 'product_cat', array( 'slug' => $node['slug'] ) );
 		WP_CLI::log( "  {$term->slug} → {$node['slug']}" );
+	}
+	if ( ! $term && ! empty( $node['only_if_exists'] ) ) {
+		return null; // A category of the live shop only: put in place there, never created elsewhere.
 	}
 	if ( ! $term ) {
 		$made = wp_insert_term( $node['name'], 'product_cat', array( 'slug' => $node['slug'], 'parent' => $parent ) );
@@ -75,6 +78,9 @@ function lcct_resolve( array $node, int $parent ): WP_Term {
 function lcct_apply( array $nodes, int $parent ): void {
 	foreach ( array_values( $nodes ) as $order => $node ) {
 		$term = lcct_resolve( $node, $parent );
+		if ( ! $term ) {
+			continue;
+		}
 		wp_update_term( $term->term_id, 'product_cat', array( 'name' => $node['name'], 'parent' => $parent ) );
 		update_term_meta( $term->term_id, 'order', $order );
 		lcct_apply( $node['children'] ?? array(), $term->term_id );
