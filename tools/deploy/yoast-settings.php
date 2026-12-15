@@ -170,6 +170,9 @@ lcy_merge(
 
 lcy_front_page();
 
+// Yoast rebuilds llms.txt weekly; build it now with the chosen pages. Pages under noindex (a closed site) get no links.
+do_action( 'wpseo_llms_txt_population' );
+
 $llms = get_option( 'wpseo_llmstxt' );
 $pages = count( array_filter( array( $llms['about_us_page'], $llms['contact_page'], $llms['shop_page'], $llms['privacy_policy_page'] ) ) ) + count( $llms['other_included_pages'] );
 WP_CLI::success( sprintf( 'Yoast: логотип #%d, картинка соцсетей #%d, страниц в llms.txt: %d.', $logo, $og, $pages ) );
