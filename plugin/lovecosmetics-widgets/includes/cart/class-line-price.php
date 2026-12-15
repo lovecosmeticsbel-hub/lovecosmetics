@@ -7,6 +7,8 @@
 
 namespace LoveCosmetics\Widgets\Cart;
 
+use LoveCosmetics\Widgets\Components\Sale;
+
 defined( 'ABSPATH' ) || exit;
 
 final class Line_Price {
@@ -17,15 +19,11 @@ final class Line_Price {
 	public static function for_item( array $item ): array {
 		$product = $item['data'] ?? null;
 		$qty     = max( 1, (int) ( $item['quantity'] ?? 1 ) );
-		$line    = (float) ( $item['line_subtotal'] ?? 0 );
-		if ( WC()->cart && WC()->cart->display_prices_including_tax() ) {
-			$line += (float) ( $item['line_subtotal_tax'] ?? 0 );
-		}
+		$line    = self::line_amount( $item, $product, $qty );
 		$unit         = $line / $qty;
 		$regular      = $product instanceof \WC_Product ? (float) $product->get_regular_price() : 0.0;
 		$unit_regular = $regular > 0 ? (float) wc_get_price_to_display( $product, array( 'price' => $regular, 'qty' => 1 ) ) : 0.0;
-		$decimals     = wc_get_price_decimals();
-		$on_sale      = $unit_regular > 0 && round( $unit_regular - $unit, $decimals ) > 0;
+		$on_sale      = Sale::is_sale( $unit_regular, $unit );
 		$line_regular = $on_sale ? $unit_regular * $qty : $line;
 		return array(
 			'qty'          => $qty,
@@ -34,9 +32,21 @@ final class Line_Price {
 			'line'         => $line,
 			'line_regular' => $line_regular,
 			'save'         => $on_sale ? $line_regular - $line : 0.0,
-			'percent'      => $on_sale ? (int) round( ( 1 - $unit / $unit_regular ) * 100 ) : 0,
+			'percent'      => Sale::percent( $unit_regular, $unit ),
 			'on_sale'      => $on_sale,
 		);
+	}
+
+	/** WooCommerce's line subtotal; before the cart is totalled, the product's own price × quantity. */
+	private static function line_amount( array $item, $product, int $qty ): float {
+		if ( ! isset( $item['line_subtotal'] ) ) {
+			return $product instanceof \WC_Product ? (float) wc_get_price_to_display( $product, array( 'qty' => $qty ) ) : 0.0;
+		}
+		$line = (float) $item['line_subtotal'];
+		if ( WC()->cart && WC()->cart->display_prices_including_tax() ) {
+			$line += (float) ( $item['line_subtotal_tax'] ?? 0 );
+		}
+		return $line;
 	}
 
 	/**

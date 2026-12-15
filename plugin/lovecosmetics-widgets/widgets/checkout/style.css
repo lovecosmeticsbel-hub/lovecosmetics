@@ -100,7 +100,13 @@
 .lc-co .lc-co-sum__info .variation{display:inline-flex;flex-wrap:wrap;gap:0 4px;margin:0 4px 0 0;font-size:12px;color:var(--lc-color-text-muted)}
 .lc-co .lc-co-sum__info .variation :is(dt,dd,p){margin:0;padding:0;font-weight:400}
 .lc-co .lc-co-sum__qty{font-size:12px;color:var(--lc-color-text-muted)}
-.lc-co .lc-co-sum__line{font-weight:600;white-space:nowrap}
+.lc-co .lc-co-sum__line{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.lc-co .lc-co-sum__line .lc-card__price{justify-content:flex-end;margin:0;font-size:15px}
+.lc-co .lc-co-sum__line .lc-card__save{margin:0}
+.lc-co .lc-co-sum__badge{margin-right:6px;padding:1px 6px;font-size:10.5px}
+.lc-co .lc-co-sum__r--sale dd{color:var(--lc-co-accent)}
+.lc-co .lc-co-sum__benefit{display:flex;justify-content:space-between;gap:16px;margin:12px 0 0;padding:10px 14px;border-radius:var(--lc-radius-sm);background:color-mix(in srgb,var(--lc-color-success) 10%,transparent);font-size:13px;font-weight:var(--lc-fw-strong);color:var(--lc-color-success)}
+.lc-co .lc-co-sum__benefit b{font-weight:var(--lc-fw-strong);white-space:nowrap}
 .lc-co :is(.lc-co-sum__rows,.lc-co-sum__total){margin:0;display:grid;gap:12px;font-size:14px}
 .lc-co :is(.lc-co-sum__rows,.lc-co-sum__total) > div{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .lc-co :is(.lc-co-sum__rows,.lc-co-sum__total) :is(dt,dd){margin:0}

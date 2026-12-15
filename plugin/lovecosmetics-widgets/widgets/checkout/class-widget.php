@@ -10,6 +10,7 @@
 namespace LoveCosmetics\Widgets\Widgets_Lib;
 
 use Elementor\Controls_Manager;
+use LoveCosmetics\Widgets\Assets;
 use LoveCosmetics\Widgets\Widget_Base;
 use LoveCosmetics\Widgets\Checkout\Context;
 use LoveCosmetics\Widgets\Checkout\Phone_Field;
@@ -54,6 +55,11 @@ class Checkout extends Widget_Base {
 
 	public function get_keywords() {
 		return array_merge( parent::get_keywords(), array( 'оформление', 'заказ', 'чекаут', 'checkout', 'оплата', 'доставка' ) );
+	}
+
+	/** Sale prices and badges of the order summary look like the product cards. */
+	protected function extra_styles(): array {
+		return array( Assets::CARD_HANDLE );
 	}
 
 	protected function extra_scripts(): array {

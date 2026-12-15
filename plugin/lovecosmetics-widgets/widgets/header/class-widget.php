@@ -45,6 +45,11 @@ class Header extends Widget_Base {
 		return array( 'wc-cart-fragments', Assets::MEGA_HANDLE );
 	}
 
+	/** The mini cart shows prices and sale badges like the product cards. */
+	protected function extra_styles(): array {
+		return array( Assets::CARD_HANDLE );
+	}
+
 	protected function register_controls() {
 		$this->register_content_controls();
 		$this->register_menu_controls();

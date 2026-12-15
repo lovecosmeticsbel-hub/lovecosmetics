@@ -12,6 +12,7 @@ use Elementor\Controls_Manager;
 use LoveCosmetics\Widgets\Assets;
 use LoveCosmetics\Widgets\Widget_Base;
 use LoveCosmetics\Widgets\Cart\Line_Price;
+use LoveCosmetics\Widgets\Cart\Price_View;
 use LoveCosmetics\Widgets\Cart\Shipping_Progress;
 use LoveCosmetics\Widgets\Cart\Totals;
 use LoveCosmetics\Widgets\Components\Icons;
@@ -171,7 +172,7 @@ class Cart extends Widget_Base {
 		echo '<li class="lc-cart__row">';
 		printf( '<a class="lc-cart__thumb" href="%1$s" tabindex="-1" aria-hidden="true">%2$s</a>', esc_url( $link ), $thumb ); // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup.
 		$price  = Line_Price::for_item( $item );
-		$badge  = $price['on_sale'] ? '<span class="lc-tag lc-tag--sale lc-cart__badge">−' . (int) $price['percent'] . '%</span>' : '';
+		$badge  = Price_View::badge( $price, 'lc-cart__badge' );
 		printf( '<div class="lc-cart__info"><a class="lc-cart__name" href="%1$s">%2$s</a>%3$s<p class="lc-cart__unit">%4$s%5$s</p></div>', esc_url( $link ), esc_html( $name ), wp_kses_post( wc_get_formatted_cart_item_data( $item ) ), $badge, wp_kses_post( wc_price( $price['unit'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- badge holds an int.
 		echo '<div class="lc-cart__qty">';
 		if ( $product->is_sold_individually() ) {
@@ -196,19 +197,7 @@ class Cart extends Widget_Base {
 
 	/** Line total like the card price: sale amount, struck regular amount and the saving; else the plain amount. */
 	private function render_line_price( array $s, array $price ): void {
-		if ( ! $price['on_sale'] ) {
-			printf( '<div class="lc-cart__line"><p class="lc-card__price">%s</p></div>', wp_kses_post( wc_price( $price['line'] ) ) );
-			return;
-		}
-		printf(
-			'<div class="lc-cart__line"><p class="lc-card__price lc-card__price--sale"><span class="lc-visually-hidden">%1$s</span><span>%2$s</span><s><span class="lc-visually-hidden">%3$s</span>%4$s</s></p><p class="lc-card__save">%5$s <span>%6$s</span></p></div>',
-			esc_html( $s['sale_label'] ),
-			wp_kses_post( wc_price( $price['line'] ) ),
-			esc_html( $s['old_label'] ),
-			wp_kses_post( wc_price( $price['line_regular'] ) ),
-			esc_html( $s['save_text'] ),
-			wp_kses_post( wc_price( $price['save'] ) )
-		);
+		echo '<div class="lc-cart__line">' . wp_kses_post( Price_View::amount( $price, array_intersect_key( $s, Price_View::TEXTS ) ) ) . '</div>';
 	}
 
 	private function render_summary( array $s, string $id ): void {

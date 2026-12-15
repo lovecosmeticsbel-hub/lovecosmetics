@@ -96,6 +96,27 @@
 .lc .lc-hdr__mini .woocommerce-mini-cart__buttons a.checkout{background:var(--lc-btn-bg);border-color:var(--lc-btn-bg);color:var(--lc-btn-text)}
 .lc .lc-hdr__mini .woocommerce-mini-cart__empty-message{margin:auto 0;padding:40px 0;text-align:center;color:var(--lc-color-text-muted)}
 .lc .lc-hdr__mini .blockUI.blockOverlay{background:var(--lc-color-bg)!important}
+/* mini cart sale prices (Cart\Mini_Cart): card price styles, compact */
+.lc .lc-hdr__mini .woocommerce-mini-cart-item .lc-mini__price{display:flex;flex-direction:column;gap:3px;margin-top:6px;font-size:12px}
+.lc .lc-hdr__mini .woocommerce-mini-cart-item .lc-mini__price .amount{font-family:inherit;color:inherit}
+.lc .lc-hdr__mini .lc-mini__unit{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.lc .lc-hdr__mini .lc-mini__unit .lc-card__price{font-family:var(--lc-font-body);font-size:13px;margin:0}
+.lc .lc-hdr__mini .lc-mini__unit .lc-card__price s{font-size:12px}
+.lc .lc-hdr__mini .lc-mini__badge{padding:1px 6px;font-size:10.5px}
+.lc .lc-hdr__mini .lc-mini__line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}
+.lc .lc-hdr__mini .lc-mini__line .lc-card__price{margin:0;font-size:16px}
+.lc .lc-hdr__mini .lc-mini__line .lc-card__price s{display:none}
+.lc .lc-hdr__mini .lc-mini__line .lc-card__save{margin:0}
+.lc .lc-hdr__mini .woocommerce-mini-cart__total{display:block}
+.lc .lc-hdr__mini .lc-mini__rows{display:flex;flex-direction:column;gap:7px}
+.lc .lc-hdr__mini .lc-mini__r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--lc-color-text-muted)}
+.lc .lc-hdr__mini .woocommerce-mini-cart__total .lc-mini__r .amount{font-family:inherit;font-size:inherit;color:var(--lc-color-heading)}
+.lc .lc-hdr__mini .lc-mini__r--sale .amount,.lc .lc-hdr__mini .lc-mini__r--discount .amount{color:var(--lc-color-primary)!important}
+.lc .lc-hdr__mini .lc-mini__r--after{margin-top:4px;padding-top:10px;border-top:1px solid var(--lc-color-border);font-size:15px;color:var(--lc-color-heading)}
+.lc .lc-hdr__mini .woocommerce-mini-cart__total .lc-mini__r--after .amount{font-family:var(--lc-font-heading);font-size:20px;color:var(--lc-color-primary)}
+.lc .lc-hdr__mini .lc-mini__benefit{padding:8px 12px;border-radius:var(--lc-radius-sm);background:color-mix(in srgb,var(--lc-color-success) 10%,transparent);font-weight:var(--lc-fw-strong);color:var(--lc-color-success)}
+.lc .lc-hdr__mini .woocommerce-mini-cart__total .lc-mini__benefit .amount{color:inherit}
+.lc .lc-hdr__mini .lc-cart__code{font-size:11px;letter-spacing:.04em}
 
 /* ten menu items leave no room for the cart label: the cart is a bag icon with the count at every width */
 .lc .lc-hdr__cart{padding:9px 14px}

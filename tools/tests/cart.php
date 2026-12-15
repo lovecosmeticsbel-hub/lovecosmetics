@@ -2,7 +2,7 @@
 /**
  * Integration tests: sale prices in LC Корзина — per line (regular, sale, percent, saving), the
  * «Ваш заказ» rows (items at regular prices, sale discount, coupon, delivery, total, benefit) and
- * the same total at checkout. Mixsoon Galactomyces Ferment Essence (110 → 45 Br) is the reference.
+ * the same numbers in the header mini cart and at checkout, and the card's percent. Mixsoon Galactomyces Ferment Essence (110 → 45 Br) is the reference.
  * Local site with sample data (tools/import/sample-delivery.php) only, as a guest:
  *   tools/wp.sh eval-file /tools/tests/cart.php
  * Exits with code 1 on any failure.
@@ -156,9 +156,26 @@ $check( 'card styles are loaded with the cart', in_array( 'lcw-card', ( new Love
 preg_match( '~<dl class="lc-cart__total">.*?</dl>~s', $html, $total_html );
 $check( 'cart total = WooCommerce total', str_contains( $text( $total_html[0] ?? '' ), $text( WC()->cart->get_total() ) ) );
 ob_start();
-wc_get_template( 'checkout/review-order.php', array( 'checkout' => WC()->checkout() ) );
+include LCW_DIR . 'templates/woocommerce/checkout/review-order.php'; // the LC summary (WooCommerce loads it on the LC checkout page)
 $review = ob_get_clean();
 $check( 'checkout shows the same total', str_contains( $text( $review ), $text( WC()->cart->get_total() ) ) );
+$check( 'checkout line: badge, sale amount, struck regular, saving', str_contains( $review, '<span class="lc-tag lc-tag--sale lc-co-sum__badge">−59%</span>' ) && (bool) preg_match( '~lc-card__price--sale">.*?90[.,]00.*?<s>.*?220[.,]00.*?lc-card__save">Выгода <span>.*?130[.,]00~s', $review ) );
+$check( 'checkout rows: regular, sale discount, coupon', (bool) preg_match( '~lc-co-sum__r--regular.*?lc-co-sum__r--sale.*?lc-co-sum__r--discount~s', $review ) );
+$check( 'checkout: «Ваша выгода» = cart benefit', str_contains( $text( $review ), 'Ваша выгода ' . $text( wc_price( Totals::benefit() ) ) ) );
+
+WP_CLI::log( 'Header mini cart' );
+ob_start();
+woocommerce_mini_cart();
+$mini = ob_get_clean();
+$check( 'mini line: badge, 2 × sale price next to the struck regular price', (bool) preg_match( '~<div class="lc-mini__unit"><span class="lc-tag lc-tag--sale lc-mini__badge">−59%</span><span class="lc-mini__qty">2 ×</span><p class="lc-card__price lc-card__price--sale">.*?45[.,]00.*?<s>.*?110[.,]00~s', $mini ) );
+$check( 'mini line: line amount and its saving', (bool) preg_match( '~<div class="lc-mini__line"><p class="lc-card__price lc-card__price--sale">.*?90[.,]00.*?lc-card__save">Выгода <span>.*?130[.,]00~s', $mini ) );
+$check( 'mini summary: regular, sale, coupon, subtotal in this order', (bool) preg_match( '~lc-mini__r--regular.*?lc-mini__r--sale.*?lc-mini__r--discount.*?lc-mini__r--after~s', $mini ) );
+$check( 'mini subtotal = items after sale and coupon, without delivery', $same( Totals::after_coupons(), (float) WC()->cart->get_subtotal() - $coupon_off ) && (bool) preg_match( '~lc-mini__r--after"><span>Подытог</span><span>(.*?)</span></span>~s', $mini, $after_m ) && $text( $after_m[1] ) === $text( wc_price( Totals::after_coupons() ) ) );
+$check( 'mini summary: the same benefit as the cart', str_contains( $text( $mini ), 'Ваша выгода' . $text( wc_price( Totals::benefit() ) ) ) );
+$check( 'no WooCommerce «Подытог:» line next to ours', ! str_contains( $mini, 'woocommerce-mini-cart__total total"><strong>' ) );
+$check( 'mini cart buttons kept', str_contains( $mini, 'woocommerce-mini-cart__buttons' ) );
+$check( 'card styles are loaded with the header and checkout', in_array( 'lcw-card', ( new LoveCosmetics\Widgets\Widgets_Lib\Header() )->get_style_depends(), true ) && in_array( 'lcw-card', ( new LoveCosmetics\Widgets\Widgets_Lib\Checkout() )->get_style_depends(), true ) );
+$check( 'product card shows the same −59%', 59 === LoveCosmetics\Widgets\Components\Card_Data::discount( $essence ) );
 
 /* ── Clean up ─────────────────────────────────────────────────── */
 WC()->cart->remove_coupon( 'lc-test-ten' );

@@ -102,10 +102,10 @@
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/catalog/class-catalog-facets.php": {
-    "mtime": 1796847496.9003174,
-    "seen": 1796897588.274133,
-    "ast_hash": "30eeb9594a4c555fe6faacc8d4712c92",
-    "semantic_hash": "30eeb9594a4c555fe6faacc8d4712c92"
+    "mtime": 1797333861.3027058,
+    "seen": 1797333903.806056,
+    "ast_hash": "c04e6c38b2e0cbc9f12607253f715f46",
+    "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/catalog/class-catalog-query.php": {
     "mtime": 1796733164.9415479,
@@ -252,9 +252,9 @@
     "semantic_hash": "f1f6aeba7cbab8ae4368b5ef4ca8445b"
   },
   "plugin/lovecosmetics-widgets/includes/components/class-term-query.php": {
-    "mtime": 1796899116.5918021,
-    "seen": 1796899142.568466,
-    "ast_hash": "2bea4c7346eddbf17919878ee6339d2d",
+    "mtime": 1797333861.30178,
+    "seen": 1797333903.806089,
+    "ast_hash": "5759c14bb5d3f763849e72555cce34e4",
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/components/class-track-layout.php": {
@@ -1494,9 +1494,9 @@
     "semantic_hash": ""
   },
   "tools/tests/home.php": {
-    "mtime": 1797107577.319899,
-    "seen": 1797326792.091181,
-    "ast_hash": "1f7d00cd71016e7d2bb9aabfe6c9eafe",
+    "mtime": 1797333869.233307,
+    "seen": 1797333903.8061929,
+    "ast_hash": "2b594f216fdba8b92a8356778a1dce06",
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/cart/class-buy-link.php": {
@@ -1542,9 +1542,9 @@
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/components/class-category-tree.php": {
-    "mtime": 1797328013.4275506,
-    "seen": 1797328069.4502668,
-    "ast_hash": "5cebe57a5849202408109ec1cf93582b",
+    "mtime": 1797333861.3023582,
+    "seen": 1797333903.80608,
+    "ast_hash": "2c63112ba4ac800b57ef2561ca66d15f",
     "semantic_hash": ""
   },
   "tools/import/category-tree.php": {
@@ -1554,9 +1554,9 @@
     "semantic_hash": ""
   },
   "tools/tests/catalog-menu.php": {
-    "mtime": 1797333259.257335,
-    "seen": 1797333288.533706,
-    "ast_hash": "e49331f7d6bded446eec90829bd29c46",
+    "mtime": 1797333869.2338064,
+    "seen": 1797333903.806188,
+    "ast_hash": "e5ca02bea3499a0f16b5d10527eb8158",
     "semantic_hash": ""
   },
   "tools/data/category-tree.json": {

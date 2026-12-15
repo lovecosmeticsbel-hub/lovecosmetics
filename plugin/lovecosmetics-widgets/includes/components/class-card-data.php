@@ -147,9 +147,7 @@ final class Card_Data {
 		}
 		$max = 0;
 		foreach ( $pairs as [ $regular, $price ] ) {
-			if ( $regular > 0 && $price < $regular ) {
-				$max = max( $max, (int) round( ( 1 - $price / $regular ) * 100 ) );
-			}
+			$max = max( $max, Sale::percent( $regular, $price ) );
 		}
 		return $max;
 	}

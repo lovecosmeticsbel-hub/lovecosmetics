@@ -153,7 +153,7 @@ tools/wp.sh eval-file /tools/import/blog-posts.php --user=admin                 
 
 ```bash
 tools/wp.sh eval-file /tools/tests/checkout.php      # доставка по сумме, «Белпочта → только ЕРИП», разметка чекаута, AJAX-фрагменты
-tools/wp.sh eval-file /tools/tests/cart.php                  # цены по акции в корзине: строка, «Ваш заказ», выгода, итог как на оформлении (без --user)
+tools/wp.sh eval-file /tools/tests/cart.php                  # цены по акции: корзина, боковая корзина, оформление, карточка — одни цифры (без --user)
 tools/wp.sh eval-file /tools/tests/site-parts.php    # шапка и подвал: где выводятся, где нет, очистка селекторов; подписка из футера
 tools/wp.sh eval-file /tools/tests/content-widgets.php       # «О нас», доставка, FAQ (JSON-LD), сертификаты, экранирование
 tools/wp.sh eval-file /tools/tests/contacts-404-search.php   # форма контактов, карта, страница 404, поиск по каталогу (?q=)
