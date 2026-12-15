@@ -15,7 +15,9 @@
     },
     {
       "widget": "lc-checkout",
-      "settings": {}
+      "settings": {
+        "payment_step": "hide"
+      }
     }
   ]
 }

@@ -9,6 +9,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Payment step hidden: the buyer cannot pick, so the "pay after the manager's call" method is the one posted.
+if ( \LoveCosmetics\Widgets\Checkout\Context::payment_hidden() && ! empty( $available_gateways ) ) {
+	\LoveCosmetics\Widgets\Checkout\Manager_Gateway::preselect( $available_gateways );
+}
+
 if ( ! wp_doing_ajax() ) {
 	do_action( 'woocommerce_review_order_before_payment' );
 }

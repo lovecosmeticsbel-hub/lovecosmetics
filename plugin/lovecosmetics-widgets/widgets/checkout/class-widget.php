@@ -34,6 +34,7 @@ class Checkout extends Widget_Base {
 		'phone_note'    => array( 'Подсказка под телефоном', Phone_Field::DEFAULT_NOTE ),
 		'button_text'   => array( 'Кнопка', 'Подтвердить заказ' ),
 		'secure_text'   => array( 'Под кнопкой (пусто — скрыть)', 'Защищённое соединение' ),
+		'pay_later'     => array( 'Под кнопкой, когда шаг «Оплата» скрыт', 'Менеджер свяжется с вами, подтвердит заказ и подскажет, как оплатить.' ),
 		'empty_title'   => array( 'Пустая корзина: заголовок', 'Корзина пуста' ),
 		'empty_text'    => array( 'Пустая корзина: текст', 'Добавьте товары, чтобы оформить заказ.' ),
 		'empty_btn'     => array( 'Пустая корзина: кнопка', 'В каталог' ),
@@ -72,6 +73,7 @@ class Checkout extends Widget_Base {
 		foreach ( self::TEXTS as $key => [ $label, $default ] ) {
 			$this->add_control( $key, array( 'label' => esc_html( $label ), 'type' => Controls_Manager::TEXT, 'default' => $default, 'label_block' => true ) );
 		}
+		$this->add_control( 'payment_step', array( 'label' => esc_html__( 'Шаг «Оплата»', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Скрыт — покупатель не выбирает оплату: заказ уходит с первым доступным способом (например, «LC: оплата после звонка менеджера»), а под кнопкой выводится подсказка.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SELECT, 'default' => 'show', 'options' => array( 'show' => esc_html__( 'Показывать', 'lovecosmetics-widgets' ), 'hide' => esc_html__( 'Скрыть', 'lovecosmetics-widgets' ) ) ) );
 		$this->add_control( 'hide_fields', array( 'label' => esc_html__( 'Скрыть необязательные поля', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SELECT2, 'multiple' => true, 'options' => array_map( 'esc_html', self::OPTIONAL_FIELDS ), 'default' => array_keys( self::OPTIONAL_FIELDS ), 'label_block' => true ) );
 		$this->end_controls_section();
 
@@ -107,7 +109,7 @@ class Checkout extends Widget_Base {
 
 		add_filter( 'woocommerce_is_checkout', '__return_true' );
 		add_filter( 'woocommerce_checkout_fields', $fields, 99 );
-		Context::begin( array_intersect_key( $s, self::TEXTS ) );
+		Context::begin( array_intersect_key( $s, self::TEXTS + array( 'payment_step' => true ) ) );
 
 		echo '<div class="lc lc-co" data-lc-checkout>';
 		echo do_shortcode( '[woocommerce_checkout]' ); // phpcs:ignore WordPress.Security.EscapeOutput -- WooCommerce output.

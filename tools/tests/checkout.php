@@ -155,6 +155,30 @@ if ( class_exists( $context ) ) {
 	$check( 'LC request + Белпочта: only ЕРИП radio', 1 === substr_count( $payment, 'name="payment_method"' ) && str_contains( $payment, 'value="bacs"' ) );
 	$check( 'LC request + Белпочта: notice under the methods', str_contains( $payment, 'lc-pay-notice' ) );
 
+	WP_CLI::log( 'Payment step hidden (pay after the manager\'s call)' );
+	unset( $_POST['post_data'] );
+	WC()->session->set( 'chosen_shipping_methods', array( 'lc_tiered:' . $europost ) );
+	WC()->session->set( 'chosen_payment_method', 'bacs' );
+	$context::begin( array( 'payment_step' => 'hide', 'pay_later' => 'Менеджер свяжется с вами.' ) );
+	$hidden = do_shortcode( '[woocommerce_checkout]' );
+	$context::end();
+	$check( 'payment block stays in the form, out of sight', str_contains( $hidden, '<div class="lc-co__pay" hidden>' ) && str_contains( $hidden, 'class="woocommerce-checkout-payment' ) );
+	$check( 'no «Оплата» step heading: two numbered steps', 2 === substr_count( $hidden, 'class="lc-co__step"' ) );
+	$check( 'form tells checkout AJAX the step is hidden', str_contains( $hidden, 'name="lc_pay_hidden"' ) );
+	$check( 'manager method is the chosen one', (bool) preg_match( '~value="lc_manager"[^>]*checked~', $hidden ) );
+	$check( 'hint under the order button', str_contains( $hidden, '<p class="lc-co__paylater">Менеджер свяжется с вами.</p>' ) );
+	$_POST['post_data'] = 'billing_country=BY&lc_checkout=1&lc_pay_hidden=1';
+	WC()->session->set( 'chosen_payment_method', 'bacs' );
+	ob_start();
+	woocommerce_checkout_payment();
+	$payment = ob_get_clean();
+	$check( 'AJAX refresh keeps the manager method chosen', (bool) preg_match( '~value="lc_manager"[^>]*checked~', $payment ) );
+	$_POST['post_data'] = 'billing_country=BY&lc_checkout=1';
+	$context::begin( array() );
+	$shown = do_shortcode( '[woocommerce_checkout]' );
+	$context::end();
+	$check( 'step shown by default', str_contains( $shown, 'class="lc-co__card lc-co__pay"' ) && ! str_contains( $shown, 'lc_pay_hidden' ) );
+
 	$_POST['post_data'] = 'billing_country=BY';
 	$fragments          = apply_filters( 'woocommerce_update_order_review_fragments', array() );
 	$check( 'plain request: no LC fragment', ! isset( $fragments['.lc-co-ship'] ) );
@@ -227,6 +251,29 @@ $check( '«Заказ принят» says we will call the number', str_contains
 $order->set_status( 'failed' );
 $check( 'failed order: no call-back promise', 'Спасибо.' === apply_filters( 'woocommerce_thankyou_order_received_text', 'Спасибо.', $order ) );
 $order->delete( true );
+
+WP_CLI::log( 'Manager payment method and countries' );
+$gateways = WC()->payment_gateways()->payment_gateways();
+$manager  = $gateways['lc_manager'] ?? null;
+$check( 'manager payment method registered and on', $manager && 'yes' === $manager->enabled );
+$mails = array();
+$catch = static function ( $short, $atts ) use ( &$mails ) {
+	$mails[] = (string) $atts['subject'];
+	return true; // Nothing leaves the machine.
+};
+add_filter( 'pre_wp_mail', $catch, 10, 2 );
+$order = wc_create_order();
+$order->set_billing_email( 'buyer@example.test' );
+$order->set_billing_phone( '+375 33 304-10-05' );
+$order->save();
+$result = $manager ? $manager->process_payment( $order->get_id() ) : array();
+$order  = wc_get_order( $order->get_id() );
+remove_filter( 'pre_wp_mail', $catch, 10 );
+$check( 'order placed without paying waits on hold', 'success' === ( $result['result'] ?? '' ) && $order->has_status( 'on-hold' ) );
+$check( 'the shop gets the «new order» letter', (bool) array_filter( $mails, static fn( $m ) => str_contains( $m, (string) $order->get_order_number() ) ), implode( ' | ', $mails ) );
+$order->delete( true );
+$check( 'selling to Belarus, CIS and neighbours only', 'specific' === get_option( 'woocommerce_allowed_countries' ) && array( 'BY', 'RU', 'UA', 'PL', 'LT', 'LV', 'KZ', 'AM', 'AZ', 'KG', 'MD', 'TJ', 'UZ' ) === array_values( (array) get_option( 'woocommerce_specific_allowed_countries' ) ) );
+$check( 'Belarus is the default country', 'BY' === WC()->countries->get_base_country() && 'base' === get_option( 'woocommerce_default_customer_address' ) );
 
 WP_CLI::log( 'Checkout page' );
 $checkout_page = wc_get_page_id( 'checkout' );

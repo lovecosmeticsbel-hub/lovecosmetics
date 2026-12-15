@@ -96,6 +96,7 @@ final class Plugin {
 		Wishlist\Wishlist::register_hooks();
 		Account\Page_Flag::register_hooks();
 		add_filter( 'woocommerce_shipping_methods', array( $this, 'register_shipping_methods' ) );
+		add_filter( 'woocommerce_payment_gateways', array( $this, 'register_payment_gateways' ) );
 
 		add_action( 'elementor/elements/categories_registered', array( $this, 'register_category' ) );
 		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ) );
@@ -128,6 +129,11 @@ final class Plugin {
 	public function register_shipping_methods( array $methods ): array {
 		$methods[ Shipping\Tiered_Method::ID ] = Shipping\Tiered_Method::class;
 		return $methods;
+	}
+
+	public function register_payment_gateways( array $gateways ): array {
+		$gateways[] = Checkout\Manager_Gateway::class;
+		return $gateways;
 	}
 
 	public function register_controls( \Elementor\Controls_Manager $manager ): void {

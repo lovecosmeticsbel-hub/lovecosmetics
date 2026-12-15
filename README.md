@@ -76,6 +76,7 @@ tools/wp.sh eval-file /tools/import/import.php      # импорт в локал
 tools/wp.sh eval-file /tools/import/design-media.php --user=admin   # картинки макета в медиатеку (только локально)
 tools/wp.sh eval-file /tools/import/gift-cards.php --user=admin     # подарочные сертификаты 50/100/200 Br как товары (после design-media)
 tools/wp.sh eval-file /tools/import/category-tree.php --user=admin  # дерево категорий из tools/data/category-tree.json: названия, порядок, новые и слитые категории
+tools/wp.sh eval-file /tools/deploy/checkout-settings.php --user=admin # страны СНГ и соседи РБ, Беларусь по умолчанию, «оплата после звонка менеджера» первой, Белпочта в зоны доставки
 tools/wp.sh lcw page build /pages/home.json --user=admin --overwrite
 tools/wp.sh option update show_on_front page && tools/wp.sh option update page_on_front <id главной>   # главная по адресу / (Настройки → Чтение); логотип ведёт на /
 tools/wp.sh lcw page build /pages/catalog.json --user=admin --overwrite   # черновик каталога

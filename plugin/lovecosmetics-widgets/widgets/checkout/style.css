@@ -120,6 +120,7 @@
 .lc-co .woocommerce-privacy-policy-text a,.lc-co .woocommerce-terms-and-conditions-link{color:var(--lc-co-accent);text-decoration:underline}
 .lc-co .woocommerce #place_order{display:flex;width:100%;float:none;margin:0;padding:16px 24px;border:0;border-radius:var(--lc-radius-sm);background:var(--lc-btn-bg);color:var(--lc-btn-text);font-family:var(--lc-font-button);font-size:var(--lc-btn-fs);font-weight:var(--lc-fw-button,500);line-height:1.2;cursor:pointer;transition:background-color .25s,box-shadow .25s}
 .lc-co .woocommerce #place_order:hover{background:var(--lc-btn-hover-bg);color:var(--lc-btn-hover-text);box-shadow:var(--lc-shadow-2)}
+.lc-co .lc-co__paylater{margin:14px 0 0;font-size:13px;line-height:1.5;text-align:center;color:var(--lc-color-text-muted)}
 .lc-co .lc-co__secure{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font-size:12px;color:var(--lc-color-text-muted)}
 .lc-co .lc-co__secure .lc-ico{width:14px;height:14px}
 .lc-co .blockUI.blockOverlay{background:var(--lc-co-surface)!important;border-radius:inherit}

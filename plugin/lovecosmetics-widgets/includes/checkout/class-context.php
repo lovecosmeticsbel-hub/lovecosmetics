@@ -14,6 +14,9 @@ final class Context {
 
 	public const FIELD = 'lc_checkout';
 
+	/** Posted by the form when the payment step is hidden, so checkout AJAX knows it too. */
+	public const PAY_HIDDEN = 'lc_pay_hidden';
+
 	private static bool $rendering = false;
 
 	/** @var array<string,string> Texts of the widget (step titles etc.); empty on AJAX requests. */
@@ -39,16 +42,26 @@ final class Context {
 		return '' !== $value ? $value : $fallback;
 	}
 
+	/** The widget hides the payment step (the buyer does not pick a method). */
+	public static function payment_hidden(): bool {
+		return self::$rendering ? 'hide' === ( self::$texts['payment_step'] ?? '' ) : self::posted( self::PAY_HIDDEN );
+	}
+
 	private static function from_request(): bool {
+		return self::posted( self::FIELD );
+	}
+
+	/** A flag of the LC checkout form: in the order POST or in the "post_data" of checkout AJAX. */
+	private static function posted( string $key ): bool {
 		// phpcs:disable WordPress.Security.NonceVerification -- read-only flag; WooCommerce verifies its own requests.
-		if ( ! empty( $_POST[ self::FIELD ] ) ) {
+		if ( ! empty( $_POST[ $key ] ) ) {
 			return true;
 		}
 		if ( empty( $_POST['post_data'] ) || ! is_string( $_POST['post_data'] ) ) {
 			return false;
 		}
-		parse_str( wp_unslash( $_POST['post_data'] ), $data ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- only one key is read.
+		parse_str( wp_unslash( $_POST['post_data'] ), $data ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- only flags are read.
 		// phpcs:enable
-		return ! empty( $data[ self::FIELD ] );
+		return ! empty( $data[ $key ] );
 	}
 }

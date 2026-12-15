@@ -1,7 +1,7 @@
 <?php
 /**
  * LC checkout layout (used only inside the LC checkout widget): steps "contacts", "delivery",
- * "payment" on the left, the order summary with the place-order button on the right.
+ * "payment" (can be hidden: the method is then preselected) on the left, the order summary with the place-order button on the right.
  * The same form, field names, hooks and nonces as WooCommerce's checkout/form-checkout.php.
  *
  * @var WC_Checkout $checkout
@@ -22,7 +22,8 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
 	return;
 }
 
-$lc_fields = Field_Groups::split( $checkout->get_checkout_fields( 'billing' ) );
+$lc_pay_hidden = Context::payment_hidden();
+$lc_fields     = Field_Groups::split( $checkout->get_checkout_fields( 'billing' ) );
 $lc_step   = 0;
 $lc_head   = static function ( string $title ) use ( &$lc_step ): void {
 	++$lc_step;
@@ -31,6 +32,9 @@ $lc_head   = static function ( string $title ) use ( &$lc_step ): void {
 ?>
 <form name="checkout" method="post" class="checkout woocommerce-checkout lc-co__form" action="<?php echo esc_url( wc_get_checkout_url() ); ?>" enctype="multipart/form-data" aria-label="<?php echo esc_attr__( 'Checkout', 'woocommerce' ); ?>">
 	<input type="hidden" name="<?php echo esc_attr( Context::FIELD ); ?>" value="1">
+	<?php if ( $lc_pay_hidden ) : ?>
+		<input type="hidden" name="<?php echo esc_attr( Context::PAY_HIDDEN ); ?>" value="1">
+	<?php endif; ?>
 	<div class="lc-co__main">
 		<?php if ( $checkout->get_checkout_fields() ) : ?>
 			<?php do_action( 'woocommerce_checkout_before_customer_details' ); ?>
@@ -75,10 +79,15 @@ $lc_head   = static function ( string $title ) use ( &$lc_step ): void {
 			<?php do_action( 'woocommerce_checkout_after_customer_details' ); ?>
 		<?php endif; ?>
 
-		<section class="lc-co__card lc-co__pay">
-			<?php $lc_head( Context::text( 'step_payment', __( 'Оплата', 'lovecosmetics-widgets' ) ) ); ?>
-			<?php woocommerce_checkout_payment(); ?>
-		</section>
+		<?php if ( $lc_pay_hidden ) : ?>
+			<?php // Kept in the form, out of sight: WooCommerce still posts the one preselected method. ?>
+			<div class="lc-co__pay" hidden><?php woocommerce_checkout_payment(); ?></div>
+		<?php else : ?>
+			<section class="lc-co__card lc-co__pay">
+				<?php $lc_head( Context::text( 'step_payment', __( 'Оплата', 'lovecosmetics-widgets' ) ) ); ?>
+				<?php woocommerce_checkout_payment(); ?>
+			</section>
+		<?php endif; ?>
 	</div>
 
 	<aside class="lc-co__aside">
@@ -109,6 +118,9 @@ $lc_head   = static function ( string $title ) use ( &$lc_step ): void {
 			<?php wp_nonce_field( 'woocommerce-process_checkout', 'woocommerce-process-checkout-nonce' ); ?>
 		</div>
 		<?php
+		if ( $lc_pay_hidden ) {
+			echo '<p class="lc-co__paylater">' . esc_html( Context::text( 'pay_later', '' ) ) . '</p>';
+		}
 		$lc_secure = Context::text( 'secure_text', '' );
 		if ( '' !== $lc_secure ) {
 			echo '<p class="lc-co__secure">' . Icons::svg( 'lock' ) . esc_html( $lc_secure ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput -- static svg.
