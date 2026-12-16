@@ -1,9 +1,10 @@
 <?php
 /**
- * LC Личный кабинет — WooCommerce's own My account ([woocommerce_my_account]: login,
- * registration, lost password, dashboard, orders, addresses, account details) in the store's
- * look. WooCommerce templates are not replaced: the LC parts come through hooks attached only
- * while this widget renders (see Account\Hooks), the rest is CSS.
+ * LC Личный кабинет. A guest sees the code login (e-mail → 6-digit code → signed in, the account
+ * is created on the first login; see includes/passwordless). A buyer sees WooCommerce's own
+ * My account ([woocommerce_my_account]: dashboard, orders, addresses, profile) in the store's
+ * look: the LC parts come through hooks attached only while this widget renders
+ * (see Account\Hooks), the profile form is Account\Profile_Form, the rest is CSS.
  */
 
 namespace LoveCosmetics\Widgets\Widgets_Lib;
@@ -13,6 +14,8 @@ use Elementor\Group_Control_Typography;
 use LoveCosmetics\Widgets\Widget_Base;
 use LoveCosmetics\Widgets\Account\Context;
 use LoveCosmetics\Widgets\Account\Hooks;
+use LoveCosmetics\Widgets\Passwordless\Auth_Controller;
+use LoveCosmetics\Widgets\Passwordless\Code_Store;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,11 +24,32 @@ class Account extends Widget_Base {
 	/** Media key of the default login picture (imported design images). */
 	private const DEFAULT_ART = 'l-sheetmask';
 
-	/** Guest screen texts: control => [label, default]. */
+	/** Guest screen texts: control => [label, default]. {email} — the address the code went to. */
 	private const GUEST_TEXTS = array(
 		'welcome_title' => array( 'Заголовок формы', 'Добро пожаловать' ),
-		'tab_login'     => array( 'Вкладка «Вход»', 'Вход' ),
-		'tab_register'  => array( 'Вкладка «Регистрация»', 'Регистрация' ),
+		'otp_intro'     => array( 'Текст над полем почты', 'Введите почту — пришлём код для входа. Если вы у нас впервые, кабинет появится сам.' ),
+		'otp_email'     => array( 'Подпись поля почты', 'Электронная почта' ),
+		'otp_send'      => array( 'Кнопка «Получить код»', 'Получить код' ),
+		'otp_sent'      => array( 'Текст после отправки ({email} — адрес)', 'Отправили код на {email}. Письма нет? Загляните в «Спам».' ),
+		'otp_code'      => array( 'Подпись поля кода', 'Код из письма' ),
+		'otp_submit'    => array( 'Кнопка «Войти»', 'Войти' ),
+		'otp_resend'    => array( 'Ссылка «Отправить ещё раз»', 'Отправить код ещё раз' ),
+		'otp_change'    => array( 'Ссылка «Другая почта»', 'Указать другую почту' ),
+	);
+
+	/** Messages of the code form: data attribute => text. {s} — seconds. */
+	private const OTP_MESSAGES = array(
+		'email'     => 'Проверьте адрес почты, например anna@mail.ru.',
+		'code'      => 'Введите 6 цифр из письма.',
+		'wrong'     => 'Код не подходит. Проверьте цифры и попробуйте ещё раз.',
+		'expired'   => 'Код устарел или введён неверно слишком много раз. Запросите новый.',
+		'wait'      => 'Новый код можно запросить через {s} с.',
+		'rate'      => 'Слишком много попыток. Попробуйте через час.',
+		'busy'      => 'Сейчас не получается отправить код. Попробуйте через несколько минут.',
+		'fail'      => 'Что-то пошло не так. Обновите страницу и попробуйте ещё раз.',
+		'sending'   => 'Отправляем…',
+		'checking'  => 'Проверяем…',
+		'resend_in' => 'Отправить ещё раз через {s} с',
 	);
 
 	/** Menu labels: control => [label, default]. Empty — WooCommerce's label. */
@@ -61,7 +85,7 @@ class Account extends Widget_Base {
 	}
 
 	public function get_keywords() {
-		return array_merge( parent::get_keywords(), array( 'аккаунт', 'кабинет', 'вход', 'регистрация', 'account', 'login', 'woocommerce' ) );
+		return array_merge( parent::get_keywords(), array( 'аккаунт', 'кабинет', 'вход', 'код', 'account', 'login', 'woocommerce' ) );
 	}
 
 	protected function register_controls() {
@@ -86,7 +110,7 @@ class Account extends Widget_Base {
 			'note',
 			array(
 				'type'            => Controls_Manager::RAW_HTML,
-				'raw'             => esc_html__( 'Формы, проверка, регистрация и восстановление пароля — стандартные WooCommerce. Вкладка «Регистрация» появляется, если регистрация включена в WooCommerce → Настройки → Учётные записи.', 'lovecosmetics-widgets' ),
+				'raw'             => esc_html__( 'Вход без пароля: покупатель вводит почту, получает код из 6 цифр и входит. Кабинет создаётся при первом входе. Сотрудники входят как раньше, через /wp-admin. Текст письма с кодом — WooCommerce → Настройки → Email → «Код для входа».', 'lovecosmetics-widgets' ),
 				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
 			)
 		);
@@ -137,8 +161,12 @@ class Account extends Widget_Base {
 		if ( ! function_exists( 'WC' ) ) {
 			return;
 		}
-		$s     = $this->get_settings_for_display();
-		$texts = array_intersect_key( $s, self::GUEST_TEXTS + self::MENU_TEXTS + self::DASH_TEXTS + array_flip( array( 'hide_downloads', 'wishlist_link', 'show_stats', 'recent_count' ) ) );
+		$s = $this->get_settings_for_display();
+		if ( ! is_user_logged_in() ) {
+			$this->render_guest( $s );
+			return;
+		}
+		$texts = array_intersect_key( $s, self::MENU_TEXTS + self::DASH_TEXTS + array_flip( array( 'hide_downloads', 'wishlist_link', 'show_stats', 'recent_count' ) ) );
 
 		Context::begin( $texts, $this->page_url() );
 		Hooks::attach();
@@ -146,24 +174,65 @@ class Account extends Widget_Base {
 		Hooks::detach();
 		Context::end();
 
-		if ( is_user_logged_in() ) {
-			echo '<div class="lc lc-acc lc-acc--user">' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- WooCommerce output.
-			return;
-		}
-		$this->render_guest( $s, $html );
+		echo '<div class="lc lc-acc lc-acc--user">' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- WooCommerce output.
 	}
 
-	/** Login / registration / lost password: picture on the left, WooCommerce forms in a card. */
-	private function render_guest( array $s, string $html ): void {
-		$tabs = 'yes' === get_option( 'woocommerce_enable_myaccount_registration' );
+	/** Code login: picture on the left, the two-step form (e-mail, then code) in a card. */
+	private function render_guest( array $s ): void {
 		printf(
-			'<div class="lc lc-acc lc-acc--guest"><div class="lc-acc__auth"><div class="lc-acc__art">%1$s<p class="lc-acc__big">%2$s</p></div><div class="lc-acc__card"%3$s><h1 class="lc-h2 lc-acc__title">%4$s</h1>%5$s</div></div></div>',
+			'<div class="lc lc-acc lc-acc--guest"><div class="lc-acc__auth"><div class="lc-acc__art">%1$s<p class="lc-acc__big">%2$s</p></div><div class="lc-acc__card"><h1 class="lc-h2 lc-acc__title">%3$s</h1>%4$s</div></div></div>',
 			$this->art_image( $s ), // phpcs:ignore WordPress.Security.EscapeOutput -- core attachment markup.
 			nl2br( esc_html( (string) $s['art_text'] ) ), // phpcs:ignore WordPress.Security.EscapeOutput -- escaped.
-			$tabs ? sprintf( ' data-lc-auth-tabs data-login="%1$s" data-register="%2$s"', esc_attr( $s['tab_login'] ), esc_attr( $s['tab_register'] ) ) : '',
-			esc_html( $s['welcome_title'] ),
-			$html // phpcs:ignore WordPress.Security.EscapeOutput -- WooCommerce output.
+			esc_html( $this->guest_text( $s, 'welcome_title' ) ),
+			$this->otp_form( $s ) // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		);
+	}
+
+	private function otp_form( array $s ): string {
+		$id   = 'lc-otp-' . $this->get_id();
+		$sent = esc_html( $this->guest_text( $s, 'otp_sent' ) );
+		$sent = str_replace( '{email}', '<b data-lc-otp-to></b>', $sent );
+
+		return sprintf(
+			'<form class="lc-acc__otp" id="%1$s" method="post" novalidate data-lc-otp data-nonce="%2$s" data-code-url="%3$s" data-verify-url="%4$s" data-redirect="%5$s" data-messages="%6$s">'
+				. '<div class="lc-acc__step" data-step="email">'
+					. '<p class="lc-acc__lead">%7$s</p>'
+					. '<p class="form-row"><label for="%1$s-email">%8$s</label><input class="input-text" type="email" name="email" id="%1$s-email" autocomplete="email" inputmode="email" required aria-describedby="%1$s-email-err"><span class="lc-acc__err" id="%1$s-email-err" hidden></span></p>'
+					. '<div class="lc-acc__hp" aria-hidden="true"><label for="%1$s-website">Website</label><input id="%1$s-website" type="text" name="website" tabindex="-1" autocomplete="off" value=""></div>'
+					. '<button type="submit" class="button">%9$s</button>'
+				. '</div>'
+				. '<div class="lc-acc__step" data-step="code" hidden>'
+					. '<p class="lc-acc__lead">%10$s</p>'
+					. '<p class="form-row"><label for="%1$s-code">%11$s</label><input class="input-text lc-acc__code" type="text" name="code" id="%1$s-code" inputmode="numeric" autocomplete="one-time-code" maxlength="%14$d" pattern="[0-9]*" aria-describedby="%1$s-code-err"><span class="lc-acc__err" id="%1$s-code-err" hidden></span></p>'
+					. '<button type="submit" class="button">%12$s</button>'
+					. '<p class="lc-acc__links"><button type="button" class="lc-acc__link" data-lc-otp-resend>%13$s</button><button type="button" class="lc-acc__link" data-lc-otp-change>%15$s</button></p>'
+				. '</div>'
+				. '<div class="lc-acc__status" role="status" aria-live="polite"></div>'
+				. '<noscript><p class="lc-acc__lead">%16$s</p></noscript>'
+			. '</form>',
+			esc_attr( $id ),
+			esc_attr( wp_create_nonce( 'wp_rest' ) ),
+			esc_url( Auth_Controller::url( Auth_Controller::ROUTE_CODE ) ),
+			esc_url( Auth_Controller::url( Auth_Controller::ROUTE_VERIFY ) ),
+			esc_url( $this->page_url() ),
+			esc_attr( (string) wp_json_encode( self::OTP_MESSAGES ) ),
+			esc_html( $this->guest_text( $s, 'otp_intro' ) ),
+			esc_html( $this->guest_text( $s, 'otp_email' ) ),
+			esc_html( $this->guest_text( $s, 'otp_send' ) ),
+			$sent,
+			esc_html( $this->guest_text( $s, 'otp_code' ) ),
+			esc_html( $this->guest_text( $s, 'otp_submit' ) ),
+			esc_html( $this->guest_text( $s, 'otp_resend' ) ),
+			Code_Store::LENGTH,
+			esc_html( $this->guest_text( $s, 'otp_change' ) ),
+			esc_html__( 'Чтобы войти, включите JavaScript в браузере.', 'lovecosmetics-widgets' )
+		);
+	}
+
+	/** A guest text, or its default when the field was left empty (or the page predates the control). */
+	private function guest_text( array $s, string $key ): string {
+		$value = trim( (string) ( $s[ $key ] ?? '' ) );
+		return '' !== $value ? $value : self::GUEST_TEXTS[ $key ][1];
 	}
 
 	private function art_image( array $s ): string {

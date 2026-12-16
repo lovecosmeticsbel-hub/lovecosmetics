@@ -87,6 +87,7 @@ final class Plugin {
 		Checkout\Templates::register_hooks();
 		Checkout\Phone_Field::register_hooks();
 		Checkout\Callback_Note::register_hooks();
+		Checkout\Profile_Fill::register_hooks();
 		Emails\Emails::register_hooks();
 		Site_Parts\Output::register_hooks();
 		Site_Parts\Settings_Page::register_hooks();
@@ -101,6 +102,8 @@ final class Plugin {
 		Not_Found\Settings_Page::register_hooks();
 		Wishlist\Wishlist::register_hooks();
 		Account\Page_Flag::register_hooks();
+		Account\Profile_Form::register_hooks();
+		Passwordless\Passwordless::register_hooks();
 		Seo\Robots::register_hooks();
 		Seo\Canonical::register_hooks();
 		Seo\Sitemap::register_hooks();

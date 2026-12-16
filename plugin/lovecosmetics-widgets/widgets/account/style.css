@@ -143,22 +143,24 @@
 .lc.lc-acc .lc-acc__big{position:absolute;left:36px;right:36px;bottom:30px;font-family:var(--lc-font-heading);font-weight:300;font-size:clamp(44px,5vw,72px);line-height:1;letter-spacing:-.05em;color:#fff}
 .lc.lc-acc .lc-acc__card{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:48px;border-radius:var(--lc-radius-lg);background:var(--lc-acc-surface)}
 .lc.lc-acc .lc-acc__title{margin-bottom:24px}
-.lc.lc-acc .lc-acc__card > .woocommerce{max-width:420px}
-.lc.lc-acc .lc-acc__card :is(form.login,form.register,form.lost_reset_password){display:grid;gap:16px;margin:0;padding:0;border:0;border-radius:0}
-.lc.lc-acc .lc-acc__card :is(form.login,form.register) > p:not(.form-row){margin:0;font-size:14px;color:var(--lc-color-text-muted)}
-.lc.lc-acc .lc-acc__card form.login .form-row:has(.woocommerce-form-login__rememberme){gap:16px}
-.lc.lc-acc .lc-acc__card :is(.woocommerce-form-login__submit,.woocommerce-form-register__submit,form.lost_reset_password button[type=submit]){width:100%}
-.lc.lc-acc .lc-acc__card form.lost_reset_password > p:first-child{margin:0;font-size:14px;color:var(--lc-color-text-muted)}
-.lc.lc-acc .lost_password{margin:0;font-size:14px}
-.lc.lc-acc .lost_password a{color:var(--lc-acc-accent);text-decoration:none;border-bottom:1px solid transparent}
-.lc.lc-acc .lost_password a:hover{border-color:currentColor}
-.lc.lc-acc #customer_login:not(.lc-acc__tabbed){display:grid;gap:32px}
-.lc.lc-acc #customer_login h2{margin:0 0 16px;font-family:var(--lc-font-heading);font-weight:400;font-size:20px;letter-spacing:-.03em;color:var(--lc-color-heading)}
-.lc.lc-acc .lc-acc__tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px;border-bottom:1px solid var(--lc-color-border)}
-.lc.lc-acc .lc-acc__tabs [role=tab]{margin:0 22px -1px 0;padding:12px 4px;border-bottom:2px solid transparent;font-size:15px;font-weight:500;color:var(--lc-color-text-muted);transition:color .25s,border-color .25s}
-.lc.lc-acc .lc-acc__tabs [role=tab]:hover{color:var(--lc-color-primary)}
-.lc.lc-acc .lc-acc__tabs [role=tab][aria-selected="true"]{color:var(--lc-color-heading);border-color:var(--lc-acc-accent)}
-.lc.lc-acc .lc-acc__tabs [role=tab]:focus-visible{box-shadow:var(--lc-focus-ring);border-radius:var(--lc-radius-sm)}
+.lc.lc-acc .lc-acc__otp{display:grid;gap:16px;max-width:420px;margin:0}
+.lc.lc-acc .lc-acc__step{display:grid;gap:16px}
+.lc.lc-acc .lc-acc__step[hidden]{display:none}
+.lc.lc-acc .lc-acc__lead{margin:0;font-size:14px;line-height:1.6;color:var(--lc-color-text-muted)}
+.lc.lc-acc .lc-acc__lead b{font-weight:600;color:var(--lc-color-heading);overflow-wrap:anywhere}
+.lc.lc-acc .lc-acc__step .button{width:100%}
+.lc.lc-acc input.lc-acc__code{font-size:24px;font-weight:600;letter-spacing:.4em;text-align:center;font-variant-numeric:tabular-nums}
+.lc.lc-acc .lc-acc__err{font-size:13px;line-height:1.4;color:var(--lc-color-error)}
+.lc.lc-acc input[aria-invalid="true"]{border-color:var(--lc-color-error)}
+.lc.lc-acc .lc-acc__links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin:0}
+.lc.lc-acc .lc-acc__link{margin:0;padding:0;border:0;border-bottom:1px solid transparent;background:none;font:inherit;font-size:14px;color:var(--lc-acc-accent);cursor:pointer;transition:color .25s,border-color .25s}
+.lc.lc-acc .lc-acc__link:hover{border-color:currentColor}
+.lc.lc-acc .lc-acc__link:disabled{color:var(--lc-color-text-muted);border-color:transparent;cursor:default}
+.lc.lc-acc .lc-acc__link:focus-visible{outline:none;box-shadow:var(--lc-focus-ring);border-radius:2px}
+.lc.lc-acc .lc-acc__status:empty{display:none}
+.lc.lc-acc .lc-acc__status .lc-notice{margin:0}
+.lc.lc-acc .lc-acc__hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lc.lc-acc input[readonly]{background:var(--lc-acc-hover);color:var(--lc-color-text-muted);cursor:default}
 
 @media (max-width:1024px){
 	.lc.lc-acc--user > .woocommerce{grid-template-columns:1fr;gap:20px}

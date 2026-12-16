@@ -248,7 +248,8 @@ $check( 'variation item listed', str_contains( $admin_txt, wp_strip_all_tags( $v
 WP_CLI::log( 'Account emails' );
 if ( isset( $letters['WC_Email_Customer_New_Account'] ) ) {
 	$lc_txt = $strip( (string) $letters['WC_Email_Customer_New_Account']['message'] );
-	$check( 'new account: greeting, login, account button', str_contains( $lc_txt, 'Здравствуйте, Анна!' ) && str_contains( $lc_txt, 'Логин:' ) && str_contains( $lc_txt, 'Личный кабинет' ) );
+	$check( 'new account: greeting, code login, account button', str_contains( $lc_txt, 'Здравствуйте, Анна!' ) && str_contains( $lc_txt, 'Пароль не нужен' ) && str_contains( $lc_txt, 'Личный кабинет' ) );
+	$check( 'new account: no set-password link', ! str_contains( $lc_txt, 'Задать пароль' ) );
 	$lc_txt = (string) $letters['WC_Email_Customer_Reset_Password']['message'];
 	$check( 'reset password: WooCommerce link kept', str_contains( $lc_txt, 'key=testkey123' ) && str_contains( $lc_txt, 'lost-password' ) );
 }
