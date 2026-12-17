@@ -8,6 +8,8 @@
 
 .lc .lc-hdr__ann{margin:0;width:100%;background:var(--lc-color-accent);color:var(--lc-color-heading);font-size:12px;text-align:center;padding:9px 16px}
 .lc .lc-hdr__ann a:hover{text-decoration:underline}
+.lc .lc-ship-note:not(:empty)~.lc-hdr__ann-text{display:none}
+@media (max-width:480px){.lc .lc-ship-note:not(:empty)~.lc-hdr__ann-tail{display:none}}
 .lc .lc-hdr__in{width:100%;max-width:var(--lc-hdr-max);margin:0 auto;padding-left:var(--lc-hdr-pad);padding-right:var(--lc-hdr-pad);box-sizing:border-box}
 .lc .lc-hdr__bar .lc-hdr__in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;padding-top:12px;padding-bottom:12px}
 .lc .lc-hdr__bar{background:var(--lc-hdr-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}

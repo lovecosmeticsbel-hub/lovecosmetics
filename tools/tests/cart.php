@@ -177,6 +177,27 @@ $check( 'mini cart buttons kept', str_contains( $mini, 'woocommerce-mini-cart__b
 $check( 'card styles are loaded with the header and checkout', in_array( 'lcw-card', ( new LoveCosmetics\Widgets\Widgets_Lib\Header() )->get_style_depends(), true ) && in_array( 'lcw-card', ( new LoveCosmetics\Widgets\Widgets_Lib\Checkout() )->get_style_depends(), true ) );
 $check( 'product card shows the same −59%', 59 === LoveCosmetics\Widgets\Components\Card_Data::discount( $essence ) );
 
+/* ── Header: how much is left to free delivery ───────────────────── */
+WC()->cart->remove_coupon( 'lc-test-ten' );
+WC()->cart->empty_cart();
+$threshold = LoveCosmetics\Widgets\Shipping\Free_Threshold::lowest();
+$check( 'lowest free delivery sum = 100 (Минск, sample delivery)', null !== $threshold && $same( $threshold, 100 ), (string) $threshold );
+$check( 'empty cart: no note, the bar keeps its text', '' === LoveCosmetics\Widgets\Cart\Free_Shipping_Note::text() );
+WC()->cart->add_to_cart( $essence->get_id(), 1 );
+WC()->cart->calculate_totals();
+$note = $text( LoveCosmetics\Widgets\Cart\Free_Shipping_Note::text() );
+$check( '45 Br in the cart: «осталось» 55', str_starts_with( $note, 'До бесплатной доставки осталось' ) && str_contains( $note, '55' ), $note );
+$frag = apply_filters( 'woocommerce_add_to_cart_fragments', array() );
+$check( 'note is a cart fragment', isset( $frag['span.lc-ship-note'] ) && str_contains( $frag['span.lc-ship-note'], 'осталось' ) );
+$hdr_widget = \Elementor\Plugin::instance()->elements_manager->create_element_instance( array( 'id' => 'lchdr01', 'elType' => 'widget', 'widgetType' => 'lc-header', 'settings' => array() ) );
+ob_start();
+$hdr_widget->render_content();
+$hdr = (string) ob_get_clean();
+$check( 'header bar: note, own text and tail', (bool) preg_match( '~<p class="lc-hdr__ann"><span class="lc-ship-note">До бесплатной.*?</span><span class="lc-hdr__ann-text">Бесплатная доставка от 100 Br</span><span class="lc-hdr__ann-tail"> · Подарок к каждому заказу</span></p>~u', $hdr ) );
+WC()->cart->add_to_cart( $essence->get_id(), 2 );
+WC()->cart->calculate_totals();
+$check( '135 Br in the cart: «Доставка бесплатная»', 'Доставка бесплатная' === LoveCosmetics\Widgets\Cart\Free_Shipping_Note::text() );
+
 /* ── Clean up ─────────────────────────────────────────────────── */
 WC()->cart->remove_coupon( 'lc-test-ten' );
 WC()->cart->empty_cart();

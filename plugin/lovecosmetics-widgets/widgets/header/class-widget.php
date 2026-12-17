@@ -18,6 +18,7 @@ use LoveCosmetics\Widgets\Components\Category_Tree;
 use LoveCosmetics\Widgets\Components\Icons;
 use LoveCosmetics\Widgets\Components\Mega_Menu;
 use LoveCosmetics\Widgets\Components\Term_Query;
+use LoveCosmetics\Widgets\Cart\Free_Shipping_Note;
 use LoveCosmetics\Widgets\Catalog\Search_Target;
 use LoveCosmetics\Widgets\Wishlist\Wishlist;
 
@@ -59,7 +60,9 @@ class Header extends Widget_Base {
 
 	private function register_content_controls(): void {
 		$this->start_controls_section( 'section_brand', array( 'label' => esc_html__( 'Логотип и объявление', 'lovecosmetics-widgets' ) ) );
-		$this->add_control( 'ann_text', array( 'label' => esc_html__( 'Строка объявления (пусто — скрыть)', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'default' => 'Бесплатная доставка от 100 Br · Подарок к каждому заказу', 'label_block' => true ) );
+		$this->add_control( 'ann_text', array( 'label' => esc_html__( 'Строка объявления (пусто — скрыть)', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'default' => 'Бесплатная доставка от 100 Br', 'label_block' => true ) );
+		$this->add_control( 'ann_tail', array( 'label' => esc_html__( 'Объявление: окончание (после текста или остатка до бесплатной доставки)', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'default' => 'Подарок к каждому заказу', 'label_block' => true, 'condition' => array( 'ann_text!' => '' ) ) );
+		$this->add_control( 'ann_ship', array( 'label' => esc_html__( 'Показывать остаток до бесплатной доставки', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes', 'condition' => array( 'ann_text!' => '' ) ) );
 		$this->add_control( 'ann_link', array( 'label' => esc_html__( 'Ссылка объявления', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::URL, 'condition' => array( 'ann_text!' => '' ) ) );
 		$this->add_control( 'logo_source', array( 'label' => esc_html__( 'Логотип', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SELECT, 'default' => 'site', 'separator' => 'before', 'options' => array( 'site' => esc_html__( 'Логотип сайта (Внешний вид → Настроить)', 'lovecosmetics-widgets' ), 'image' => esc_html__( 'Картинка', 'lovecosmetics-widgets' ), 'mark' => esc_html__( 'Знак Lc и текст', 'lovecosmetics-widgets' ), 'text' => esc_html__( 'Только текст', 'lovecosmetics-widgets' ) ) ) );
 		$this->add_control( 'logo_image', array( 'label' => esc_html__( 'Картинка логотипа', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::MEDIA, 'condition' => array( 'logo_source' => 'image' ) ) );
@@ -185,8 +188,12 @@ class Header extends Widget_Base {
 		if ( '' === $text ) {
 			return;
 		}
-		$url = (string) ( $s['ann_link']['url'] ?? '' );
-		echo '<p class="lc-hdr__ann">' . ( '' !== $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $text ) . '</a>' : esc_html( $text ) ) . '</p>';
+		$url   = (string) ( $s['ann_link']['url'] ?? '' );
+		$tail  = trim( (string) ( $s['ann_tail'] ?? '' ) );
+		$inner = ( 'yes' === ( $s['ann_ship'] ?? '' ) ? Free_Shipping_Note::html() : '' )
+			. '<span class="lc-hdr__ann-text">' . esc_html( $text ) . '</span>'
+			. ( '' !== $tail ? '<span class="lc-hdr__ann-tail"> · ' . esc_html( $tail ) . '</span>' : '' );
+		echo '<p class="lc-hdr__ann">' . ( '' !== $url ? '<a href="' . esc_url( $url ) . '">' . $inner . '</a>' : $inner ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
 	}
 
 	/** The round «Lc» mark of the design; drawn in the heading font, coloured like the logo text. */

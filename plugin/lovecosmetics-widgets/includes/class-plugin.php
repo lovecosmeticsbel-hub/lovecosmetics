@@ -82,6 +82,7 @@ final class Plugin {
 		Cli\Page_Command::register();
 		Shipping\Payment_Rules::register_hooks();
 		Components\Cart_Count::register_hooks();
+		Cart\Free_Shipping_Note::register_hooks();
 		Cart\Buy_Link::register_hooks();
 		Gift_Cards\Gift_Cards::register_hooks();
 		Cart\Mini_Cart::register_hooks();
