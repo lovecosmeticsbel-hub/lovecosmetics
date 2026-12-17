@@ -178,6 +178,7 @@ function lcd_menus(): void {
 		array( 'Оплата и доставка', 'page', 'oplata-i-dostavka' ),
 		array( 'FAQ', 'page', 'faq-page' ),
 		array( 'Сертификаты', 'page', 'sertifikaty' ),
+		array( 'Подарочные сертификаты', 'page', 'podarochnye-sertifikaty' ),
 		array( 'Личный кабинет', 'page', 'my-account' ),
 	) );
 	lcd_menu( 'lc-footer-about', 'LC Футер: LoveCosmetics', array(

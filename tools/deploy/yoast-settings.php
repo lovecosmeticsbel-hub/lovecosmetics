@@ -36,6 +36,7 @@ const LCY_PAGES = array(
 	'oplata-i-dostavka' => 'lc-delivery-draft',
 	'faq-page'          => 'lc-faq-draft',
 	'sertifikaty'       => 'lc-certificates-draft',
+	'podarochnye-sertifikaty' => 'lc-gift-cards-draft',
 	'brendy'            => 'lc-brands-draft',
 	'akczii'            => 'lc-sale-draft',
 	'blog'              => 'blog',
@@ -137,7 +138,8 @@ const LCY_PAGE_META = array(
 	'about-us'          => array( 'О магазине корейской косметики %%sep%% %%sitename%%', 'LoveCosmetics — магазин оригинальной корейской косметики в Гродно: поставки от официальных дистрибьюторов, понятный разбор составов и помощь в подборе ухода.' ),
 	'contact-us'        => array( 'Контакты магазина в Гродно %%sep%% %%sitename%%', 'Контакты LoveCosmetics: шоурум на Найдуса, 1 в Гродно, телефон +375 33 304-10-05, e-mail hello@lovecosmetics.by. Самовывоз в день заказа после 16:00.' ),
 	'faq-page'          => array( 'Вопросы и ответы о заказе и доставке %%sep%% %%sitename%%', 'Ответы на частые вопросы: как оформить и изменить заказ, сроки доставки, самовывоз в Гродно, способы оплаты и возврат товара.' ),
-	'sertifikaty'       => array( 'Подарочные сертификаты и декларации %%sep%% %%sitename%%', 'Подарочные сертификаты LoveCosmetics на 50, 100 и 200 Br, а также декларации соответствия ЕАЭС на продукцию магазина.' ),
+	'sertifikaty'       => array( 'Декларации соответствия ЕАЭС на косметику %%sep%% %%sitename%%', 'Декларации соответствия ЕАЭС на корейскую косметику LoveCosmetics: Anua, COSRX, Medicube, Round Lab, Torriden и другие бренды. Оригинальная продукция.' ),
+	'podarochnye-sertifikaty' => array( 'Подарочный сертификат на корейскую косметику %%sep%% %%sitename%%', 'Электронный сертификат на почту или пластиковая карта в конверте, от 50 до 500 Br. Получатель сам выберет корейский уход. Доставка по Беларуси.' ),
 	'blog'              => array( 'Журнал о корейском уходе %%sep%% %%sitename%%', 'Журнал LoveCosmetics о корейском уходе: разбираем ингредиенты, ритуалы и средства простыми словами.' ),
 );
 

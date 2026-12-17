@@ -31,6 +31,18 @@
       }
     },
     {
+      "widget": "html",
+      "settings": {
+        "_title": "Скрытый H1 (SEO)",
+        "html": "<h1 class=\"lc-visually-hidden\">Корейская косметика в Гродно с доставкой по Беларуси</h1>"
+      },
+      "container": {
+        "padding": 0,
+        "padding_tablet": 0,
+        "padding_mobile": 0
+      }
+    },
+    {
       "widget": "lc-hero",
       "settings": {
         "slides": [
@@ -98,7 +110,16 @@
             "rows": "1",
             "product": "@product:tkanevaya-lifting-maska-s-pdrn-i-peptidami-medicube-pdrn-pink-peptide-serum-mask"
           }
-        ]
+        ],
+        "title_tag": "h2"
+      },
+      "container": {
+        "padding_top": 16,
+        "padding_top_tablet": 12,
+        "padding_top_mobile": 10,
+        "padding_bottom": 50,
+        "padding_bottom_tablet": 32,
+        "padding_bottom_mobile": 28
       }
     },
     {
