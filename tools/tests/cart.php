@@ -182,6 +182,16 @@ WC()->cart->remove_coupon( 'lc-test-ten' );
 WC()->cart->empty_cart();
 $threshold = LoveCosmetics\Widgets\Shipping\Free_Threshold::lowest();
 $check( 'lowest free delivery sum = 100 (Минск, sample delivery)', null !== $threshold && $same( $threshold, 100 ), (string) $threshold );
+update_option( LoveCosmetics\Widgets\Shipping\Free_Threshold_Setting::OPTION, '120' );
+$free_threshold_reset = static function (): void {
+	( new ReflectionProperty( LoveCosmetics\Widgets\Shipping\Free_Threshold::class, 'cached' ) )->setValue( null, null );
+};
+$free_threshold_reset();
+$check( 'shop setting «Бесплатная доставка от» wins over the methods', $same( (float) LoveCosmetics\Widgets\Shipping\Free_Threshold::lowest(), 120 ) );
+delete_option( LoveCosmetics\Widgets\Shipping\Free_Threshold_Setting::OPTION );
+$free_threshold_reset();
+$fields = apply_filters( 'woocommerce_shipping_settings', array( array( 'type' => 'title', 'id' => 'shipping_options' ), array( 'type' => 'sectionend', 'id' => 'shipping_options' ) ) );
+$check( 'setting field inside WooCommerce shipping options', LoveCosmetics\Widgets\Shipping\Free_Threshold_Setting::OPTION === ( $fields[1]['id'] ?? '' ) );
 $check( 'empty cart: no note, the bar keeps its text', '' === LoveCosmetics\Widgets\Cart\Free_Shipping_Note::text() );
 WC()->cart->add_to_cart( $essence->get_id(), 1 );
 WC()->cart->calculate_totals();

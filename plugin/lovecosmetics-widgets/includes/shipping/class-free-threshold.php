@@ -1,7 +1,8 @@
 <?php
 /**
- * The lowest order sum from which some delivery of the shop is free: a free tier of an LC delivery
- * (Tiers) or the minimum of WooCommerce's free shipping, over all enabled methods of all zones.
+ * The order sum from which delivery is free: the shop's own setting (Free_Threshold_Setting), else
+ * the lowest positive one among enabled methods of all zones — a free tier of an LC delivery (Tiers)
+ * or the minimum of WooCommerce's free shipping. A delivery free from 0 is not a threshold.
  */
 
 namespace LoveCosmetics\Widgets\Shipping;
@@ -21,7 +22,8 @@ final class Free_Threshold {
 	/** Null when no enabled delivery ever becomes free. */
 	public static function lowest(): ?float {
 		if ( null === self::$cached ) {
-			$sums         = self::sums();
+			$own          = Free_Threshold_Setting::get();
+			$sums         = null !== $own ? array( $own ) : array_filter( self::sums(), static fn( $sum ) => $sum > 0 );
 			self::$cached = $sums ? min( $sums ) : -1.0;
 		}
 		return self::$cached >= 0 ? self::$cached : null;
