@@ -16,3 +16,6 @@ graphify-out/.graphify_partition_cache.json
 plugin/**/graphify-out/
 .DS_Store
 node_modules/
+
+# Ключи API (локально)
+keys.env

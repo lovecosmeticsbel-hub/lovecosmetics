@@ -5,6 +5,8 @@
  * front page. The old theme's demo content is removed by cleanup-demo.php. Shop data (products, brands, orders,
  * customers, shop settings) is not touched. Idempotent: a second run rebuilds the same pages.
  *   wp eval-file tools/deploy/site.php --user=<administrator>   (deploy.sh runs it)
+ * Only some pages, without menus and settings (names of pages/*.json, comma-separated):
+ *   LCD_PAGES=gift-cards,home wp eval-file tools/deploy/site.php --user=<administrator>
  */
 
 use LoveCosmetics\Widgets\Page_Builder\Page_Writer;
@@ -32,6 +34,7 @@ const LCD_SPECS = array(
 	'about'                  => array( 'about-us', 'О нас' ),
 	'delivery'               => array( 'oplata-i-dostavka', 'Оплата и доставка' ),
 	'faq'                    => array( 'faq-page', 'Вопросы и ответы' ),
+	'gift-cards'             => array( 'podarochnye-sertifikaty', 'Подарочные сертификаты' ),
 	'certificates'           => array( 'sertifikaty', 'Сертификаты' ),
 	'contacts'               => array( 'contact-us', 'Контакты' ),
 	'blog'                   => array( 'blog', 'Журнал' ),
@@ -51,6 +54,7 @@ const LCD_LINKS = array(
 	'lc-delivery-draft'     => 'oplata-i-dostavka',
 	'lc-faq-draft'          => 'faq-page',
 	'lc-certificates-draft' => 'sertifikaty',
+	'lc-gift-cards-draft'   => 'podarochnye-sertifikaty',
 	'contacts'              => 'contact-us',
 	'lc-cart-draft'         => 'cart',
 	'lc-checkout-draft'     => 'checkout',
@@ -72,8 +76,9 @@ function lcd_relink( $value ) {
 		return array_map( 'lcd_relink', $value );
 	}
 	if ( is_string( $value ) && str_starts_with( $value, '@page:' ) ) {
-		$slug = substr( $value, 6 );
-		return '@page:' . ( LCD_LINKS[ $slug ] ?? $slug );
+		$ref  = substr( $value, 6 );
+		$slug = (string) strtok( $ref, '?#' );
+		return '@page:' . ( LCD_LINKS[ $slug ] ?? $slug ) . substr( $ref, strlen( $slug ) );
 	}
 	return $value;
 }
@@ -91,10 +96,15 @@ function lcd_spec( string $name ): array {
 	return lcd_relink( $spec );
 }
 
-/** Two passes: a page may link to one built after it. Unresolved references are reported on the last. */
-function lcd_build_pages(): void {
+/**
+ * Two passes: a page may link to one built after it. Unresolved references are reported on the last.
+ *
+ * @param string[] $names Specs to build; all when empty.
+ */
+function lcd_build_pages( array $names = array() ): void {
+	$names = $names ? $names : array_keys( LCD_SPECS );
 	foreach ( array( false, true ) as $last ) {
-		foreach ( array_keys( LCD_SPECS ) as $name ) {
+		foreach ( $names as $name ) {
 			$result = Page_Writer::write( lcd_spec( $name ), true );
 			if ( is_wp_error( $result ) ) {
 				WP_CLI::error( "{$name}: " . $result->get_error_message() );
@@ -209,6 +219,17 @@ function lcd_settings(): void {
 	if ( (int) get_option( 'page_for_posts' ) === $ids['blog'] ) {
 		update_option( 'page_for_posts', 0 ); // The journal is an Elementor page with «LC Статьи», not the posts index.
 	}
+}
+
+$lcd_only = array_values( array_filter( array_map( 'trim', explode( ',', (string) getenv( 'LCD_PAGES' ) ) ) ) );
+if ( $lcd_only ) {
+	$unknown = array_diff( $lcd_only, array_keys( LCD_SPECS ) );
+	if ( $unknown ) {
+		WP_CLI::error( 'Нет таких страниц в LCD_SPECS: ' . implode( ', ', $unknown ) );
+	}
+	lcd_build_pages( $lcd_only );
+	WP_CLI::success( 'Пересобраны страницы: ' . implode( ', ', $lcd_only ) );
+	return;
 }
 
 lcd_menus();       // The header and footer specs point to these menus.

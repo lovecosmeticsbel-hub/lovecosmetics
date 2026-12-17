@@ -1,0 +1,61 @@
+/* LC Подарочные сертификаты — card preview + order form. */
+.lc-gift{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--lc-grid-gap,24px);align-items:start}
+
+/* stage: blush panel with the floating card */
+.lc-gift .lc-gift__stage{position:sticky;top:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;min-height:560px;padding:56px 48px;border-radius:var(--lc-radius-lg);overflow:hidden;
+	background:radial-gradient(70% 60% at 30% 20%,#fff 0%,transparent 70%),radial-gradient(60% 60% at 90% 100%,color-mix(in srgb,var(--lc-color-accent) 90%,#fff) 0%,transparent 70%),color-mix(in srgb,var(--lc-color-accent) 55%,var(--lc-color-surface))}
+.lc-gift .lc-gift__stage::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-56%);border:1px solid color-mix(in srgb,var(--lc-color-primary) 14%,transparent);box-shadow:0 0 0 60px color-mix(in srgb,#fff 18%,transparent),0 0 0 61px color-mix(in srgb,var(--lc-color-primary) 8%,transparent)}
+.lc-gift .lc-gift__float{position:relative;width:min(100%,520px);perspective:1400px;animation:lc-gift-float 6s ease-in-out infinite}
+.lc-gift .lc-gift__card{transform:rotate(-4deg)}
+.lc-gift .lc-gift__card.is-flip{animation:lc-gift-flip .7s cubic-bezier(.3,.7,.3,1)}
+.lc-gift .lc-gift__stage-note{position:relative;max-width:380px;text-align:center;font-size:14px;line-height:1.55;color:var(--lc-color-text-muted)}
+@keyframes lc-gift-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes lc-gift-flip{0%{transform:rotate(-4deg) rotateY(0)}50%{transform:rotate(-2deg) rotateY(90deg) scale(.96)}100%{transform:rotate(-4deg) rotateY(0)}}
+
+/* form */
+.lc-gift .lc-gift__form{display:flex;flex-direction:column;gap:28px;padding:40px;border-radius:var(--lc-radius-lg);background:var(--lc-color-surface)}
+.lc-gift .lc-gift__step{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:14px}
+.lc-gift .lc-gift__legend{display:flex;align-items:center;gap:10px;padding:0;margin-bottom:14px;font-family:var(--lc-font-heading);font-size:18px;font-weight:var(--lc-fw-heading);color:var(--lc-color-heading)}
+.lc-gift .lc-gift__num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--lc-color-accent) 70%,var(--lc-color-surface));font-family:var(--lc-font-body);font-size:13px;font-weight:700;color:var(--lc-color-primary)}
+.lc-gift input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+
+.lc-gift .lc-gift__kinds{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lc-gift .lc-gift__kind{position:relative;display:flex;align-items:flex-start;gap:12px;padding:16px 18px;border:1px solid var(--lc-color-border-strong);border-radius:var(--lc-radius-md,16px);cursor:pointer;transition:border-color .25s,background-color .25s,box-shadow .25s}
+.lc-gift .lc-gift__kind:hover{border-color:var(--lc-color-primary)}
+.lc-gift .lc-gift__kind:has(input:checked){border-color:var(--lc-color-primary);background:color-mix(in srgb,var(--lc-color-accent) 35%,var(--lc-color-surface));box-shadow:inset 0 0 0 1px var(--lc-color-primary)}
+.lc-gift .lc-gift__kind:has(input:focus-visible){box-shadow:var(--lc-focus-ring)}
+.lc-gift .lc-gift__kind-ico{width:24px;height:24px;flex-shrink:0;margin-top:1px;fill:none;stroke:var(--lc-color-primary);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lc-gift .lc-gift__kind-text{display:flex;flex-direction:column;gap:3px}
+.lc-gift .lc-gift__kind-text strong{font-size:15px;font-weight:600;color:var(--lc-color-heading)}
+.lc-gift .lc-gift__kind-text small{font-size:13px;color:var(--lc-color-text-muted)}
+
+.lc-gift .lc-gift__sums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.lc-gift .lc-gift__sum span{display:flex;align-items:baseline;justify-content:center;gap:3px;padding:12px 6px;border:1px solid var(--lc-color-border-strong);border-radius:999px;font-family:var(--lc-font-heading);font-size:15px;font-weight:var(--lc-fw-heading);color:var(--lc-color-heading);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,transform .2s}
+.lc-gift .lc-gift__sum small{font-family:var(--lc-font-body);font-size:11px;font-weight:600;opacity:.7}
+.lc-gift .lc-gift__sum span:hover{border-color:var(--lc-color-primary);color:var(--lc-color-primary)}
+.lc-gift .lc-gift__sum input:checked+span{background:var(--lc-color-primary);border-color:var(--lc-color-primary);color:#fff;transform:translateY(-1px)}
+.lc-gift .lc-gift__sum input:focus-visible+span{box-shadow:var(--lc-focus-ring)}
+.lc-gift .lc-gift__sum input:disabled+span{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+
+.lc-gift .lc-gift__fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lc-gift .lc-gift__wide{grid-column:1/-1}
+.lc-gift .lc-gift__count{align-self:flex-end}
+
+.lc-gift .lc-gift__total{display:flex;align-items:baseline;justify-content:space-between;padding-top:22px;border-top:1px solid var(--lc-color-border);font-size:15px;color:var(--lc-color-text-muted)}
+.lc-gift .lc-gift__total strong{font-family:var(--lc-font-heading);font-size:28px;font-weight:var(--lc-fw-heading);color:var(--lc-color-heading)}
+.lc-gift .lc-gift__actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-10px}
+.lc-gift .lc-gift__err{padding:12px 16px;border-radius:var(--lc-radius-sm);background:color-mix(in srgb,var(--lc-color-error) 10%,var(--lc-color-surface));color:var(--lc-color-error);font-size:14px}
+
+@media (max-width:1024px){
+	.lc-gift{grid-template-columns:1fr}
+	.lc-gift .lc-gift__stage{position:relative;top:0;min-height:0;padding:40px 24px}
+	.lc-gift .lc-gift__float{width:min(100%,440px)}
+}
+@media (max-width:767px){
+	.lc-gift .lc-gift__stage{padding:32px 20px;gap:20px}
+	.lc-gift .lc-gift__stage::before{width:340px;height:340px}
+	.lc-gift .lc-gift__form{padding:24px 18px;gap:24px}
+	.lc-gift .lc-gift__kinds,.lc-gift .lc-gift__fields,.lc-gift .lc-gift__actions{grid-template-columns:1fr}
+	.lc-gift .lc-gift__sums{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.lc-gift .lc-gift__float,.lc-gift .lc-gift__card.is-flip{animation:none}}

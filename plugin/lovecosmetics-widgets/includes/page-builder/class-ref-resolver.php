@@ -6,7 +6,7 @@
  *   "@product_cat:uhod-za-liczom"  → term id
  *   "@product_brand:klairs"        → term id
  *   "@product:some-product-slug"   → post id
- *   "@page:contacts"               → page permalink (for URL fields)
+ *   "@page:contacts"               → page permalink (for URL fields); "@page:gifts?lc-sum=50#lc-gift" keeps the tail
  *   "@term_link:product_cat:slug"  → term permalink
  *   "@media:p-hero-serum-cut"      → {id, url} for MEDIA controls (attachment tagged with _lc_media_key)
  */
@@ -68,9 +68,22 @@ final class Ref_Resolver {
 		return $post ? (string) $post->ID : null;
 	}
 
-	private function page_link( string $slug ): ?string {
-		$post = get_page_by_path( $slug, OBJECT, 'page' );
-		return $post ? (string) get_permalink( $post ) : null;
+	/** "slug" or "slug?query#anchor": the tail after the slug is added to the permalink. */
+	private function page_link( string $ref ): ?string {
+		$slug = strtok( $ref, '?#' );
+		$tail = substr( $ref, strlen( (string) $slug ) );
+		$post = get_page_by_path( (string) $slug, OBJECT, 'page' );
+		if ( ! $post ) {
+			return null;
+		}
+		$url = (string) get_permalink( $post );
+		if ( '' === $tail ) {
+			return $url;
+		}
+		[ $query, $anchor ] = array_pad( explode( '#', $tail, 2 ), 2, '' );
+		$args = array();
+		wp_parse_str( ltrim( $query, '?' ), $args );
+		return add_query_arg( $args, $url ) . ( '' !== $anchor ? '#' . $anchor : '' );
 	}
 
 	private function media( string $key ): ?array {

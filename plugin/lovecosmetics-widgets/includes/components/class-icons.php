@@ -31,6 +31,7 @@ final class Icons {
 		'menu'     => '<path d="M4 7h16M4 12h16M4 17h10"/>',
 		'close'    => '<path d="M6 6l12 12M18 6 6 18"/>',
 		'lock'     => '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+		'mail'     => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
 		'card'     => '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
 		'trash'    => '<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/>',
 		'box'      => '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',

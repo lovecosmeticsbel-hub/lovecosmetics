@@ -1,0 +1,33 @@
+/* Gift card front (Gift_Cards\Card_Face). Sized by its width: everything inside is in cqw
+   (the card's own radius and shadow cannot use cqw — they would count from the page — so % and px). */
+.lc .lc-gcard{--lc-gcard-ink:#fbf1ee;container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:1.586;border-radius:5.8%/9.2%;overflow:hidden;color:var(--lc-gcard-ink);
+	background:linear-gradient(135deg,#9a4552 0%,#8c3a47 50%,#7a2f3b 100%);
+	box-shadow:0 26px 50px -16px rgba(110,40,52,.38),0 10px 20px -8px rgba(110,40,52,.28);
+	transition:background .5s,box-shadow .5s,transform .6s cubic-bezier(.2,.8,.2,1);user-select:none}
+.lc .lc-gcard__c1,.lc .lc-gcard__c2{position:absolute;border-radius:50%;pointer-events:none;transition:background .5s}
+.lc .lc-gcard__c1{width:55cqw;height:55cqw;right:-17cqw;top:-24cqw;background:rgba(255,255,255,.14)}
+.lc .lc-gcard__c2{width:47cqw;height:47cqw;left:40cqw;top:40cqw;background:rgba(255,255,255,.08)}
+.lc .lc-gcard__glow{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 46%,transparent 62%);background-size:250% 100%;background-position:120% 0;transition:opacity .5s}
+.lc .lc-gcard__logo{position:absolute;left:8.2cqw;top:7.6cqw;display:flex;align-items:center;gap:2.4cqw;font-family:var(--lc-font-heading);font-weight:600;font-size:3.95cqw;line-height:1;letter-spacing:-.01em}
+.lc .lc-gcard__mark{width:6.6cqw;height:6.6cqw;flex-shrink:0;font-family:var(--lc-font-heading)}
+.lc .lc-gcard__label{position:absolute;left:8.2cqw;bottom:26.3cqw;font-family:var(--lc-font-body);font-weight:500;font-size:3.15cqw;line-height:1;letter-spacing:.1em;text-transform:uppercase;opacity:.82}
+.lc .lc-gcard__sum{position:absolute;left:7.6cqw;bottom:8.2cqw;display:flex;align-items:baseline;gap:2.4cqw;font-family:var(--lc-font-heading);font-weight:600;line-height:1}
+.lc .lc-gcard__sum b{font-weight:600;font-size:18cqw;letter-spacing:-.02em}
+.lc .lc-gcard__sum i{font-style:normal;font-size:7.6cqw}
+.lc .lc-gcard[data-kind="ecert"] .lc-gcard__label[data-for="card"],
+.lc .lc-gcard[data-kind="card"] .lc-gcard__label[data-for="ecert"]{display:none}
+
+/* plastic card: dark wine, gold foil */
+.lc .lc-gcard[data-kind="card"]{--lc-gcard-foil:linear-gradient(100deg,#f6e3c8 0%,#d8b48a 28%,#fff1dc 50%,#c79f74 72%,#f3dcc0 100%);
+	background:radial-gradient(120% 90% at 85% 0%,#7a2d3a 0%,transparent 60%),linear-gradient(140deg,#5c2130 0%,#45151f 55%,#2f0c14 100%);
+	box-shadow:0 26px 50px -16px rgba(47,12,20,.5),0 10px 20px -8px rgba(47,12,20,.35),inset 0 0 0 1.4px rgba(232,200,160,.35)}
+.lc .lc-gcard[data-kind="card"] .lc-gcard__c1{background:rgba(232,200,160,.08)}
+.lc .lc-gcard[data-kind="card"] .lc-gcard__c2{background:rgba(232,200,160,.05)}
+.lc .lc-gcard[data-kind="card"] :is(.lc-gcard__logo span,.lc-gcard__label,.lc-gcard__sum){background:var(--lc-gcard-foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lc .lc-gcard[data-kind="card"] .lc-gcard__mark{color:#e2c29b}
+.lc .lc-gcard[data-kind="card"] .lc-gcard__label{opacity:1}
+
+/* light sweep across the card (hover in the widgets, or once when the sum changes) */
+.lc .lc-gcard.is-shine .lc-gcard__glow{opacity:1;animation:lc-gcard-shine 1.1s ease-out}
+@keyframes lc-gcard-shine{from{background-position:120% 0}to{background-position:-30% 0}}
+@media (prefers-reduced-motion:reduce){.lc .lc-gcard,.lc .lc-gcard__glow{transition:none;animation:none!important}}

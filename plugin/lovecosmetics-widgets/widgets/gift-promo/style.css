@@ -1,0 +1,58 @@
+/* LC Сертификаты — промо: photo background, text, a fan of gift cards that opens on hover. */
+.lc-gpromo{--lc-gpromo-bg:#e8d4cc;position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) minmax(0,.9fr);align-items:center;min-height:560px;border-radius:var(--lc-radius-lg);overflow:hidden;isolation:isolate;background:var(--lc-gpromo-bg)}
+.lc-gpromo .lc-gpromo__photo{position:absolute;top:0;right:0;bottom:0;width:42%;z-index:-1}
+.lc-gpromo .lc-gpromo__img{width:100%;height:100%;object-fit:cover;object-position:72% center}
+.lc-gpromo .lc-gpromo__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--lc-gpromo-bg) 0%,color-mix(in srgb,var(--lc-gpromo-bg) 0%,transparent) 40%)}
+.lc-gpromo::before{content:"";position:absolute;z-index:-1;left:44%;top:50%;width:440px;height:440px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 70%)}
+
+.lc-gpromo .lc-gpromo__body{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:64px 32px 64px 64px;max-width:560px}
+.lc-gpromo .lc-gpromo__eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.7);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--lc-color-primary)}
+.lc-gpromo .lc-gpromo__eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:lc-gpromo-pulse 2.4s ease-in-out infinite}
+.lc-gpromo .lc-gpromo__hl{background:linear-gradient(transparent 66%,color-mix(in srgb,var(--lc-color-primary) 22%,transparent) 66%)}
+.lc-gpromo .lc-gpromo__text{max-width:420px;font-size:16px;line-height:1.65;color:var(--lc-color-text)}
+.lc-gpromo .lc-gpromo__sums{display:flex;flex-wrap:wrap;gap:8px}
+.lc-gpromo .lc-gpromo__sum{display:inline-flex;align-items:baseline;gap:3px;padding:7px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--lc-color-primary) 30%,transparent);background:rgba(255,255,255,.75);font-family:var(--lc-font-heading);font-size:14px;color:var(--lc-color-heading);transition:background-color .25s,color .25s,border-color .25s,transform .25s}
+.lc-gpromo .lc-gpromo__sum small{font-family:var(--lc-font-body);font-size:11px;font-weight:600;opacity:.7}
+.lc-gpromo .lc-gpromo__sum:is(:hover,:focus-visible){background:var(--lc-color-primary);border-color:var(--lc-color-primary);color:#fff;transform:translateY(-2px)}
+.lc-gpromo .lc-gpromo__actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:8px}
+.lc-gpromo .lc-gpromo__link{font-size:14px;font-weight:600;color:var(--lc-color-primary);border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .25s}
+.lc-gpromo .lc-gpromo__link:hover{color:var(--lc-color-heading)}
+
+/* the fan: three cards stacked, spread up and to the right on hover — never towards the text */
+.lc-gpromo .lc-gpromo__fan{position:relative;z-index:1;align-self:stretch;display:block;min-height:420px;margin-left:16px}
+.lc-gpromo .lc-gpromo__card{position:absolute;left:58%;top:50%;width:min(300px,72%);transform-origin:50% 120%;transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.lc-gpromo .lc-gpromo__card--1{transform:translate(-50%,-50%) rotate(-13deg) translate(-12%,2%)}
+.lc-gpromo .lc-gpromo__card--2{transform:translate(-50%,-50%) rotate(-5deg) translate(0,0)}
+.lc-gpromo .lc-gpromo__card--3{transform:translate(-50%,-50%) rotate(5deg) translate(10%,6%);animation:lc-gpromo-bob 5s ease-in-out infinite}
+@media (hover:hover) and (min-width:768px){
+	.lc-gpromo:hover .lc-gpromo__card--1{transform:translate(-50%,-50%) rotate(-10deg) translate(-10%,-22%)}
+	.lc-gpromo:hover .lc-gpromo__card--2{transform:translate(-50%,-50%) rotate(-1deg) translate(6%,-6%)}
+	.lc-gpromo:hover .lc-gpromo__card--3{transform:translate(-50%,-50%) rotate(10deg) translate(24%,12%);animation:none}
+	.lc-gpromo:hover .lc-gpromo__card .lc-gcard__glow{opacity:1;animation:lc-gcard-shine 1.2s ease-out}
+}
+@keyframes lc-gpromo-bob{0%,100%{margin-top:0}50%{margin-top:-10px}}
+@keyframes lc-gpromo-pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+@media (max-width:1200px){
+	.lc-gpromo{min-height:500px}
+	.lc-gpromo .lc-gpromo__body{padding:48px 0 48px 40px}
+	.lc-gpromo{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+	.lc-gpromo .lc-gpromo__photo{width:100%}
+	.lc-gpromo .lc-gpromo__photo::after{background:linear-gradient(90deg,var(--lc-gpromo-bg) 0%,color-mix(in srgb,var(--lc-gpromo-bg) 75%,transparent) 50%,color-mix(in srgb,var(--lc-gpromo-bg) 10%,transparent) 100%)}
+	.lc-gpromo::before{left:72%}
+	.lc-gpromo .lc-gpromo__card{left:52%}
+}
+@media (max-width:767px){
+	.lc-gpromo{grid-template-columns:1fr;min-height:0}
+	.lc-gpromo .lc-gpromo__photo{bottom:auto;width:100%;height:300px}
+	.lc-gpromo .lc-gpromo__photo::after{background:linear-gradient(180deg,transparent 0%,transparent 55%,var(--lc-gpromo-bg) 100%)}
+	.lc-gpromo::before{display:none}
+	.lc-gpromo .lc-gpromo__img{object-position:75% center}
+	.lc-gpromo .lc-gpromo__fan{order:-1;min-height:300px;margin:0}
+	.lc-gpromo .lc-gpromo__card{width:min(230px,58%)}
+	.lc-gpromo .lc-gpromo__card--1{transform:translate(-50%,-50%) rotate(-16deg) translate(-38%,4%)}
+	.lc-gpromo .lc-gpromo__card--2{transform:translate(-50%,-50%) rotate(-5deg) translate(-12%,0)}
+	.lc-gpromo .lc-gpromo__card--3{transform:translate(-50%,-50%) rotate(6deg) translate(14%,8%)}
+	.lc-gpromo .lc-gpromo__body{padding:8px 20px 32px;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.lc-gpromo .lc-gpromo__card,.lc-gpromo .lc-gpromo__eyebrow::before{animation:none;transition:none}}

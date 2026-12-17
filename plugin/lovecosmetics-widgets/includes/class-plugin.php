@@ -52,6 +52,8 @@ final class Plugin {
 		Widgets_Lib\Author_Card::class,
 		Widgets_Lib\Sources::class,
 		Widgets_Lib\Expert_Tip::class,
+		Widgets_Lib\Gift_Cards::class,
+		Widgets_Lib\Gift_Promo::class,
 	);
 
 	private static ?Plugin $instance = null;
@@ -81,6 +83,7 @@ final class Plugin {
 		Shipping\Payment_Rules::register_hooks();
 		Components\Cart_Count::register_hooks();
 		Cart\Buy_Link::register_hooks();
+		Gift_Cards\Gift_Cards::register_hooks();
 		Cart\Mini_Cart::register_hooks();
 		Checkout\Page_Flags::register_hooks();
 		Checkout\Rate_Note::register_hooks();

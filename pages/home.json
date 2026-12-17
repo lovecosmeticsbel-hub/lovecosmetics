@@ -217,6 +217,22 @@
       }
     },
     {
+      "widget": "lc-gift-promo",
+      "settings": {
+        "image": "@media:gift-promo-bg",
+        "eyebrow": "Подарок без промаха",
+        "title": "Пусть уход [выберут сами]",
+        "text": "Подарочный сертификат LoveCosmetics — от 50 до 500 Br. Электронный придёт на почту получателю, пластиковую карту привезём в конверте.",
+        "sums": "50, 100, 200, 300, 500",
+        "btn_text": "Выбрать сертификат",
+        "btn_link_type": "url",
+        "btn_link": {
+          "url": "@page:lc-gift-cards-draft"
+        },
+        "card_text": "Нужна пластиковая карта?"
+      }
+    },
+    {
       "widget": "lc-features",
       "settings": {
         "show_heading": "",
