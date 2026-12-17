@@ -104,7 +104,7 @@ class Product_Main extends Widget_Base {
 				'fields'      => $perk->get_controls(),
 				'title_field' => '{{{ text }}}',
 				'default'     => array(
-					array( 'icon' => 'truck', 'text' => 'Доставка завтра по Минску' ),
+					array( 'icon' => 'truck', 'text' => 'Доставка завтра по Гродно' ),
 					array( 'icon' => 'gift', 'text' => 'Миниатюра в подарок' ),
 					array( 'icon' => 'shield', 'text' => 'Оригинал из Кореи' ),
 					array( 'icon' => 'check', 'text' => 'Возврат 14 дней' ),

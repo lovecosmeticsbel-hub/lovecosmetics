@@ -199,7 +199,7 @@ $hold     = (string) $letters['WC_Email_Customer_On_Hold_Order']['message'];
 $hold_txt = $strip( $hold );
 $check( 'on-hold subject', 'Мы получили ваш заказ №' . $order->get_order_number() === $letters['WC_Email_Customer_On_Hold_Order']['subject'], $letters['WC_Email_Customer_On_Hold_Order']['subject'] );
 $check( 'number, date, status', str_contains( $hold_txt, 'Номер заказа' ) && str_contains( $hold_txt, (string) $order->get_order_number() ) && str_contains( $hold_txt, wc_format_datetime( $order->get_date_created() ) ) && str_contains( $hold_txt, wc_get_order_status_name( 'on-hold' ) ) );
-$check( 'product photos', substr_count( $hold, 'class="lc-em-thumb"' ) === 3 && str_contains( $hold, '<img src="http' ) );
+$check( 'no product photos in the order', ! str_contains( $hold, 'lc-em-thumb' ) && ! preg_match( '~<img[^>]+wp-content/uploads/(?!.*logo)~', $hold ) );
 $check( 'names and quantity', str_contains( $hold_txt, wp_strip_all_tags( $on_sale->get_name() ) ) && str_contains( $hold_txt, '2 шт. ×' ) );
 $sale_line = (float) $on_sale->get_price() * 2;
 $check( 'sale and regular amount of the sale line', str_contains( $hold_txt, $money( $sale_line ) ) && str_contains( $hold_txt, $money( (float) $on_sale->get_regular_price() * 2 ) ) && str_contains( $hold, 'line-through' ) );

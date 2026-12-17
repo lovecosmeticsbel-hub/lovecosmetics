@@ -30,10 +30,12 @@ foreach ( $items as $item_id => $item ) :
 	$lc_product = $item->get_product();
 	$lc_price   = Order_Lines::for_item( $order, $item );
 	$lc_sku     = $show_sku && $lc_product ? (string) $lc_product->get_sku() : '';
-	$lc_img_id  = $lc_product ? (int) $lc_product->get_image_id() : 0;
-	$lc_img_src = $lc_img_id ? (string) wp_get_attachment_image_url( $lc_img_id, 'woocommerce_thumbnail' ) : '';
-	$lc_img_src = '' !== $lc_img_src ? $lc_img_src : (string) wc_placeholder_img_src( 'woocommerce_thumbnail' );
-	$lc_image   = '<img src="' . esc_url( $lc_img_src ) . '" alt="" width="64" height="64" style="width:64px;height:64px;object-fit:cover;" />';
+	if ( $show_image ) {
+		$lc_img_id  = $lc_product ? (int) $lc_product->get_image_id() : 0;
+		$lc_img_src = $lc_img_id ? (string) wp_get_attachment_image_url( $lc_img_id, 'woocommerce_thumbnail' ) : '';
+		$lc_img_src = '' !== $lc_img_src ? $lc_img_src : (string) wc_placeholder_img_src( 'woocommerce_thumbnail' );
+		$lc_image   = '<img src="' . esc_url( $lc_img_src ) . '" alt="" width="64" height="64" style="width:64px;height:64px;object-fit:cover;" />';
+	}
 	$lc_meta    = wc_display_item_meta(
 		$item,
 		array(

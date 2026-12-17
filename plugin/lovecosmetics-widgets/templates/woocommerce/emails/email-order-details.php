@@ -44,8 +44,7 @@ do_action( 'woocommerce_email_before_order_table', $order, $sent_to_admin, $plai
 					$order,
 					array(
 						'show_sku'      => $sent_to_admin,
-						'show_image'    => true,
-						'image_size'    => array( 128, 128 ),
+						'show_image'    => false,
 						'plain_text'    => false,
 						'sent_to_admin' => $sent_to_admin,
 					)
