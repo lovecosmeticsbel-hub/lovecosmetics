@@ -293,6 +293,17 @@ $by_courier->set_billing_address_1( 'без дома' );
 $check( 'courier without a house: clear message', is_wp_error( Payload::from_order( $by_courier ) ) );
 $by_courier->delete( true );
 
+/* ── Settings form ────────────────────────────────────────────── */
+require_once WC_ABSPATH . 'includes/admin/class-wc-admin-settings.php';
+WC_Admin_Settings::get_settings_pages();
+$check( 'settings section is not named like a shipping method (WooCommerce would not save it)', ! isset( WC()->shipping()->get_shipping_methods()[ Settings::SECTION ] ) );
+$GLOBALS['current_tab']     = 'shipping';
+$GLOBALS['current_section'] = Settings::SECTION;
+$_POST                      = array( 'lcw_ep_url' => 'https://saved.test', 'lcw_ep_token' => 'saved-token', 'lcw_ep_unn' => '591058276', 'lcw_ep_store' => '40130190', 'lcw_ep_weight' => '0.5', 'lcw_ep_cod' => array( 'cod' ), 'lcw_ep_notify' => '1' );
+do_action( 'woocommerce_settings_save_shipping' );
+$check( 'settings form saves the address and the key', 'https://saved.test' === Settings::api_url() && 'saved-token' === Settings::token() );
+$_POST = array();
+
 /* ── Cleanup ──────────────────────────────────────────────────── */
 $order->delete( true );
 WC()->cart->empty_cart();

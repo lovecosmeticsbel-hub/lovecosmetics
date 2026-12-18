@@ -1866,9 +1866,9 @@
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/evropochta/class-settings.php": {
-    "mtime": 1797532331.0883167,
-    "seen": 1797533780.4616141,
-    "ast_hash": "f1e6f44c2b389ff6a9bcc642a4cf07aa",
+    "mtime": 1797605541.8646386,
+    "seen": 1797605561.757138,
+    "ast_hash": "a154063bfdf21841cfc1a39bb91e9277",
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/evropochta/class-shipment.php": {
@@ -2292,9 +2292,9 @@
     "semantic_hash": ""
   },
   "tools/tests/evropochta.php": {
-    "mtime": 1797592125.0773897,
-    "seen": 1797592749.722282,
-    "ast_hash": "0722d029d2f2c144de370c1c57964482",
+    "mtime": 1797605553.20896,
+    "seen": 1797605561.757301,
+    "ast_hash": "a610b04ef15cf8c341f66112ea335dda",
     "semantic_hash": ""
   },
   "tools/tests/passwordless.php": {
@@ -2334,9 +2334,9 @@
     "semantic_hash": ""
   },
   "docs/spec/delivery-checkout.md": {
-    "mtime": 1797592314.8068671,
-    "seen": 1797592749.7222972,
-    "ast_hash": "94a42c85d5b4b03c5082743269db9740",
+    "mtime": 1797605553.2094827,
+    "seen": 1797605561.757314,
+    "ast_hash": "caf16371e8b214c03684d04fda948c91",
     "semantic_hash": ""
   },
   "docs/spec/gift-cards.md": {

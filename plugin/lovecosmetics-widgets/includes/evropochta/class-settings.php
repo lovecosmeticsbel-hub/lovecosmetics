@@ -11,7 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 final class Settings {
 
-	public const SECTION = 'lc_evropochta';
+	/** Must differ from every shipping method id: WooCommerce does not save a section named like a method. */
+	public const SECTION = 'lc_evropochta_api';
 
 	private const PREFIX = 'lcw_ep_';
 
@@ -101,12 +102,15 @@ final class Settings {
 				'desc'        => __( 'Из договора, без /api/external. Например: https://api.example.by', 'lovecosmetics-widgets' ),
 				'default'     => self::DEFAULTS['url'],
 				'placeholder' => 'https://',
+				'custom_attributes' => array( 'autocomplete' => 'off' ),
 			),
 			array(
 				'id'      => $id( 'token' ),
 				'type'    => 'password',
 				'title'   => __( 'Ключ доступа (Token)', 'lovecosmetics-widgets' ),
 				'default' => '',
+				// Browsers put the saved admin password here otherwise.
+				'custom_attributes' => array( 'autocomplete' => 'new-password' ),
 			),
 			array(
 				'id'      => $id( 'unn' ),
