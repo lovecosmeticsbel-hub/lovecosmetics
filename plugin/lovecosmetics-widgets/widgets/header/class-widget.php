@@ -82,6 +82,7 @@ class Header extends Widget_Base {
 		$this->add_control( 'mega_brands', array( 'label' => esc_html__( 'Бренды в выпадающем каталоге', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes', 'condition' => array( 'mega_menu' => 'yes' ) ) );
 		$this->add_control( 'brands_link', array( 'label' => esc_html__( 'Страница брендов', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::URL, 'options' => false, 'condition' => array( 'mega_menu' => 'yes', 'mega_brands' => 'yes' ) ) );
 		$this->add_control( 'catalog_hide_empty', array( 'label' => esc_html__( 'Скрывать категории без товаров', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SWITCHER, 'default' => '' ) );
+		$this->add_control( 'mobile_legal', array( 'label' => esc_html__( 'Реквизиты внизу мобильного меню (над контактами)', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXTAREA, 'default' => "ООО «ЛАВКОСМЕТИКС»\nУНП 591058276" ) );
 		$this->add_control( 'mobile_info', array( 'label' => esc_html__( 'Контакты внизу мобильного меню', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXTAREA, 'default' => "+375 (33) 304-10-05\nНайдуса, 1, пом. 208, Гродно" ) );
 		foreach ( array( 'search' => 'Поиск', 'account' => 'Личный кабинет', 'wishlist' => 'Избранное', 'cart' => 'Корзина' ) as $key => $label ) {
 			$this->add_control( 'show_' . $key, array( 'label' => esc_html( $label ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes', 'separator' => 'search' === $key ? 'before' : 'none' ) );
@@ -319,6 +320,9 @@ class Header extends Widget_Base {
 		$wish = (string) ( $s['wishlist_link']['url'] ?? '' );
 		if ( 'yes' === $s['show_wishlist'] && '' !== $wish ) {
 			printf( '<a class="lc-hdr__mlink" href="%1$s">%2$s%3$s</a>', esc_url( $wish ), esc_html( $s['wishlist_label'] ), Icons::svg( 'heart' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+		if ( '' !== trim( (string) ( $s['mobile_legal'] ?? '' ) ) ) {
+			echo '<p class="lc-hdr__mlegal">' . nl2br( esc_html( trim( (string) $s['mobile_legal'] ) ) ) . '</p>';
 		}
 		if ( '' !== trim( (string) $s['mobile_info'] ) ) {
 			echo '<p class="lc-hdr__minfo">' . nl2br( esc_html( $s['mobile_info'] ) ) . '</p>';
