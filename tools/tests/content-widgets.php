@@ -110,7 +110,7 @@ $pages = array(
 	'lc-about-draft'        => array( 'lc-ph--band', 'lc-split', 'lc-split__panel--white', 'lc-stats__value', 'lc-feat--cards', 'lc-feat--strip' ),
 	'lc-delivery-draft'     => array( 'lc-ph', 'lc-icards__card', 'lc-icards__note', 'lc-table__table', 'lc-split__panel--blush', 'lc-split__btn' ),
 	'lc-faq-draft'          => array( 'lc-ph', 'lc-faq__nav', 'lc-faq__group', 'lc-faq__item', 'lc-faq__ico' ),
-	'lc-certificates-draft' => array( 'lc-ph', 'lc-cert__doc', 'lc-cert__seal', 'lc-split__chips', 'lc-chip--soft is-active', 'lc-split__btn' ),
+	'lc-certificates-draft' => array( 'lc-ph', 'lc-cert__doc', 'lc-cert__seal' ),
 );
 $built = array();
 foreach ( $pages as $slug => $classes ) {
@@ -131,7 +131,7 @@ if ( isset( $built['lc-faq-draft'] ) ) {
 }
 if ( isset( $built['lc-certificates-draft'] ) ) {
 	$check( 'certificates page: 8 brands', 8 === substr_count( $built['lc-certificates-draft'], 'lc-cert__brand' ) );
-	$check( 'certificates page: button leads to the gift page', (bool) preg_match( '~href="[^"]*lc-gift-cards-draft/" class="lc-btn lc-btn--primary lc-split__btn"~', $built['lc-certificates-draft'] ) );
+	$check( 'certificates page: declarations only, no gift block', ! str_contains( $built['lc-certificates-draft'], 'lc-split' ) && ! str_contains( $built['lc-certificates-draft'], 'lc-gift-cards-draft' ) );
 }
 if ( isset( $built['lc-delivery-draft'] ) ) {
 	$faq = get_page_by_path( 'lc-faq-draft' );

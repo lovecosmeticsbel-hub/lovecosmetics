@@ -1,9 +1,10 @@
 <?php
 /**
- * Markup of the desktop catalog dropdown (the «Каталог» button of the header): main categories with
- * icons on the left; on the right the subcategories of the active one in columns, or the brands with a
- * search field and an A–Z index. Everything comes from WooCommerce terms; assets/js/mega-menu.js
- * opens it, switches the panes on hover and filters the brands.
+ * Markup of the desktop catalog dropdown (the «Каталог» button of the header): brands, then main
+ * categories with icons on the left; on the right the brands with a search field and an A–Z index, or
+ * the subcategories of the active category in columns. Brands and categories are WooCommerce terms, the
+ * header may add its own items (gift certificates); assets/js/mega-menu.js opens it, switches the panes
+ * on hover and filters the brands.
  */
 
 namespace LoveCosmetics\Widgets\Components;
@@ -17,7 +18,7 @@ final class Mega_Menu {
 
 	/**
 	 * @param string     $id     Id prefix (unique on the page).
-	 * @param array      $nodes  Category_Tree::nodes().
+	 * @param array      $nodes  Category_Tree::nodes(); a node with `icon` (Icons name) shows it instead of a picture.
 	 * @param \WP_Term[] $brands Brands in display order; empty — no brands item.
 	 * @param array      $texts  {label, see_all, brands, brands_url, search, empty, az}
 	 */
@@ -27,15 +28,17 @@ final class Mega_Menu {
 		}
 		$side  = '';
 		$panes = '';
-		foreach ( $nodes as $i => $node ) {
-			$pane   = $id . '-mp' . $node['id'];
-			$side  .= self::side_item( $pane, $node['url'], $node['name'], self::icon( (int) $node['id'], $node['name'] ), 0 === $i );
-			$panes .= self::category_pane( $pane, $node, $texts, 0 === $i );
-		}
 		if ( $brands ) {
 			$pane   = $id . '-mpb';
-			$side  .= self::side_item( $pane, $texts['brands_url'], $texts['brands'], '<span class="lc-mega__icon lc-mega__icon--az" aria-hidden="true">A–Z</span>', ! $nodes );
-			$panes .= self::brands_pane( $pane, $brands, $texts, ! $nodes );
+			$side  .= self::side_item( $pane, $texts['brands_url'], $texts['brands'], '<span class="lc-mega__icon lc-mega__icon--az" aria-hidden="true">A–Z</span>', true );
+			$panes .= self::brands_pane( $pane, $brands, $texts, true );
+		}
+		foreach ( $nodes as $i => $node ) {
+			$pane   = $id . '-mp' . $node['id'];
+			$active = ! $brands && 0 === $i;
+			$icon   = isset( $node['icon'] ) ? '<span class="lc-mega__icon" aria-hidden="true">' . Icons::svg( $node['icon'] ) . '</span>' : self::icon( (int) $node['id'], $node['name'] );
+			$side  .= self::side_item( $pane, $node['url'], $node['name'], $icon, $active );
+			$panes .= self::category_pane( $pane, $node, $texts, $active );
 		}
 		return sprintf(
 			'<div class="lc-mega" id="%1$s-mega" hidden data-lc-mega><div class="lc-mega__scrim" data-lc-mega-close></div><div class="lc-mega__panel" role="region" aria-label="%2$s"><div class="lc-hdr__in lc-mega__in"><ul class="lc-mega__side">%3$s</ul><div class="lc-mega__body">%4$s</div></div></div></div>',

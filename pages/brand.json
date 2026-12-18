@@ -14,6 +14,9 @@
         "brands_link": {
           "url": "@page:lc-brands-draft"
         },
+        "gift_link": {
+          "url": "@page:lc-gift-cards-draft"
+        },
         "wishlist_link": {
           "url": "#"
         },

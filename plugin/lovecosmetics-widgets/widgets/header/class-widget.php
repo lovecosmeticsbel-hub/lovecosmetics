@@ -20,6 +20,7 @@ use LoveCosmetics\Widgets\Components\Mega_Menu;
 use LoveCosmetics\Widgets\Components\Term_Query;
 use LoveCosmetics\Widgets\Cart\Free_Shipping_Note;
 use LoveCosmetics\Widgets\Catalog\Search_Target;
+use LoveCosmetics\Widgets\Gift_Cards\Catalog as Gift_Catalog;
 use LoveCosmetics\Widgets\Wishlist\Wishlist;
 
 defined( 'ABSPATH' ) || exit;
@@ -78,9 +79,10 @@ class Header extends Widget_Base {
 		$this->add_control( 'mobile_menu', array( 'label' => esc_html__( 'Меню для телефона (пусто — то же)', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SELECT, 'options' => self::menu_options(), 'default' => '' ) );
 		$this->add_control( 'catalog_menu', array( 'label' => esc_html__( 'Каталог категорий в мобильном меню', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Пункт «Каталог» вверху мобильного меню: категории и подкатегории товаров по уровням, в порядке из Товары → Категории.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ) );
 		$this->add_control( 'catalog_link', array( 'label' => esc_html__( 'Ссылка «Весь каталог» (пусто — не показывать)', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::URL, 'options' => false, 'condition' => array( 'catalog_menu' => 'yes' ) ) );
-		$this->add_control( 'mega_menu', array( 'label' => esc_html__( 'Кнопка «Каталог» с выпадающим меню (компьютер)', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Слева категории из Товары → Категории, справа их подкатегории и бренды с поиском.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ) );
+		$this->add_control( 'mega_menu', array( 'label' => esc_html__( 'Кнопка «Каталог» с выпадающим меню (компьютер)', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Слева бренды и категории из Товары → Категории, справа бренды с поиском и подкатегории.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ) );
 		$this->add_control( 'mega_brands', array( 'label' => esc_html__( 'Бренды в выпадающем каталоге', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes', 'condition' => array( 'mega_menu' => 'yes' ) ) );
-		$this->add_control( 'brands_link', array( 'label' => esc_html__( 'Страница брендов', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::URL, 'options' => false, 'condition' => array( 'mega_menu' => 'yes', 'mega_brands' => 'yes' ) ) );
+		$this->add_control( 'brands_link', array( 'label' => esc_html__( 'Страница брендов', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Первый пункт каталога на компьютере и в мобильном меню.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::URL, 'options' => false ) );
+		$this->add_control( 'gift_link', array( 'label' => esc_html__( 'Страница подарочных сертификатов (пусто — не показывать)', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Последний пункт каталога на компьютере и в мобильном меню.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::URL, 'options' => false ) );
 		$this->add_control( 'catalog_hide_empty', array( 'label' => esc_html__( 'Скрывать категории без товаров', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SWITCHER, 'default' => '' ) );
 		$this->add_control( 'mobile_legal', array( 'label' => esc_html__( 'Реквизиты внизу мобильного меню (над контактами)', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXTAREA, 'default' => "ООО «ЛАВКОСМЕТИКС»\nУНП 591058276" ) );
 		$this->add_control( 'mobile_info', array( 'label' => esc_html__( 'Контакты внизу мобильного меню', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXTAREA, 'default' => "+375 (33) 304-10-05\nНайдуса, 1, пом. 208, Гродно" ) );
@@ -118,6 +120,9 @@ class Header extends Widget_Base {
 			'brands_title'     => array( 'Бренды в каталоге', 'Бренды' ),
 			'brands_search'    => array( 'Поиск бренда', 'Найти бренд' ),
 			'brands_empty'     => array( 'Бренд не найден', 'Таких брендов нет' ),
+			'gift_title'       => array( 'Подарочные сертификаты в каталоге', 'Подарочные сертификаты' ),
+			'gift_ecert'       => array( 'Сертификаты: электронный', 'Электронный сертификат' ),
+			'gift_card'        => array( 'Сертификаты: карта', 'Пластиковая карта' ),
 			'brands_az'        => array( 'Алфавит брендов (для экранных дикторов)', 'Бренды по алфавиту' ),
 		);
 		foreach ( $texts as $key => [ $label, $default ] ) {
@@ -330,10 +335,37 @@ class Header extends Widget_Base {
 		echo '</div>' . $catalog . '</div></div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Catalog_Menu.
 	}
 
+	/** Catalog item of the gift page in the Category_Tree::nodes() format; null without a link. */
+	private function gift_node( array $s ): ?array {
+		$url = (string) ( $s['gift_link']['url'] ?? '' );
+		if ( '' === $url ) {
+			return null;
+		}
+		$kind = static fn( string $key, string $name ): array => array( 'id' => 'gift-' . $key, 'name' => $name, 'url' => add_query_arg( 'lc-kind', $key, $url ) . '#lc-gift', 'children' => array() );
+		return array(
+			'id'       => 'gift',
+			'name'     => (string) $s['gift_title'],
+			'url'      => $url,
+			'icon'     => 'gift',
+			'children' => array( $kind( Gift_Catalog::ECERT, (string) $s['gift_ecert'] ), $kind( Gift_Catalog::CARD, (string) $s['gift_card'] ) ),
+		);
+	}
+
+	/** Phone catalog: brands page first, categories, gift page last (plain links, no screens of their own). */
+	private function phone_nodes( array $s, array $nodes ): array {
+		$brands = (string) ( $s['brands_link']['url'] ?? '' );
+		$gift   = $this->gift_node( $s );
+		return array_merge(
+			'' !== $brands ? array( array( 'id' => 'brands', 'name' => (string) $s['brands_title'], 'url' => $brands, 'children' => array() ) ) : array(),
+			$nodes,
+			$gift ? array( array( 'children' => array() ) + $gift ) : array()
+		);
+	}
+
 	private function catalog_screens( array $s, string $id, array $nodes ): string {
 		return Catalog_Menu::html(
 			$id,
-			$nodes,
+			$this->phone_nodes( $s, $nodes ),
 			array(
 				'title'   => (string) $s['catalog_title'],
 				'all'     => (string) $s['catalog_all'],
@@ -346,9 +378,10 @@ class Header extends Widget_Base {
 
 	private function mega_menu( array $s, string $id, array $nodes ): string {
 		$brands = 'yes' === ( $s['mega_brands'] ?? '' ) ? Term_Query::terms( 'product_brand', array( 'orderby' => 'name', 'hide_empty' => true ) ) : array();
+		$gift   = $this->gift_node( $s );
 		return Mega_Menu::html(
 			$id,
-			$nodes,
+			$gift ? array_merge( $nodes, array( $gift ) ) : $nodes,
 			$brands,
 			array(
 				'label'      => (string) $s['catalog_btn'],

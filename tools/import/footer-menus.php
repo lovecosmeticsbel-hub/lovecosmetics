@@ -14,7 +14,7 @@ $lc_menus = array(
 	),
 	'lc-footer-help'  => array(
 		'name'  => 'LC Футер: Покупателям',
-		'items' => array( 'Оплата и доставка' => 'lc-delivery-draft', 'FAQ' => 'lc-faq-draft', 'Сертификаты' => 'lc-certificates-draft', 'Личный кабинет' => 'my-account' ),
+		'items' => array( 'Оплата и доставка' => 'lc-delivery-draft', 'FAQ' => 'lc-faq-draft', 'Декларации' => 'lc-certificates-draft', 'Подарочные сертификаты' => 'lc-gift-cards-draft', 'Личный кабинет' => 'my-account' ),
 	),
 	'lc-footer-about' => array(
 		'name'  => 'LC Футер: LoveCosmetics',

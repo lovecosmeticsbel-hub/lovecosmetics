@@ -84,7 +84,13 @@ preg_match_all( '~>([^<>]+)</a>~', $nav[0] ?? '', $items );
 $check( 'desktop menu: Акции, Блог, Контакты (categories and brands are in the dropdown)', array( 'Акции', 'Блог', 'Контакты' ) === $items[1], implode( ', ', $items[1] ) );
 $check( '«Каталог» button right after the logo, before the menu', (bool) preg_match( '~</a><button type="button" class="lc-hdr__catbtn" aria-expanded="false" aria-controls="([^"]+)-mega" data-lc-mega-toggle>.*?<span>Каталог</span></button><nav class="lc-hdr__nav"~s', $out, $btn ) );
 $check( 'the button controls the dropdown, hidden until opened', isset( $btn[1] ) && str_contains( $out, '<div class="lc-mega" id="' . $btn[1] . '-mega" hidden data-lc-mega>' ) );
-$check( 'dropdown brands link to the brands page', (bool) preg_match( '~class="lc-mega__top" href="[^"]+/lc-brands-draft/"[^>]*>.*?Бренды~s', $out ) );
+$check( 'dropdown brands link to the brands page', (bool) preg_match( '~class="lc-mega__top is-active" href="[^"]+/lc-brands-draft/"[^>]*>.*?Бренды~s', $out ) );
+preg_match_all( '~<span class="lc-mega__name">([^<]+)</span>~', $out, $sides );
+$check( 'dropdown: brands first, gift certificates last', 'Бренды' === ( $sides[1][0] ?? '' ) && 'Подарочные сертификаты' === end( $sides[1] ), implode( ', ', $sides[1] ) );
+$check( 'gift pane links to both kinds', str_contains( $out, '/lc-gift-cards-draft/?lc-kind=ecert#lc-gift">Электронный сертификат</a>' ) && str_contains( $out, '/lc-gift-cards-draft/?lc-kind=card#lc-gift">Пластиковая карта</a>' ) );
+preg_match( '~id="[^"]+-cat" hidden data-lc-screen>.*?</ul>~s', $out, $screen );
+preg_match_all( '~class="lc-hdr__crow[^"]*"[^>]*>([^<]+)<~', $screen[0] ?? '', $rows );
+$check( 'phone catalog: whole catalog, brands, categories, gift certificates', array( 'Весь каталог', 'Бренды' ) === array_slice( $rows[1], 0, 2 ) && 'Подарочные сертификаты' === end( $rows[1] ), implode( ', ', $rows[1] ) );
 $check( 'dropdown script is loaded with the header', in_array( 'lcw-mega-menu', ( new LoveCosmetics\Widgets\Widgets_Lib\Header() )->get_script_depends(), true ) );
 
 WP_CLI::log( 'Desktop catalog dropdown' );
@@ -92,9 +98,9 @@ $brands = Term_Query::terms( 'product_brand', array( 'orderby' => 'name', 'hide_
 $texts  = array( 'label' => 'Каталог', 'see_all' => 'Смотреть все', 'brands' => 'Бренды', 'brands_url' => home_url( '/brendy/' ), 'search' => 'Найти бренд', 'empty' => 'Нет', 'az' => 'Алфавит' );
 $mega   = Mega_Menu::html( 'd', $tree, $brands, $texts );
 preg_match_all( '~<(?:a|button) class="lc-mega__top[^"]*"[^>]*>.*?<span class="lc-mega__name">([^<]+)</span>~s', $mega, $tops );
-$check( 'left column: main categories in shop order, then brands', array_merge( $names( $tree ), array( 'Бренды' ) ) === $tops[1], implode( ', ', $tops[1] ) );
+$check( 'left column: brands, then main categories in shop order', array_merge( array( 'Бренды' ), $names( $tree ) ) === $tops[1], implode( ', ', $tops[1] ) );
 $check( 'every main category has an icon', count( $tree ) + 1 === substr_count( $mega, '<span class="lc-mega__icon' ) );
-$check( 'first category active, its pane shown, the others hidden', str_contains( $mega, '<a class="lc-mega__top is-active" href="' . esc_url( $face['url'] ) . '"' ) && str_contains( $mega, '<section class="lc-mega__pane" id="d-mp' . $face['id'] . '">' ) && count( $tree ) === substr_count( $mega, '" hidden>' ) );
+$check( 'brands active, their pane shown, the others hidden', str_contains( $mega, '<a class="lc-mega__top is-active" href="' . esc_url( $texts['brands_url'] ) . '"' ) && str_contains( $mega, '<section class="lc-mega__pane lc-mega__pane--brands" id="d-mpb">' ) && count( $tree ) === substr_count( $mega, '" hidden>' ) );
 $cleansing = $find( $face['children'], 'Очищение' );
 $check( 'subcategory is a column heading link with its children', (bool) preg_match( '~<a class="lc-mega__head" href="' . preg_quote( esc_url( $cleansing['url'] ), '~' ) . '">Очищение</a><ul><li><a href="[^"]+">' . preg_quote( esc_html( $cleansing['children'][0]['name'] ), '~' ) . '</a>~', $mega ) );
 $links = 0;

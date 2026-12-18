@@ -135,14 +135,6 @@ if ( $gift instanceof WP_Post ) {
 	$check( 'photo background', str_contains( $promo, 'lc-gpromo__img' ) );
 }
 
-WP_CLI::log( 'Certificates page (declarations)' );
-$page  = get_page_by_path( 'lc-certificates-draft' );
-$html  = $page instanceof WP_Post ? Page_Content::html( $page->ID ) : '';
-preg_match( '~<section[^>]*lc-split[\s\S]*?</section>~', $html, $split );
-$split = $split[0] ?? '';
-$check( 'gift chips lead to the gift page with a sum', str_contains( $split, 'lc-gift-cards-draft/?lc-sum=200#lc-gift' ) );
-$check( 'no direct add-to-cart left', ! str_contains( $split, 'add-to-cart=' ) );
-
 WP_CLI::log( "\n$lc_passed passed, $lc_failed failed" );
 if ( $lc_failed ) {
 	WP_CLI::halt( 1 );

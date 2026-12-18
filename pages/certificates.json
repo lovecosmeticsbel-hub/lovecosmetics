@@ -1,5 +1,5 @@
 {
-  "title": "LC черновик: Сертификаты",
+  "title": "LC черновик: Декларации",
   "slug": "lc-certificates-draft",
   "status": "publish",
   "sections": [
@@ -59,65 +59,6 @@
             "source": "none"
           }
         ]
-      }
-    },
-    {
-      "widget": "lc-split",
-      "settings": {
-        "image": "@media:gift-card-100",
-        "image_alt": "Подарочный сертификат LoveCosmetics",
-        "photo_side": "right",
-        "panel": "blush",
-        "title": "Подарочные сертификаты",
-        "text": "<p>Электронные и пластиковые, номиналом от 50 до 500 Br. Выберите сумму — откроется страница сертификатов.</p>",
-        "chips": [
-          {
-            "text": "50 Br",
-            "active": "",
-            "link_type": "url",
-            "link": {
-              "url": "@page:lc-gift-cards-draft?lc-sum=50#lc-gift"
-            }
-          },
-          {
-            "text": "100 Br",
-            "active": "yes",
-            "link_type": "url",
-            "link": {
-              "url": "@page:lc-gift-cards-draft?lc-sum=100#lc-gift"
-            }
-          },
-          {
-            "text": "200 Br",
-            "active": "",
-            "link_type": "url",
-            "link": {
-              "url": "@page:lc-gift-cards-draft?lc-sum=200#lc-gift"
-            }
-          },
-          {
-            "text": "300 Br",
-            "active": "",
-            "link_type": "url",
-            "link": {
-              "url": "@page:lc-gift-cards-draft?lc-sum=300#lc-gift"
-            }
-          },
-          {
-            "text": "500 Br",
-            "active": "",
-            "link_type": "url",
-            "link": {
-              "url": "@page:lc-gift-cards-draft?lc-sum=500#lc-gift"
-            }
-          }
-        ],
-        "btn_text": "Выбрать сертификат",
-        "btn_style": "primary",
-        "btn_link_type": "url",
-        "btn_link": {
-          "url": "@page:lc-gift-cards-draft"
-        }
       }
     }
   ]

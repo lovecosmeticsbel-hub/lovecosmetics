@@ -35,7 +35,7 @@ const LCD_SPECS = array(
 	'delivery'               => array( 'oplata-i-dostavka', 'Оплата и доставка' ),
 	'faq'                    => array( 'faq-page', 'Вопросы и ответы' ),
 	'gift-cards'             => array( 'podarochnye-sertifikaty', 'Подарочные сертификаты' ),
-	'certificates'           => array( 'sertifikaty', 'Сертификаты' ),
+	'certificates'           => array( 'sertifikaty', 'Декларации' ),
 	'contacts'               => array( 'contact-us', 'Контакты' ),
 	'blog'                   => array( 'blog', 'Журнал' ),
 	'home'                   => array( 'main-home', 'Главная' ),
@@ -177,7 +177,7 @@ function lcd_menus(): void {
 	lcd_menu( 'lc-footer-help', 'LC Футер: Покупателям', array(
 		array( 'Оплата и доставка', 'page', 'oplata-i-dostavka' ),
 		array( 'FAQ', 'page', 'faq-page' ),
-		array( 'Сертификаты', 'page', 'sertifikaty' ),
+		array( 'Декларации', 'page', 'sertifikaty' ),
 		array( 'Подарочные сертификаты', 'page', 'podarochnye-sertifikaty' ),
 		array( 'Личный кабинет', 'page', 'my-account' ),
 	) );
