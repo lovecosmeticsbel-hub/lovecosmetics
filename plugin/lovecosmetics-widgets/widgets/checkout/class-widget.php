@@ -63,7 +63,7 @@ class Checkout extends Widget_Base {
 	}
 
 	protected function extra_scripts(): array {
-		return array( 'wc-checkout' );
+		return array( 'wc-checkout', \LoveCosmetics\Widgets\Evropochta\Store_Picker::SCRIPT );
 	}
 
 	protected function register_controls() {

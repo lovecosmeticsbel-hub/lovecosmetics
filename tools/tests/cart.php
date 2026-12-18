@@ -181,7 +181,7 @@ $check( 'product card shows the same −59%', 59 === LoveCosmetics\Widgets\Compo
 WC()->cart->remove_coupon( 'lc-test-ten' );
 WC()->cart->empty_cart();
 $threshold = LoveCosmetics\Widgets\Shipping\Free_Threshold::lowest();
-$check( 'lowest free delivery sum = 100 (Минск, sample delivery)', null !== $threshold && $same( $threshold, 100 ), (string) $threshold );
+$check( 'lowest free delivery sum = 100 (Европочта, sample delivery)', null !== $threshold && $same( $threshold, 100 ), (string) $threshold );
 update_option( LoveCosmetics\Widgets\Shipping\Free_Threshold_Setting::OPTION, '120' );
 $free_threshold_reset = static function (): void {
 	( new ReflectionProperty( LoveCosmetics\Widgets\Shipping\Free_Threshold::class, 'cached' ) )->setValue( null, null );

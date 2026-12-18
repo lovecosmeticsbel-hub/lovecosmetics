@@ -64,6 +64,17 @@
 .lc-co .lc-co-opt__text{flex:1;min-width:0;font-size:15px;color:var(--lc-color-heading)}
 .lc-co .lc-co-opt .lc-rate-note{display:block;margin-top:2px;font-size:12px;color:var(--lc-color-text-muted)}
 .lc-co .lc-co-opt__price{font-family:var(--lc-font-heading);font-size:14px;color:var(--lc-co-accent);white-space:nowrap}
+.lc-co .lc-ep{margin-top:14px;padding:16px 18px;border-radius:var(--lc-radius-sm);background:var(--lc-color-surface-soft)}
+.lc-co .lc-ep__title{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--lc-color-heading)}
+.lc-co .lc-ep__row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+.lc-co .lc-ep__field{display:grid;gap:4px;margin:0;font-size:13px;color:var(--lc-color-text-muted)}
+.lc-co .lc-ep__field select{width:100%;min-width:0;min-height:48px;padding:12px 14px;border:1px solid var(--lc-color-border-strong);border-radius:var(--lc-radius-sm);background-color:#fff;font:inherit;font-size:15px;color:var(--lc-color-heading)}
+.lc-co .lc-ep__field select:focus{outline:0;border-color:var(--lc-co-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--lc-co-accent) 12%,transparent)}
+.lc-co .lc-ep__field select:disabled{opacity:.6}
+.lc-co .lc-ep__info{margin:8px 0 0;font-size:12px;color:var(--lc-color-text-muted)}
+.lc-co .lc-ep__info:empty{display:none}
+.lc-co .lc-ep.is-empty .lc-ep__row{display:none}
+@media (max-width:640px){.lc-co .lc-ep__row{grid-template-columns:1fr}}
 .lc-co .woocommerce-shipping-fields{margin-top:20px}
 .lc-co #ship-to-different-address{margin:0;font-size:inherit}
 .lc-co .woocommerce-shipping-fields .shipping_address{margin-top:16px}

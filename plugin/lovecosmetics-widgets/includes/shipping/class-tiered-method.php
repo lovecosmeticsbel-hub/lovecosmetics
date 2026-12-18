@@ -14,12 +14,25 @@ class Tiered_Method extends \WC_Shipping_Method {
 	public const ID = 'lc_tiered';
 
 	public function __construct( $instance_id = 0 ) {
-		$this->id                 = self::ID;
+		$this->id                 = static::ID;
 		$this->instance_id        = absint( $instance_id );
-		$this->method_title       = __( 'LC: доставка по сумме заказа', 'lovecosmetics-widgets' );
-		$this->method_description = __( 'Стоимость зависит от суммы заказа (например, 7 Br, бесплатно от 100 Br). Можно ограничить способы оплаты для этой доставки.', 'lovecosmetics-widgets' );
+		$this->method_title       = $this->label();
+		$this->method_description = $this->description();
 		$this->supports           = array( 'shipping-zones', 'instance-settings', 'instance-settings-modal' );
 		$this->init();
+	}
+
+	/** Ids of LC deliveries priced by Tiers: this method and the ones built on it. */
+	public static function ids(): array {
+		return array( self::ID, \LoveCosmetics\Widgets\Evropochta\Method::ID, \LoveCosmetics\Widgets\Evropochta\Courier_Method::ID );
+	}
+
+	protected function label(): string {
+		return __( 'LC: доставка по сумме заказа', 'lovecosmetics-widgets' );
+	}
+
+	protected function description(): string {
+		return __( 'Стоимость зависит от суммы заказа (например, 7 Br, бесплатно от 100 Br). Можно ограничить способы оплаты для этой доставки.', 'lovecosmetics-widgets' );
 	}
 
 	private function init(): void {
@@ -29,7 +42,7 @@ class Tiered_Method extends \WC_Shipping_Method {
 		add_action( 'woocommerce_update_options_shipping_' . $this->id, array( $this, 'process_admin_options' ) );
 	}
 
-	private function fields(): array {
+	protected function fields(): array {
 		return array(
 			'title'      => array(
 				'title'   => __( 'Название', 'lovecosmetics-widgets' ),
@@ -95,7 +108,7 @@ class Tiered_Method extends \WC_Shipping_Method {
 	}
 
 	public function calculate_shipping( $package = array() ) {
-		$sum  = (float) ( $package['contents_cost'] ?? 0 );
+		$sum  = Package_Sum::of( (array) $package );
 		$cost = Tiers::cost( $this->tiers(), $sum );
 		if ( null === $cost ) {
 			return;

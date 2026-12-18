@@ -59,7 +59,7 @@ final class Payment_Rules {
 		}
 		foreach ( (array) WC()->session->get( 'chosen_shipping_methods', array() ) as $rate_id ) {
 			[ $id, $instance ] = array_pad( explode( ':', (string) $rate_id ), 2, 0 );
-			if ( Tiered_Method::ID === $id && (int) $instance > 0 ) {
+			if ( in_array( $id, Tiered_Method::ids(), true ) && (int) $instance > 0 ) {
 				$method = \WC_Shipping_Zones::get_shipping_method( (int) $instance );
 				if ( $method instanceof Tiered_Method && $method->payments() ) {
 					return $method;

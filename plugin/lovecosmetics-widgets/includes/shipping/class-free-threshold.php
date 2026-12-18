@@ -13,8 +13,9 @@ final class Free_Threshold {
 
 	/** Per-method readers of "free from" sums; a method without one gives none. */
 	private const READERS = array(
-		Tiered_Method::ID => 'tiered',
-		'free_shipping'   => 'woo_free',
+		Tiered_Method::ID                               => 'tiered',
+		\LoveCosmetics\Widgets\Evropochta\Method::ID => 'tiered',
+		'free_shipping'                                 => 'woo_free',
 	);
 
 	private static ?float $cached = null;

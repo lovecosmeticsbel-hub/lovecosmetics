@@ -1,9 +1,12 @@
 <?php
 /**
- * LOCAL TEST DATA ONLY. Delivery and payment like the store's:
- *  - zone "Минск" (Belarus, postcodes 220*): courier, pickup, Европочта, Белпочта;
- *  - zone "Беларусь": Европочта, Белпочта;
- *  - costs by order sum (LC: доставка по сумме заказа), Белпочта — only ЕРИП;
+ * LOCAL TEST DATA ONLY. Delivery and payment as the owner set them (18.12.2026, docs/spec/delivery-checkout.md):
+ * one zone "Беларусь", prices in the price column, not in the names, in this order:
+ *  - Самовывоз (Гродно, Найдуса 1) — free;
+ *  - Европочта to an office (lc_evropochta) — 6.34 Br, free from 100 Br;
+ *  - Европочта by courier (lc_evropochta_courier) — always 12.94 Br;
+ *  - Белпочта — 7 Br, free from 100 Br, shipped only after the order is paid via ЕРИП (only the ЕРИП gateway);
+ *  - Доставка по г. Гродно — 7 Br, free from 100 Br;
  *  - built-in test gateways renamed: bacs → «ЕРИП (тест)», cheque → «Картой онлайн (тест)», cod → «При получении».
  * Everything created is recorded in the option lc_sample_delivery and can be undone:
  *   tools/wp.sh eval-file /tools/import/sample-delivery.php --user=admin
@@ -24,22 +27,17 @@ const LC_GATEWAYS = array(
 	'cod'    => array( 'При получении', 'Наличными или картой курьеру.' ),
 );
 
-/** zone => [ [title, note, tiers, payments, notice] ] ; 'pickup' = WooCommerce local pickup. */
-const LC_ZONES = array(
-	'Минск'    => array(
-		'postcodes' => array( '220*' ),
-		'methods'   => array(
-			array( 'Курьер по Минску', 'Завтра, 10:00–22:00', "0 = 7\n100 = 0", array(), '' ),
-			'pickup',
-			array( 'Европочта', '2–3 дня, до отделения', "0 = 5\n80 = 3\n150 = 0", array(), '' ),
-			array( 'Белпочта', '3–5 дней по Беларуси', "0 = 6\n150 = 0", array( 'bacs' ), 'При доставке Белпочтой доступна только оплата через ЕРИП.' ),
-		),
-	),
+/** zone => [ [method id, title, note, tiers, payments, notice] ] ; 'pickup' = WooCommerce local pickup. */
+const LC_PICKUP = 'Самовывоз – г. Гродно, Найдуса 1, пом. 208 (2 этаж, ТЦ ABC)';
+const LC_ZONES  = array(
 	'Беларусь' => array(
 		'postcodes' => array(),
 		'methods'   => array(
-			array( 'Европочта', '2–4 дня, до отделения', "0 = 5\n80 = 3\n150 = 0", array(), '' ),
-			array( 'Белпочта', '3–5 дней по Беларуси', "0 = 6\n150 = 0", array( 'bacs' ), 'При доставке Белпочтой доступна только оплата через ЕРИП.' ),
+			'pickup',
+			array( 'lc_evropochta', 'Европочта (на пункт выдачи)', 'До отделения', "0 = 6.34\n100 = 0", array(), '' ),
+			array( 'lc_evropochta_courier', 'Европочта (курьер, до двери)', 'Бесплатная доставка от 100 Br не действует', '0 = 12.94', array(), '' ),
+			array( 'lc_tiered', 'Белпочта', 'Отправка после оплаты через ЕРИП', "0 = 7\n100 = 0", array( 'bacs' ), 'Белпочтой отправляем только после оплаты заказа через ЕРИП.' ),
+			array( 'lc_tiered', 'Доставка по г. Гродно', '', "0 = 7\n100 = 0", array(), '' ),
 		),
 	),
 );
@@ -78,13 +76,13 @@ function lc_delivery_apply(): void {
 function lc_delivery_add_method( WC_Shipping_Zone $zone, $spec ): void {
 	if ( 'pickup' === $spec ) {
 		$instance = $zone->add_shipping_method( 'local_pickup' );
-		update_option( 'woocommerce_local_pickup_' . $instance . '_settings', array( 'title' => 'Самовывоз', 'cost' => '', 'tax_status' => 'none' ) );
+		update_option( 'woocommerce_local_pickup_' . $instance . '_settings', array( 'title' => LC_PICKUP, 'cost' => '', 'tax_status' => 'none' ) );
 		return;
 	}
-	[ $title, $note, $tiers, $payments, $notice ] = $spec;
-	$instance = $zone->add_shipping_method( 'lc_tiered' );
+	[ $id, $title, $note, $tiers, $payments, $notice ] = $spec;
+	$instance = $zone->add_shipping_method( $id );
 	update_option(
-		'woocommerce_lc_tiered_' . $instance . '_settings',
+		'woocommerce_' . $id . '_' . $instance . '_settings',
 		array( 'title' => $title, 'note' => $note, 'tiers' => $tiers, 'payments' => $payments, 'pay_notice' => $notice, 'tax_status' => 'none' )
 	);
 }

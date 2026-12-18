@@ -24,11 +24,11 @@ $check = static function ( string $name, bool $ok, string $detail = '' ) use ( &
 	WP_CLI::log( "  FAIL {$name}" . ( '' !== $detail ? " — {$detail}" : '' ) );
 };
 
-/** Instance id of a sample LC delivery by title in the zone that matches a Minsk postcode. */
+/** Instance id of a sample LC delivery by title in the zone "Беларусь" (tools/import/sample-delivery.php). */
 $instance = static function ( string $title ): int {
 	foreach ( WC_Shipping_Zones::get_zones() as $zone ) {
 		foreach ( $zone['shipping_methods'] as $method ) {
-			if ( 'lc_tiered' === $method->id && $title === $method->get_title() && 'Минск' === $zone['zone_name'] ) {
+			if ( str_starts_with( $method->id, 'lc_' ) && $title === $method->get_title() && 'Беларусь' === $zone['zone_name'] ) {
 				return (int) $method->instance_id;
 			}
 		}
@@ -70,34 +70,33 @@ WC()->cart->calculate_shipping();
 WC()->cart->calculate_totals();
 
 $belpost  = $instance( 'Белпочта' );
-$europost = $instance( 'Европочта' );
+$europost = $instance( 'Европочта (на пункт выдачи)' );
 $check( 'sample deliveries exist (run sample-delivery.php)', $belpost > 0 && $europost > 0 );
 
 $rates = array_keys( WC()->shipping()->get_packages()[0]['rates'] ?? array() );
-$check( 'Минск zone offers Белпочта', in_array( 'lc_tiered:' . $belpost, $rates, true ), implode( ', ', $rates ) );
+$check( 'Беларусь zone offers Белпочта', in_array( 'lc_tiered:' . $belpost, $rates, true ), implode( ', ', $rates ) );
 
-$all  = $gateways_for( 'lc_tiered:' . $europost );
+$all  = $gateways_for( 'lc_evropochta:' . $europost );
 $only = $gateways_for( 'lc_tiered:' . $belpost );
 $check( 'Европочта: all gateways', count( $all ) >= 2, implode( ', ', $all ) );
 $check( 'Белпочта: only ЕРИП (bacs)', array( 'bacs' ) === $only, implode( ', ', $only ) );
 
 $sum   = (float) WC()->cart->get_subtotal();
-$rate  = WC()->shipping()->get_packages()[0]['rates'][ 'lc_tiered:' . $europost ] ?? null;
-$check( 'Европочта cost follows the tiers', $rate && (float) $rate->get_cost() === Tiers::cost( Tiers::parse( "0 = 5\n80 = 3\n150 = 0" ), $sum ), $rate ? $rate->get_cost() . " at {$sum}" : 'no rate' );
+$rate  = WC()->shipping()->get_packages()[0]['rates'][ 'lc_evropochta:' . $europost ] ?? null;
+$check( 'Европочта cost follows the tiers', $rate && (float) $rate->get_cost() === Tiers::cost( Tiers::parse( "0 = 6.34\n100 = 0" ), $sum ), $rate ? $rate->get_cost() . " at {$sum}" : 'no rate' );
 
 WP_CLI::log( 'Free delivery progress' );
 $progress = 'LoveCosmetics\Widgets\Cart\Shipping_Progress';
-$courier  = $instance( 'Курьер по Минску' );
-WC()->session->set( 'chosen_shipping_methods', array( 'lc_tiered:' . $courier ) );
+WC()->session->set( 'chosen_shipping_methods', array( 'lc_evropochta:' . $europost ) );
 WC()->cart->calculate_totals();
 $p = $progress::get();
 if ( $sum < 100 ) {
-	$check( 'below 100: amount left to free courier', $p && abs( $p['left'] - ( 100 - $sum ) ) < 0.01, wp_json_encode( $p ) );
+	$check( 'below 100: amount left to free Европочта', $p && abs( $p['left'] - ( 100 - $sum ) ) < 0.01, wp_json_encode( $p ) );
 }
 WC()->cart->set_quantity( array_key_first( WC()->cart->get_cart() ), (int) ceil( 150 / max( 1, (float) $product->get_price() ) ) + 1 );
 WC()->cart->calculate_totals();
 $p = $progress::get();
-$check( 'from 100: free courier, full bar', $p && 0.0 === (float) $p['left'] && 100 === $p['percent'], wp_json_encode( $p ) );
+$check( 'from 100: free Европочта, full bar', $p && 0.0 === (float) $p['left'] && 100 === $p['percent'], wp_json_encode( $p ) );
 WC()->cart->set_quantity( array_key_first( WC()->cart->get_cart() ), 1 );
 WC()->cart->calculate_totals();
 
@@ -107,7 +106,7 @@ $context = 'LoveCosmetics\Widgets\Checkout\Context';
 $check( 'context class exists', class_exists( $context ) );
 
 if ( class_exists( $context ) ) {
-	WC()->session->set( 'chosen_shipping_methods', array( 'lc_tiered:' . $europost ) );
+	WC()->session->set( 'chosen_shipping_methods', array( 'lc_evropochta:' . $europost ) );
 	add_filter( 'woocommerce_is_checkout', '__return_true' );
 
 	$plain = do_shortcode( '[woocommerce_checkout]' );
@@ -137,7 +136,7 @@ if ( class_exists( $context ) ) {
 	foreach ( $must as $name => $needle ) {
 		$check( "{$name} present", str_contains( $html, $needle ) );
 	}
-	$check( 'shipping radios printed once', 1 === substr_count( $html, 'value="lc_tiered:' . $europost . '"' ) );
+	$check( 'shipping radios printed once', 1 === substr_count( $html, 'value="lc_evropochta:' . $europost . '"' ) );
 
 	WP_CLI::log( 'AJAX refresh (update_order_review)' );
 	$_POST['post_data'] = 'billing_country=BY&lc_checkout=1';
@@ -157,7 +156,7 @@ if ( class_exists( $context ) ) {
 
 	WP_CLI::log( 'Payment step hidden (pay after the manager\'s call)' );
 	unset( $_POST['post_data'] );
-	WC()->session->set( 'chosen_shipping_methods', array( 'lc_tiered:' . $europost ) );
+	WC()->session->set( 'chosen_shipping_methods', array( 'lc_evropochta:' . $europost ) );
 	WC()->session->set( 'chosen_payment_method', 'bacs' );
 	$context::begin( array( 'payment_step' => 'hide', 'pay_later' => 'Менеджер свяжется с вами.' ) );
 	$hidden = do_shortcode( '[woocommerce_checkout]' );

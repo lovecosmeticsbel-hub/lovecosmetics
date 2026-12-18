@@ -1,11 +1,13 @@
 <?php
 /**
  * Delivery of an order for the emails: the chosen method, its cost, the term note of the
- * «LC: доставка по сумме заказа» method, and where it goes — the shipping address, or the pickup
- * point for pickup methods.
+ * «LC: доставка по сумме заказа» method, and where it goes — the shipping address, the pickup
+ * point for pickup methods, or the picked Европочта office.
  */
 
 namespace LoveCosmetics\Widgets\Emails;
+
+use LoveCosmetics\Widgets\Evropochta\Store_Choice;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -50,7 +52,7 @@ final class Delivery {
 			'name'  => implode( ', ', array_unique( $names ) ),
 			'cost'  => $cost,
 			'note'  => $note,
-			'place' => self::PICKUP === $kind ? implode( ', ', array_unique( array_filter( $place ) ) ) : self::address( $order ),
+			'place' => self::PICKUP === $kind ? implode( ', ', array_unique( array_filter( $place ) ) ) : ( Store_Choice::order_office( $order ) ?: self::address( $order ) ),
 		);
 	}
 

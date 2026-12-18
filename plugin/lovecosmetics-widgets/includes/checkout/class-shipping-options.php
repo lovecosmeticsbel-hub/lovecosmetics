@@ -44,6 +44,8 @@ final class Shipping_Options {
 			self::rate( $index, $rate, $rate->get_id() === $chosen );
 		}
 		echo '</div>';
+		/** Extra choices of the chosen delivery (e.g. the Европочта office), re-rendered with the options. */
+		do_action( 'lcw_checkout_after_shipping_rates', $rates[ $chosen ], $index );
 	}
 
 	private static function rate( int $index, \WC_Shipping_Rate $rate, bool $checked ): void {

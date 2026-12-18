@@ -81,7 +81,9 @@ final class Plugin {
 		Search_Controller::register_hooks();
 		Cli\Page_Command::register();
 		Shipping\Payment_Rules::register_hooks();
+		Shipping\Package_Sum::register_hooks();
 		Shipping\Free_Threshold_Setting::register_hooks();
+		Evropochta\Evropochta::register_hooks();
 		Components\Cart_Count::register_hooks();
 		Cart\Free_Shipping_Note::register_hooks();
 		Cart\Buy_Link::register_hooks();
@@ -152,6 +154,8 @@ final class Plugin {
 
 	public function register_shipping_methods( array $methods ): array {
 		$methods[ Shipping\Tiered_Method::ID ] = Shipping\Tiered_Method::class;
+		$methods[ Evropochta\Method::ID ]         = Evropochta\Method::class;
+		$methods[ Evropochta\Courier_Method::ID ] = Evropochta\Courier_Method::class;
 		return $methods;
 	}
 

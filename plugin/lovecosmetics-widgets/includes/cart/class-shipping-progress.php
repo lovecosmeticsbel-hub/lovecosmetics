@@ -25,7 +25,7 @@ final class Shipping_Progress {
 		if ( isset( $meta['lc_next_from'] ) ) {
 			return self::view( $sum, (float) $meta['lc_next_from'], (float) ( $meta['lc_next_cost'] ?? 0 ) );
 		}
-		if ( $rate && 'lc_tiered' === $rate->get_method_id() && (float) $rate->get_cost() <= 0 ) {
+		if ( $rate && in_array( $rate->get_method_id(), \LoveCosmetics\Widgets\Shipping\Tiered_Method::ids(), true ) && (float) $rate->get_cost() <= 0 ) {
 			return array( 'left' => 0.0, 'target' => $sum, 'cost' => 0.0, 'percent' => 100 );
 		}
 		return null;

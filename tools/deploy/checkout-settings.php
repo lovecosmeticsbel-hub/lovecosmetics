@@ -15,8 +15,8 @@ const LCCS_COUNTRIES = array( 'BY', 'RU', 'UA', 'PL', 'LT', 'LV', 'KZ', 'AM', 'A
 
 const LCCS_BELPOST = array(
 	'title'      => 'Белпочта',
-	'note'       => 'Оплата только через ЕРИП',
-	'tiers'      => '0 = 0',
+	'note'       => 'Отправка после оплаты через ЕРИП',
+	'tiers'      => "0 = 7\n100 = 0",
 	'payments'   => array(),
 	'pay_notice' => '',
 	'tax_status' => 'none',
