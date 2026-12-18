@@ -9,6 +9,8 @@
 
 namespace LoveCosmetics\Widgets\Components;
 
+use LoveCosmetics\Widgets\Stock_Alerts\Stock_Alerts;
+
 defined( 'ABSPATH' ) || exit;
 
 final class Product_Card {
@@ -60,6 +62,9 @@ final class Product_Card {
 			// Extra attributes of the card element (leading space, escaped by the integration), e.g. analytics data.
 			'attrs'      => (string) apply_filters( 'lcw/card/item_attr', '', $product, (string) ( $opts['list_name'] ?? '' ) ),
 		);
+
+		// For every card, not only sold-out ones: the next catalog page comes by AJAX and may have them.
+		Stock_Alerts::enqueue();
 
 		$template = locate_template( 'lovecosmetics-widgets/product-card.php' ) ?: LCW_DIR . 'templates/product-card.php';
 

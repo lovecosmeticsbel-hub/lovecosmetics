@@ -1,0 +1,26 @@
+/* Back-in-stock alerts: guest dialog, notice, the product page button. */
+.lc.lc-alert{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:32px;border:0;border-radius:var(--lc-radius-md,20px);background:var(--lc-color-surface);color:var(--lc-color-text);box-shadow:var(--lc-shadow-2);overflow:auto}
+.lc.lc-alert::backdrop{background:rgba(40,20,25,.5)}
+html:has(.lc-alert[open]){overflow:hidden}
+.lc .lc-alert__title{padding-right:40px}
+.lc .lc-alert__product{margin-top:10px;font-weight:600;color:var(--lc-color-heading)}
+.lc .lc-alert__lead{margin-top:10px}
+.lc .lc-alert__form{position:relative;display:flex;flex-direction:column;gap:14px;margin:20px 0 12px}
+.lc .lc-alert__form>.lc-visually-hidden{left:0;top:0;min-width:0;max-width:1px;min-height:0;padding:0;border:0}
+.lc .lc-alert__form .lc-btn:disabled{opacity:.6;cursor:progress}
+.lc .lc-alert__close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;color:var(--lc-color-text-muted)}
+.lc .lc-alert__close:hover{background:var(--lc-color-surface-soft);color:var(--lc-color-heading)}
+
+.lc.lc-alert-note{position:fixed;border:1px solid rgba(255,255,255,.35);left:50%;bottom:24px;z-index:100000;width:max-content;max-width:min(460px,calc(100vw - 32px));padding:14px 22px;border-radius:var(--lc-radius-sm);background:var(--lc-color-heading);color:#fff;font-size:14px;text-align:center;box-shadow:var(--lc-shadow-2);opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:opacity .25s,transform .25s,visibility .25s}
+.lc.lc-alert-note.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+.lc .lc-card__add--notify.added{background:var(--lc-color-heading);color:#fff;border-color:var(--lc-color-heading)}
+.lc .lc-pdp__notify{flex:1;min-width:200px;border-radius:var(--lc-radius-sm)}
+
+@media (max-width:767px){
+	.lc.lc-alert{padding:24px 20px}
+	.lc.lc-alert-note{bottom:84px}
+}
+@media (prefers-reduced-motion:reduce){
+	.lc.lc-alert-note{transition:none}
+}

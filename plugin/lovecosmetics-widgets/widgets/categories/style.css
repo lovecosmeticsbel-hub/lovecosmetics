@@ -40,6 +40,8 @@
 /* card: white tile with a round icon (subcategories on a category page) */
 .lc-cats--card .lc-cats__tile{background:var(--lc-color-surface);border-radius:var(--lc-radius-md);padding:18px;gap:2px;transition:box-shadow .3s}
 .lc-cats--card .lc-cats__tile:is(:hover,:focus-visible){box-shadow:var(--lc-shadow-1)}
-.lc-cats--card .lc-cats__img{width:90px;flex:none;margin-bottom:8px}
+/* the photo is multiplied over the circle, so the tint stays near-white and the pack is not clipped */
+.lc-cats--card .lc-cats__img{--lc-cats-auto:#FDF9F8;width:132px;height:132px;flex:none;margin-bottom:10px;overflow:visible}
+.lc-cats--card .lc-cats__img img{width:92%;height:92%}
 .lc-cats--card .lc-cats__name{font-size:14px;font-weight:500}
 .lc-cats--card.lc-cats--lift .lc-cats__tile:is(:hover,:focus-visible) .lc-cats__img{transform:none;box-shadow:none}

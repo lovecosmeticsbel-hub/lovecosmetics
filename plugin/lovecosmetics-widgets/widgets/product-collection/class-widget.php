@@ -151,7 +151,7 @@ class Product_Collection extends Widget_Base {
 			)
 		);
 		$this->add_control( 'order', array( 'label' => esc_html__( 'Порядок', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SELECT, 'default' => 'DESC', 'options' => array( 'DESC' => esc_html__( 'По убыванию', 'lovecosmetics-widgets' ), 'ASC' => esc_html__( 'По возрастанию', 'lovecosmetics-widgets' ) ), 'condition' => array( 'orderby' => array( 'date', 'price', 'title', 'menu_order' ) ) ) );
-		$this->add_control( 'hide_out_of_stock', array( 'label' => esc_html__( 'Скрыть отсутствующие', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ) );
+		$this->add_control( 'hide_out_of_stock', array( 'label' => esc_html__( 'Скрыть отсутствующие', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SWITCHER, 'default' => '' ) );
 		$this->add_control( 'avoid_duplicates', array( 'label' => esc_html__( 'Не повторять товары из подборок выше', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SWITCHER, 'default' => '' ) );
 		$this->add_control( 'exclude_ids', array( 'label' => esc_html__( 'Исключить товары', 'lovecosmetics-widgets' ), 'type' => Search_Select_Control::TYPE, 'search_type' => 'product', 'label_block' => true, 'separator' => 'before' ) );
 		$this->add_control( 'exclude_category_ids', array( 'label' => esc_html__( 'Исключить категории', 'lovecosmetics-widgets' ), 'type' => Search_Select_Control::TYPE, 'search_type' => 'product_cat', 'label_block' => true ) );

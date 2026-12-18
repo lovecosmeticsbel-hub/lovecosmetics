@@ -12,6 +12,7 @@
  */
 
 use LoveCosmetics\Widgets\Components\Icons;
+use LoveCosmetics\Widgets\Stock_Alerts\Button;
 use LoveCosmetics\Widgets\Variations\Swatches_View;
 
 defined( 'ABSPATH' ) || exit;
@@ -150,10 +151,7 @@ $lc_classes = 'lc-card' . ( $card['in_stock'] ? '' : ' lc-card--oos' ) . ( $show
 						<?php echo Icons::svg( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					</a>
 				<?php else : ?>
-					<a class="lc-card__add lc-card__add--notify" href="<?php echo esc_url( $card['cart']['url'] ); ?>"
-						aria-label="<?php echo esc_attr( sprintf( /* translators: %s product name */ __( '«%s» нет в наличии — подробнее', 'lovecosmetics-widgets' ), $card['name'] ) ); ?>">
-						<?php echo Icons::svg( 'bell' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-					</a>
+					<?php echo Button::card( (int) $card['id'], $card['name'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
 				<?php endif; ?>
 			<?php endif; ?>
 		</div>

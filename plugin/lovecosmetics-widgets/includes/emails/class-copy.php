@@ -98,6 +98,7 @@ final class Copy {
 		'customer_new_account'      => 'Ваш личный кабинет готов',
 		'customer_reset_password'   => 'Ссылка для нового пароля',
 		'customer_verify_email'     => 'Подтвердите адрес, чтобы видеть свои заказы',
+		'lc_back_in_stock'          => 'Товар, который вы ждали, снова можно заказать',
 	);
 
 	public static function subject( \WC_Email $email ): string {

@@ -116,7 +116,22 @@
 		setText(state.add, buyable ? texts.add : (complete ? texts.oos : texts.choose));
 		if (state.variationInput) state.variationInput.value = view ? String(view.id) : '0';
 		if (state.qty && view && view.max) state.qty.max = view.max; else if (state.qty) state.qty.removeAttribute('max');
+		renderAlert(state, view, complete);
 		syncQuantity(state);
+	}
+
+	/** Sold out: «Сообщить о поступлении» takes the place of the quantity and the cart button. */
+	function renderAlert(state, view, complete) {
+		if (!state.notify) return;
+		var id = '';
+		if (view && view.stock.state === 'out') id = String(view.id);
+		else if (!view && !complete) id = state.initial.alert;
+		state.notify.dataset.lcAlert = id;
+		state.notify.hidden = !id;
+		state.add.hidden = !!id;
+		if (state.qtyBox) state.qtyBox.hidden = !!id;
+		if (state.stickyAdd) setText(state.stickyAdd, id ? state.stickyAdd.dataset.notify : state.stickyAdd.dataset.text);
+		document.dispatchEvent(new CustomEvent('lc:alert-refresh'));
 	}
 
 	function applyVariation(state) {
@@ -175,9 +190,10 @@
 		new IntersectionObserver(function (entries) {
 			var e = entries[0];
 			bar.classList.toggle('is-visible', !e.isIntersecting && e.boundingClientRect.top < 0);
-		}).observe(state.add);
-		bar.querySelector('[data-lc-sticky-add]').addEventListener('click', function () {
-			if (!state.add.disabled) state.add.click();
+		}).observe(state.add.parentNode);
+		state.stickyAdd.addEventListener('click', function () {
+			if (state.notify && !state.notify.hidden) state.notify.click();
+			else if (!state.add.disabled) state.add.click();
 			else state.form.scrollIntoView({ behavior: 'smooth', block: 'center' });
 		});
 	}
@@ -198,6 +214,9 @@
 			add: add,
 			qty: root.querySelector('input[data-lc-qty][type=number]'),
 			now: root.querySelector('[data-lc-now]'),
+			notify: root.querySelector('.lc-pdp__notify'),
+			qtyBox: root.querySelector('[data-lc-qty-box]'),
+			stickyAdd: root.querySelector('[data-lc-sticky-add]'),
 			current: current,
 			regular: root.querySelector('.lc-pdp__price [data-lc-regular]'),
 			discount: root.querySelector('[data-lc-discount]'),
@@ -210,6 +229,8 @@
 			variations: parse(root.dataset.lcVariations, []),
 			texts: parse(root.dataset.lcTexts, {}),
 			initial: {
+				// The whole product to wait for while no variation is chosen: only when every variation is sold out.
+				alert: root.dataset.lcSoldOut || '',
 				currentText: current ? current.textContent : '',
 				price: { regular: '' },
 				discount: 0,

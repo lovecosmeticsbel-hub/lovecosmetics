@@ -17,6 +17,7 @@ use LoveCosmetics\Widgets\Components\Term_Query;
 use LoveCosmetics\Widgets\Product\Buy_Data;
 use LoveCosmetics\Widgets\Product\Gallery_View;
 use LoveCosmetics\Widgets\Product\Product_Context;
+use LoveCosmetics\Widgets\Stock_Alerts\Button as Alert_Button;
 use LoveCosmetics\Widgets\Variations\Swatch_Group;
 use LoveCosmetics\Widgets\Variations\Swatches_View;
 
@@ -77,6 +78,8 @@ class Product_Main extends Widget_Base {
 			'add_text'       => array( 'Кнопка «В корзину»', 'Добавить в корзину' ),
 			'choose_text'    => array( 'Кнопка, пока вариант не выбран', 'Выберите вариант' ),
 			'oos_text'       => array( 'Кнопка, если нет в наличии', 'Нет в наличии' ),
+			'notify_text'    => array( 'Кнопка подписки, если нет в наличии', 'Сообщить о поступлении' ),
+			'notified_text'  => array( 'Кнопка подписки после подписки', 'Вы подписаны' ),
 			'now_text'       => array( 'Кнопка «Купить в 1 клик» (пусто — скрыть)', 'Купить в 1 клик' ),
 			'sticky_text'    => array( 'Кнопка нижней панели', 'В корзину' ),
 			'in_stock_text'  => array( 'Наличие: есть', 'В наличии' ),
@@ -146,10 +149,11 @@ class Product_Main extends Widget_Base {
 		$id   = 'lc-pdp-' . $this->get_id();
 
 		printf(
-			'<div class="lc lc-pdp" id="%1$s" data-lc-pdp data-lc-variations="%2$s" data-lc-texts="%3$s">',
+			'<div class="lc lc-pdp" id="%1$s" data-lc-pdp data-lc-variations="%2$s" data-lc-texts="%3$s"%4$s>',
 			esc_attr( $id ),
 			esc_attr( (string) wp_json_encode( $data['variations'] ) ),
-			esc_attr( (string) wp_json_encode( array( 'add' => $s['add_text'], 'choose' => $s['choose_text'], 'oos' => $s['oos_text'] ) ) )
+			esc_attr( (string) wp_json_encode( array( 'add' => $s['add_text'], 'choose' => $s['choose_text'], 'oos' => $s['oos_text'] ) ) ),
+			$product->is_in_stock() ? '' : ' data-lc-sold-out="' . (int) $product->get_id() . '"'
 		);
 		echo Gallery_View::render( // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 			$product,
@@ -166,7 +170,7 @@ class Product_Main extends Widget_Base {
 		$this->render_perks( $s );
 		echo '</div>';
 		if ( 'yes' === $s['show_sticky'] ) {
-			$this->render_sticky( $s, $product, $data['view'] );
+			$this->render_sticky( $s, $product, $data['view'], $this->alert_id( $product, $data ) );
 		}
 		echo '</div>';
 	}
@@ -236,10 +240,16 @@ class Product_Main extends Widget_Base {
 		}
 	}
 
+	/** Product or variation to wait for, 0 when the shown one can be bought or no variation is chosen yet. */
+	private function alert_id( \WC_Product $product, array $data ): int {
+		return 'out' === $data['view']['stock']['state'] ? (int) $data['view']['id'] : 0;
+	}
+
 	/** WooCommerce's own add-to-cart form; the script switches it to AJAX and keeps it in sync. */
 	private function render_form( array $s, \WC_Product $product, array $data ): void {
 		$view     = $data['view'];
 		$variable = $product instanceof \WC_Product_Variable;
+		$alert_id = $this->alert_id( $product, $data );
 		printf( '<form class="lc-pdp__form cart" method="post" action="%1$s" enctype="multipart/form-data">', esc_url( $product->get_permalink() ) );
 
 		// Native radios/selects named attribute_pa_x inside form.cart: without JS the form still posts the choice.
@@ -258,11 +268,12 @@ class Product_Main extends Widget_Base {
 		echo '<div class="lc-pdp__buy">';
 		if ( 'yes' === $s['show_qty'] && ! $product->is_sold_individually() ) {
 			printf(
-				'<div class="lc-qty"><button type="button" data-lc-step="-1" aria-label="%1$s">−</button><input type="number" name="quantity" value="1" min="1"%2$s step="1" inputmode="numeric" aria-label="%3$s" data-lc-qty><button type="button" data-lc-step="1" aria-label="%4$s">+</button></div>',
+				'<div class="lc-qty" data-lc-qty-box%5$s><button type="button" data-lc-step="-1" aria-label="%1$s">−</button><input type="number" name="quantity" value="1" min="1"%2$s step="1" inputmode="numeric" aria-label="%3$s" data-lc-qty><button type="button" data-lc-step="1" aria-label="%4$s">+</button></div>',
 				esc_attr__( 'Меньше', 'lovecosmetics-widgets' ),
 				'' !== $view['max'] ? ' max="' . (int) $view['max'] . '"' : '',
 				esc_attr( $s['qty_label'] ),
-				esc_attr__( 'Больше', 'lovecosmetics-widgets' )
+				esc_attr__( 'Больше', 'lovecosmetics-widgets' ),
+				$alert_id ? ' hidden' : ''
 			);
 		} else {
 			echo '<input type="hidden" name="quantity" value="1" data-lc-qty>';
@@ -272,9 +283,10 @@ class Product_Main extends Widget_Base {
 			'<button type="submit" name="add-to-cart" value="%1$d" class="lc-btn lc-btn--primary lc-pdp__add add_to_cart_button ajax_add_to_cart" data-product_id="%2$s" data-quantity="1" data-lc-add%3$s>%4$s</button>',
 			$product->get_id(),
 			$cart_id ? (int) $cart_id : '',
-			$buyable ? '' : ' disabled',
+			( $buyable ? '' : ' disabled' ) . ( $alert_id ? ' hidden' : '' ),
 			esc_html( $btn_text )
 		);
+		echo Alert_Button::page( $alert_id, $product->get_name(), (string) $s['notify_text'], (string) $s['notified_text'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		if ( 'yes' === $s['show_wishlist'] ) {
 			echo (string) apply_filters( 'lcw/card/wishlist_html', '', $product ); // phpcs:ignore WordPress.Security.EscapeOutput -- integration markup.
 		}
@@ -303,12 +315,14 @@ class Product_Main extends Widget_Base {
 		}
 	}
 
-	private function render_sticky( array $s, \WC_Product $product, array $view ): void {
+	private function render_sticky( array $s, \WC_Product $product, array $view, int $alert_id ): void {
 		printf(
-			'<div class="lc-pdp__sticky" data-lc-sticky hidden><div class="lc-pdp__sticky-info"><small>%1$s</small><b data-lc-sticky-price>%2$s</b></div><button type="button" class="lc-btn lc-btn--primary" data-lc-sticky-add>%3$s</button></div>',
+			'<div class="lc-pdp__sticky" data-lc-sticky hidden><div class="lc-pdp__sticky-info"><small>%1$s</small><b data-lc-sticky-price>%2$s</b></div><button type="button" class="lc-btn lc-btn--primary" data-lc-sticky-add data-text="%3$s" data-notify="%4$s">%5$s</button></div>',
 			esc_html( $product->get_name() ),
 			esc_html( $view['price']['current'] ),
-			esc_html( $s['sticky_text'] )
+			esc_attr( $s['sticky_text'] ),
+			esc_attr( $s['notify_text'] ),
+			esc_html( $alert_id ? $s['notify_text'] : $s['sticky_text'] )
 		);
 	}
 }

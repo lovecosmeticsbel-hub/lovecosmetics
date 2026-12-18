@@ -34,6 +34,11 @@ class Categories extends Widget_Base {
 		'card'     => 'lc-cats--card lc-cats--circle',
 	);
 
+	/** Cropped square by default; the card shows the whole pack, so it takes an uncropped size. */
+	private const IMAGE_SIZES = array( 'card' => 'medium' );
+
+	private const DEFAULT_IMAGE_SIZE = 'woocommerce_thumbnail';
+
 	protected function slug(): string {
 		return 'categories';
 	}
@@ -218,10 +223,11 @@ class Categories extends Widget_Base {
 		if ( ! $image_id && 'yes' === $s['show_image'] && 'yes' === ( $s['image_fallback'] ?? '' ) ) {
 			$image_id = Term_Query::product_image_id( $term );
 		}
+		$size = self::IMAGE_SIZES[ $s['shape'] ] ?? self::DEFAULT_IMAGE_SIZE;
 		return array(
 			'term'  => $term,
 			'name'  => '' !== trim( $name ) ? $name : $term->name,
-			'image' => $image_id ? wp_get_attachment_image( $image_id, 'woocommerce_thumbnail', false, array( 'alt' => '', 'loading' => 'lazy' ) ) : '',
+			'image' => $image_id ? wp_get_attachment_image( $image_id, $size, false, array( 'alt' => '', 'loading' => 'lazy' ) ) : '',
 			'item'  => $item_class,
 		);
 	}

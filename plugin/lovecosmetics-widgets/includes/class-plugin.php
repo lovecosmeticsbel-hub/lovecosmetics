@@ -108,6 +108,7 @@ final class Plugin {
 		Not_Found\Not_Found::register_hooks();
 		Not_Found\Settings_Page::register_hooks();
 		Wishlist\Wishlist::register_hooks();
+		Stock_Alerts\Stock_Alerts::register_hooks();
 		Account\Page_Flag::register_hooks();
 		Account\Profile_Form::register_hooks();
 		Passwordless\Passwordless::register_hooks();
