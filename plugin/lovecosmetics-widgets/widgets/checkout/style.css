@@ -27,6 +27,11 @@
 /* fields */
 .lc-co :is(.lc-co__fields,.woocommerce-shipping-fields__field-wrapper,.woocommerce-additional-fields__field-wrapper){display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .lc-co .lc-co__address{margin-top:20px}
+/* fields the chosen delivery does not need (Checkout\Address_Fields skips them in the order) */
+.lc-co .lc-co__form:has(input.shipping_method[data-lc-skip="address"]:checked) .lc-co__address{margin-top:0}
+.lc-co .lc-co__form:has(input.shipping_method[data-lc-skip="address"]:checked) .lc-co__address>.lc-co__fields,
+.lc-co .lc-co__form:has(input.shipping_method[data-lc-skip="city"]:checked) :is(#billing_country_field,#billing_city_field,#billing_state_field,#billing_postcode_field),
+.lc-co .lc-co__form:has(input.shipping_method[data-lc-skip="postcode"]:checked) #billing_postcode_field{display:none!important}
 .lc-co .woocommerce .lc-co__form .form-row{grid-column:1 / -1;margin:0;padding:0;width:auto;float:none}
 .lc-co .woocommerce .lc-co__form :is(.form-row-first,.form-row-last),.lc-co .woocommerce .lc-co__contact .form-row{grid-column:auto}
 .lc-co .form-row label{display:block;margin:0 0 6px;font-size:13px;font-weight:600;line-height:1.4;color:var(--lc-color-heading)}

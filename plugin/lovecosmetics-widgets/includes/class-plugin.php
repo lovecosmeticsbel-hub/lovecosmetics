@@ -93,6 +93,8 @@ final class Plugin {
 		Checkout\Rate_Note::register_hooks();
 		Checkout\Templates::register_hooks();
 		Checkout\Phone_Field::register_hooks();
+		Checkout\Email_Field::register_hooks();
+		Checkout\Address_Fields::register_hooks();
 		Checkout\Callback_Note::register_hooks();
 		Checkout\Profile_Fill::register_hooks();
 		Emails\Emails::register_hooks();

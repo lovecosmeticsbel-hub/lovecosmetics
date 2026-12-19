@@ -27,7 +27,7 @@ const LC_GATEWAYS = array(
 	'cod'    => array( 'При получении', 'Наличными или картой курьеру.' ),
 );
 
-/** zone => [ [method id, title, note, tiers, payments, notice] ] ; 'pickup' = WooCommerce local pickup. */
+/** zone => [ [method id, title, note, tiers, payments, notice, the only city (optional)] ] ; 'pickup' = WooCommerce local pickup. */
 const LC_PICKUP = 'Самовывоз – г. Гродно, Найдуса 1, пом. 208 (2 этаж, ТЦ ABC)';
 const LC_ZONES  = array(
 	'Беларусь' => array(
@@ -37,7 +37,7 @@ const LC_ZONES  = array(
 			array( 'lc_evropochta', 'Европочта (на пункт выдачи)', 'До отделения', "0 = 6.34\n100 = 0", array(), '' ),
 			array( 'lc_evropochta_courier', 'Европочта (курьер, до двери)', 'Бесплатная доставка от 100 Br не действует', '0 = 12.94', array(), '' ),
 			array( 'lc_tiered', 'Белпочта', 'Отправка после оплаты через ЕРИП', "0 = 7\n100 = 0", array( 'bacs' ), 'Белпочтой отправляем только после оплаты заказа через ЕРИП.' ),
-			array( 'lc_tiered', 'Доставка по г. Гродно', '', "0 = 7\n100 = 0", array(), '' ),
+			array( 'lc_tiered', 'Доставка по г. Гродно', '', "0 = 7\n100 = 0", array(), '', 'Гродно' ),
 		),
 	),
 );
@@ -80,10 +80,11 @@ function lc_delivery_add_method( WC_Shipping_Zone $zone, $spec ): void {
 		return;
 	}
 	[ $id, $title, $note, $tiers, $payments, $notice ] = $spec;
+	$city = isset( $spec[6] ) ? array( 'city' => $spec[6] ) : array();
 	$instance = $zone->add_shipping_method( $id );
 	update_option(
 		'woocommerce_' . $id . '_' . $instance . '_settings',
-		array( 'title' => $title, 'note' => $note, 'tiers' => $tiers, 'payments' => $payments, 'pay_notice' => $notice, 'tax_status' => 'none' )
+		array( 'title' => $title, 'note' => $note, 'tiers' => $tiers, 'payments' => $payments, 'pay_notice' => $notice, 'tax_status' => 'none' ) + $city
 	);
 }
 

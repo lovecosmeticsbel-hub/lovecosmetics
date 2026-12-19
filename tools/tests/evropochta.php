@@ -204,6 +204,64 @@ $_POST  = array();
 Store_Choice::validate( array(), $errors );
 $check( 'other delivery: office not required', ! $errors->has_errors() );
 
+/* ── Order form: address and email ────────────────────────────── */
+WP_CLI::log( 'Order form' );
+// A new checkout object each time: WooCommerce keeps the fields of the first call.
+$place = static function ( string $rate, array $change = array() ): array {
+	$checkout = new class() extends WC_Checkout {
+		public function errors( array $data ): WP_Error {
+			$errors = new WP_Error();
+			$this->validate_posted_data( $data, $errors );
+			return $errors;
+		}
+	};
+	$_POST = $change + array(
+		'billing_first_name' => 'Анна', 'billing_last_name' => 'Иванова', 'billing_phone' => '+375 29 123-45-67', 'billing_email' => '', 'billing_country' => 'BY',
+		'billing_address_1' => '', 'billing_city' => '', 'billing_state' => '', 'billing_postcode' => '',
+		'shipping_method' => array( $rate ), 'payment_method' => 'lc_manager', 'woocommerce-process-checkout-nonce' => 'x', Store_Choice::FIELD => '40130190',
+	);
+	$data  = $checkout->get_posted_data();
+	return array( $checkout, $data, $checkout->errors( $data ) );
+};
+$codes = static fn( WP_Error $e ): string => implode( ', ', $e->get_error_codes() );
+[ , , $errors ] = $place( $rate_id );
+$check( 'to an office: no address, no email — accepted', ! $errors->has_errors(), $codes( $errors ) );
+[ , , $errors ] = $place( $courier_id );
+$check( 'by courier: the address is required, the email is not', (bool) array_intersect( array( 'billing_address_1_required', 'billing_city_required' ), $errors->get_error_codes() ) && ! in_array( 'billing_email_required', $errors->get_error_codes(), true ), $codes( $errors ) );
+$check( 'by courier: no postcode asked', ! in_array( 'billing_postcode_required', $errors->get_error_codes(), true ), $codes( $errors ) );
+$other = array( 'pickup' => '', 'Белпочта' => '', 'Гродно' => '' );
+foreach ( WC()->shipping()->get_packages()[0]['rates'] as $id => $r ) {
+	$name           = 'local_pickup' === $r->get_method_id() ? 'pickup' : ( str_contains( $r->get_label(), 'Гродно' ) ? 'Гродно' : $r->get_label() );
+	$other[ $name ] = $id;
+}
+[ , , $errors ] = $place( $other['pickup'] );
+$check( 'pickup: no address — accepted', '' !== $other['pickup'] && ! $errors->has_errors(), $codes( $errors ) );
+[ , , $errors ] = $place( $other['Белпочта'] );
+$check( 'Белпочта: address and postcode are required', in_array( 'billing_postcode_required', $errors->get_error_codes(), true ) && in_array( 'billing_address_1_required', $errors->get_error_codes(), true ), $codes( $errors ) );
+[ , , $errors ] = $place( $other['Гродно'] );
+$check( 'Гродно: only the street is required', array( 'billing_address_1_required' ) === $errors->get_error_codes(), $codes( $errors ) );
+[ $checkout, $data, $errors ] = $place( $other['Гродно'], array( 'billing_address_1' => 'ул. Советская, 5', 'billing_city' => 'Минск', 'billing_state' => 'Минск', 'billing_postcode' => '220000' ) );
+WC()->session->set( 'chosen_shipping_methods', array( $other['Гродно'] ) );
+$rate_at();
+$placed = wc_get_order( $checkout->create_order( $data ) );
+$check( 'Гродно: the city is put into the order instead of the profile one', ! $errors->has_errors() && $placed && array( 'ул. Советская, 5', 'Гродно', 'Гродно', '', '' ) === array( $placed->get_billing_address_1(), $placed->get_billing_city(), $placed->get_shipping_city(), $placed->get_billing_state(), $placed->get_billing_postcode() ), $codes( $errors ) );
+$placed && $placed->delete( true );
+WC()->session->set( 'order_awaiting_payment', null );
+WC()->session->set( 'chosen_shipping_methods', array( $rate_id ) );
+$rate_at();
+[ , , $errors ] = $place( $rate_id, array( 'billing_email' => 'not-an-email' ) );
+$check( 'a mistyped email is still an error', $errors->has_errors() );
+[ $checkout, $data, $errors ] = $place( $rate_id, array( 'billing_address_1' => 'ул. Старая, 1', 'billing_city' => 'Минск', 'billing_postcode' => 'bad postcode!' ) );
+$check( 'a hidden profile address does not stop the order', ! $errors->has_errors(), $codes( $errors ) );
+WC()->session->set( 'chosen_shipping_methods', array( $rate_id ) );
+$rate_at();
+$placed = wc_get_order( $checkout->create_order( $data ) );
+$check( 'order to an office: no buyer address, the office is saved', $placed && '' === $placed->get_billing_address_1() . $placed->get_billing_city() . $placed->get_shipping_address_1() . $placed->get_shipping_city() && 'BY' === $placed->get_billing_country() && 40130190 === Store_Choice::order_store_id( $placed ) );
+$check( 'one address per order (no «ship to a different address»)', ! WC()->cart->needs_shipping_address() );
+$placed && $placed->delete( true );
+$_POST = array();
+WC()->session->set( 'order_awaiting_payment', null );
+
 /* ── Order and parcel ─────────────────────────────────────────── */
 WP_CLI::log( 'Parcel' );
 $order = wc_create_order();

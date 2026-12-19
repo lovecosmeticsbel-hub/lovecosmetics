@@ -13,9 +13,9 @@ defined( 'ABSPATH' ) || exit;
 const LCDM_METHODS = array(
 	array( 'local_pickup', null, array() ),
 	array( 'lc_evropochta', null, array( 'title' => 'Европочта (на пункт выдачи)', 'note' => 'До отделения', 'tiers' => "0 = 6.34\n100 = 0" ) ),
-	array( 'lc_evropochta_courier', null, array( 'title' => 'Европочта (курьер, до двери)', 'note' => 'Бесплатная доставка от 100 Br не действует', 'tiers' => '0 = 12.94' ) ),
+	array( 'lc_evropochta_courier', null, array( 'title' => 'Европочта (курьер, до двери)', 'note' => 'Бесплатная доставка от 100 Br не действует', 'tiers' => '0 = 12.94', 'postcode' => 'no' ) ),
 	array( 'lc_tiered', 'Белпочта', array( 'title' => 'Белпочта', 'note' => 'Отправка после оплаты через ЕРИП', 'tiers' => "0 = 7\n100 = 0" ) ),
-	array( 'lc_tiered', 'Доставка по г. Гродно', array( 'title' => 'Доставка по г. Гродно', 'note' => '', 'tiers' => "0 = 7\n100 = 0" ) ),
+	array( 'lc_tiered', 'Доставка по г. Гродно', array( 'title' => 'Доставка по г. Гродно', 'note' => '', 'tiers' => "0 = 7\n100 = 0", 'city' => 'Гродно' ) ),
 );
 
 const LCDM_DEFAULTS = array( 'payments' => array(), 'pay_notice' => '', 'tax_status' => 'none' );

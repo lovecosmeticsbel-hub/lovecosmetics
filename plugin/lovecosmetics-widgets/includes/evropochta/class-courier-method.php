@@ -28,6 +28,7 @@ class Courier_Method extends Tiered_Method {
 		$fields['note']['default']      = __( 'Бесплатная доставка от 100 Br не действует', 'lovecosmetics-widgets' );
 		$fields['tiers']['default']     = '0 = 12.94';
 		$fields['tiers']['description'] = __( 'По строке: «от суммы = стоимость». 0 = 12.94 — 12.94 Br при любой сумме заказа.', 'lovecosmetics-widgets' );
+		$fields['postcode']['default']  = 'no';
 		return $fields;
 	}
 }

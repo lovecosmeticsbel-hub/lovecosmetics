@@ -52,12 +52,13 @@ final class Shipping_Options {
 		$id   = 'shipping_method_' . $index . '_' . sanitize_title( $rate->get_id() );
 		$cost = (float) $rate->get_cost() + ( WC()->cart->display_prices_including_tax() ? array_sum( $rate->get_taxes() ) : 0 );
 		printf(
-			'<label class="lc-co-opt" for="%1$s"><input type="radio" name="shipping_method[%2$d]" data-index="%2$d" id="%1$s" value="%3$s" class="shipping_method"%4$s><span class="lc-co-opt__text"><span class="lc-co-opt__name">%5$s</span>',
+			'<label class="lc-co-opt" for="%1$s"><input type="radio" name="shipping_method[%2$d]" data-index="%2$d" id="%1$s" value="%3$s" class="shipping_method" data-lc-skip="%6$s"%4$s><span class="lc-co-opt__text"><span class="lc-co-opt__name">%5$s</span>',
 			esc_attr( $id ),
 			(int) $index,
 			esc_attr( $rate->get_id() ),
 			checked( $checked, true, false ),
-			esc_html( $rate->get_label() )
+			esc_html( $rate->get_label() ),
+			esc_attr( Address_Fields::skipped( (string) $rate->get_method_id(), (int) $rate->get_instance_id() ) )
 		);
 		do_action( 'woocommerce_after_shipping_rate', $rate, $index );
 		printf( '</span><span class="lc-co-opt__price">%s</span></label>', $cost > 0 ? wp_kses_post( wc_price( $cost ) ) : esc_html__( 'Бесплатно', 'lovecosmetics-widgets' ) );

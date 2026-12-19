@@ -150,9 +150,9 @@
     "semantic_hash": "2a7200dc2af0a8f6ef71045cc96d3ec1"
   },
   "plugin/lovecosmetics-widgets/includes/checkout/class-shipping-options.php": {
-    "mtime": 1797532103.4690948,
-    "seen": 1797533780.46156,
-    "ast_hash": "3697cf09a58537c55be821dae03c950c",
+    "mtime": 1797639886.2434425,
+    "seen": 1797639931.647383,
+    "ast_hash": "dae4e2111202fc0722c7aece1ed7338f",
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/checkout/class-templates.php": {
@@ -174,9 +174,9 @@
     "semantic_hash": "d32f1fb0b0ab6aa0d225ca198846d1df"
   },
   "plugin/lovecosmetics-widgets/includes/class-plugin.php": {
-    "mtime": 1797593159.4653306,
-    "seen": 1797593358.844948,
-    "ast_hash": "1be220cdacc0af1ffee08a5aa9ad17ee",
+    "mtime": 1797639886.24255,
+    "seen": 1797639931.6473868,
+    "ast_hash": "accd5aad1792f635867ab2cae4b6c0fb",
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/class-widget-base.php": {
@@ -372,9 +372,9 @@
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/shipping/class-tiered-method.php": {
-    "mtime": 1797592125.0764668,
-    "seen": 1797592749.7221582,
-    "ast_hash": "a5e16ba79c08354811943a1052e5ee67",
+    "mtime": 1797640607.5592773,
+    "seen": 1797640684.2957509,
+    "ast_hash": "ecb0a7996d86b229b2b27f64862b69fd",
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/shipping/class-tiers.php": {
@@ -576,9 +576,9 @@
     "semantic_hash": "97c5e423b46af95ea8ffc0582c68ec8a"
   },
   "tools/import/sample-delivery.php": {
-    "mtime": 1797589978.0187037,
-    "seen": 1797592749.722265,
-    "ast_hash": "556ca707a077fb7314605810974f4556",
+    "mtime": 1797640607.5607228,
+    "seen": 1797640684.295865,
+    "ast_hash": "a03c60396afc36a360e8587908c75719",
     "semantic_hash": ""
   },
   "tools/import/sample-posts.php": {
@@ -1578,9 +1578,9 @@
     "semantic_hash": ""
   },
   "tools/deploy/checkout-settings.php": {
-    "mtime": 1797589978.0184875,
-    "seen": 1797592749.722249,
-    "ast_hash": "5171fbb066846ad6a958ebda9fa1ce9d",
+    "mtime": 1797639633.3063383,
+    "seen": 1797639693.14527,
+    "ast_hash": "2832769002488145b7641698d7e18f4a",
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/assets/js/mega-menu.js": {
@@ -1842,8 +1842,8 @@
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/evropochta/class-evropochta.php": {
-    "mtime": 1797532293.0812607,
-    "seen": 1797533780.461611,
+    "mtime": 1797639886.2427378,
+    "seen": 1797639931.647443,
     "ast_hash": "86e3021b820d6f0529370d26d2daf5e0",
     "semantic_hash": ""
   },
@@ -2292,9 +2292,9 @@
     "semantic_hash": ""
   },
   "tools/tests/evropochta.php": {
-    "mtime": 1797605553.20896,
-    "seen": 1797605561.757301,
-    "ast_hash": "a610b04ef15cf8c341f66112ea335dda",
+    "mtime": 1797640607.5614192,
+    "seen": 1797640684.295882,
+    "ast_hash": "c2089eb3ab248c059322911263325be6",
     "semantic_hash": ""
   },
   "tools/tests/passwordless.php": {
@@ -2334,9 +2334,9 @@
     "semantic_hash": ""
   },
   "docs/spec/delivery-checkout.md": {
-    "mtime": 1797605553.2094827,
-    "seen": 1797605561.757314,
-    "ast_hash": "caf16371e8b214c03684d04fda948c91",
+    "mtime": 1797640607.5619545,
+    "seen": 1797640684.2958982,
+    "ast_hash": "80d5d70fcb4ef702d3987cb6303d38b0",
     "semantic_hash": ""
   },
   "docs/spec/gift-cards.md": {
@@ -2478,9 +2478,9 @@
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/evropochta/class-courier-method.php": {
-    "mtime": 1797589977.9763615,
-    "seen": 1797592749.722094,
-    "ast_hash": "08e18e43ad5881dc2f2fe66ec932c5cc",
+    "mtime": 1797639886.244208,
+    "seen": 1797639931.6474419,
+    "ast_hash": "d99bc70e08e939af4c115c0204959f84",
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/shipping/class-package-sum.php": {
@@ -2490,9 +2490,9 @@
     "semantic_hash": ""
   },
   "tools/deploy/delivery-methods.php": {
-    "mtime": 1797592291.4376504,
-    "seen": 1797592749.722251,
-    "ast_hash": "bd311ea47a26aee00a518bb39df4810e",
+    "mtime": 1797640607.560354,
+    "seen": 1797640684.295851,
+    "ast_hash": "397f75eb0f0e1f94dbdc2024edf10e69",
     "semantic_hash": ""
   },
   "docs/spec/header.md": {
@@ -2565,6 +2565,18 @@
     "mtime": 1797593355.0559223,
     "seen": 1797593358.8451788,
     "ast_hash": "8e3e074fa2ca0ab45041e091be9a6f57",
+    "semantic_hash": ""
+  },
+  "plugin/lovecosmetics-widgets/includes/checkout/class-email-field.php": {
+    "mtime": 1797639614.391814,
+    "seen": 1797639693.145045,
+    "ast_hash": "e04aa80c9147bddc01f0ae49a3540d43",
+    "semantic_hash": ""
+  },
+  "plugin/lovecosmetics-widgets/includes/checkout/class-address-fields.php": {
+    "mtime": 1797640607.5596943,
+    "seen": 1797640684.2956228,
+    "ast_hash": "5842371049abf61ff9444436e28a8fa0",
     "semantic_hash": ""
   }
 }

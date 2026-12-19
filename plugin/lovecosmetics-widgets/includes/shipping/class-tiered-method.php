@@ -76,6 +76,18 @@ class Tiered_Method extends \WC_Shipping_Method {
 				'description' => __( 'Показывается над способами оплаты, если оплата ограничена. Например: «При доставке Белпочтой доступна только оплата через ЕРИП».', 'lovecosmetics-widgets' ),
 				'default'     => '',
 			),
+			'postcode'   => array(
+				'title'       => __( 'Индекс', 'lovecosmetics-widgets' ),
+				'type'        => 'checkbox',
+				'label'       => __( 'Спрашивать индекс при оформлении', 'lovecosmetics-widgets' ),
+				'default'     => 'yes',
+			),
+			'city'       => array(
+				'title'       => __( 'Город доставки', 'lovecosmetics-widgets' ),
+				'type'        => 'text',
+				'description' => __( 'Для доставки по одному городу: покупатель вводит только улицу и дом, город подставится сам. Пусто — полный адрес.', 'lovecosmetics-widgets' ),
+				'default'     => '',
+			),
 			'tax_status' => array(
 				'title'   => __( 'Налог', 'lovecosmetics-widgets' ),
 				'type'    => 'select',
@@ -100,6 +112,15 @@ class Tiered_Method extends \WC_Shipping_Method {
 
 	public function tiers(): array {
 		return Tiers::parse( (string) $this->get_option( 'tiers' ) );
+	}
+
+	/** The only city this delivery serves; '' = any. */
+	public function city(): string {
+		return trim( (string) $this->get_option( 'city' ) );
+	}
+
+	public function asks_postcode(): bool {
+		return 'no' !== $this->get_option( 'postcode' );
 	}
 
 	/** Allowed gateway ids; empty = all. */
