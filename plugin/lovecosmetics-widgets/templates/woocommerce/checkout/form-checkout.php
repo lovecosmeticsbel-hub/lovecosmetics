@@ -7,6 +7,7 @@
  * @var WC_Checkout $checkout
  */
 
+use LoveCosmetics\Widgets\Checkout\Address_Fields;
 use LoveCosmetics\Widgets\Checkout\Context;
 use LoveCosmetics\Widgets\Checkout\Field_Groups;
 use LoveCosmetics\Widgets\Checkout\Shipping_Options;
@@ -24,6 +25,7 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
 
 $lc_pay_hidden = Context::payment_hidden();
 $lc_fields     = Field_Groups::split( $checkout->get_checkout_fields( 'billing' ) );
+$lc_no_ship    = Address_Fields::nothing_to_ship();
 $lc_step   = 0;
 $lc_head   = static function ( string $title ) use ( &$lc_step ): void {
 	++$lc_step;
@@ -67,10 +69,11 @@ $lc_head   = static function ( string $title ) use ( &$lc_step ): void {
 				</section>
 
 				<section class="lc-co__card">
-					<?php $lc_head( Context::text( 'step_delivery', __( 'Доставка', 'lovecosmetics-widgets' ) ) ); ?>
+					<?php $lc_head( $lc_no_ship ? __( 'Комментарий', 'lovecosmetics-widgets' ) : Context::text( 'step_delivery', __( 'Доставка', 'lovecosmetics-widgets' ) ) ); ?>
 					<?php Shipping_Options::render(); ?>
 					<div class="woocommerce-billing-fields lc-co__address">
-						<div class="lc-co__fields"><?php Field_Groups::render( $lc_fields['address'], $checkout ); ?></div>
+						<?php // Nothing to ship: hidden, not removed — WooCommerce still needs the country. ?>
+						<div class="lc-co__fields"<?php echo $lc_no_ship ? ' hidden' : ''; ?>><?php Field_Groups::render( $lc_fields['address'], $checkout ); ?></div>
 						<?php do_action( 'woocommerce_after_checkout_billing_form', $checkout ); ?>
 					</div>
 					<?php do_action( 'woocommerce_checkout_shipping' ); ?>

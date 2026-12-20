@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/templates/woocommerce/checkout/form-checkout.php": {
-    "mtime": 1797329975.901049,
-    "seen": 1797330095.463352,
-    "ast_hash": "e468aa3b392fc6652711243b2ce19a0a",
+    "mtime": 1797763705.2745192,
+    "seen": 1797763783.25456,
+    "ast_hash": "f7ca4a44d2fc4c83fad0b812b84e0d4b",
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/templates/woocommerce/checkout/payment.php": {
@@ -1512,9 +1512,9 @@
     "semantic_hash": ""
   },
   "tools/tests/gift-cards.php": {
-    "mtime": 1797592651.1295931,
-    "seen": 1797592749.7222831,
-    "ast_hash": "bb5121408969d7e3e2c18ee83bdd82a4",
+    "mtime": 1797763705.2763488,
+    "seen": 1797763783.254664,
+    "ast_hash": "b8219a1cfda5896ad4dc5c94848c81e2",
     "semantic_hash": ""
   },
   "tools/data/design-img/gift-card-100.webp": {
@@ -1908,9 +1908,9 @@
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/gift-cards/class-cart-item.php": {
-    "mtime": 1797507265.0016978,
-    "seen": 1797533780.461625,
-    "ast_hash": "044bdd9719ae7bb6c7dddd2b8d4dd109",
+    "mtime": 1797759822.9578981,
+    "seen": 1797759831.586028,
+    "ast_hash": "cac3b89d236a5fe5c651717b547255a1",
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/gift-cards/class-catalog.php": {
@@ -2334,9 +2334,9 @@
     "semantic_hash": ""
   },
   "docs/spec/delivery-checkout.md": {
-    "mtime": 1797640607.5619545,
-    "seen": 1797640684.2958982,
-    "ast_hash": "80d5d70fcb4ef702d3987cb6303d38b0",
+    "mtime": 1797763705.2757227,
+    "seen": 1797763783.254678,
+    "ast_hash": "42c0a6ea66b1c28fc3c272c1c151c75f",
     "semantic_hash": ""
   },
   "docs/spec/gift-cards.md": {
@@ -2568,15 +2568,15 @@
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/checkout/class-email-field.php": {
-    "mtime": 1797639614.391814,
-    "seen": 1797639693.145045,
-    "ast_hash": "e04aa80c9147bddc01f0ae49a3540d43",
+    "mtime": 1797759822.958124,
+    "seen": 1797759831.5859442,
+    "ast_hash": "3d2cd05a48496cb2347dcf3314179980",
     "semantic_hash": ""
   },
   "plugin/lovecosmetics-widgets/includes/checkout/class-address-fields.php": {
-    "mtime": 1797640607.5596943,
-    "seen": 1797640684.2956228,
-    "ast_hash": "5842371049abf61ff9444436e28a8fa0",
+    "mtime": 1797763705.2735932,
+    "seen": 1797763783.254401,
+    "ast_hash": "3529a0e2e7c1a53d0130ce6e8a395fa3",
     "semantic_hash": ""
   }
 }

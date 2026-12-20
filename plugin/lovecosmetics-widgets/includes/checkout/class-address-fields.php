@@ -1,6 +1,6 @@
 <?php
 /**
- * Address fields a delivery does not need: pickup and «Европочта» to an office — no address at all;
+ * Address fields the order does not need: nothing to ship (electronic certificates only), pickup and «Европочта» to an office — no address at all;
  * a delivery within one city («Город доставки») — street and house only, the city is put into the order;
  * deliveries with «Спрашивать индекс» off — no postcode. Such fields are hidden by the checkout
  * styles (data-lc-skip on the delivery radio), not checked when the order is placed, and a value
@@ -33,6 +33,11 @@ final class Address_Fields {
 	public static function register_hooks(): void {
 		add_filter( 'woocommerce_checkout_fields', array( self::class, 'relax' ), 20 );
 		add_action( 'woocommerce_checkout_create_order', array( self::class, 'apply' ) );
+	}
+
+	/** Only virtual goods in the cart: the checkout shows no address and no delivery. */
+	public static function nothing_to_ship(): bool {
+		return WC()->cart && ! WC()->cart->is_empty() && ! WC()->cart->needs_shipping();
 	}
 
 	/** SKIP_* of a delivery; '' = the whole address is needed. */
@@ -82,12 +87,15 @@ final class Address_Fields {
 	}
 
 	/**
-	 * Parts none of the deliveries of the order needs.
+	 * Parts none of the deliveries of the order needs; the whole address when nothing is shipped.
 	 *
 	 * @param array<int, array{0:string, 1:int}> $deliveries Method id and instance id.
 	 * @return string[]
 	 */
 	private static function unneeded( array $deliveries ): array {
+		if ( self::nothing_to_ship() ) {
+			return self::PARTS[ self::SKIP_ADDRESS ];
+		}
 		$parts = array_map( static fn( array $d ) => self::PARTS[ self::skipped( $d[0], $d[1] ) ] ?? array(), $deliveries );
 		return $parts ? array_values( array_intersect( ...$parts ) ) : array();
 	}

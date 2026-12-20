@@ -93,6 +93,34 @@ $check( 'order line keeps the note', 'lena@mail.ru' === $line->get_meta( 'Поч
 WC()->cart->empty_cart();
 
 WP_CLI::log( 'Old link to the cart still works' );
+$saved_cart = WC()->cart->get_cart_contents();
+$email_required = static fn(): bool => (bool) ( new WC_Checkout() )->get_checkout_fields( 'billing' )['billing_email']['required'];
+WC()->cart->empty_cart();
+WC()->cart->add_to_cart( $ecert, 1, 0, array(), array( Cart_Item::KEY => array( 'email' => 'olya@mail.ru' ) ) );
+$check( 'certificate with the recipient e-mail: the buyer e-mail is optional', ! $email_required() );
+WC()->cart->empty_cart();
+WC()->cart->add_to_cart( $plast, 1 );
+$check( 'plastic card: the buyer e-mail is optional', ! $email_required() );
+WC()->cart->add_to_cart( $ecert, 1 );
+$check( 'certificate added past the gift form: the buyer e-mail is required', $email_required() );
+WC()->cart->empty_cart();
+WC()->cart->add_to_cart( $ecert, 1, 0, array(), array( Cart_Item::KEY => array( 'email' => 'olya@mail.ru' ) ) );
+add_filter( 'woocommerce_is_checkout', '__return_true' );
+LoveCosmetics\Widgets\Checkout\Context::begin( array() );
+$form = do_shortcode( '[woocommerce_checkout]' );
+LoveCosmetics\Widgets\Checkout\Context::end();
+remove_filter( 'woocommerce_is_checkout', '__return_true' );
+$check( 'certificate only: no address and no delivery step', str_contains( $form, 'class="lc-co__fields" hidden' ) && ! str_contains( $form, '</span>Доставка</h2>' ) && str_contains( $form, 'name="billing_country"' ) );
+$billing = ( new WC_Checkout() )->get_checkout_fields( 'billing' );
+$check( 'certificate only: the address is not required', ! $billing['billing_address_1']['required'] && ! $billing['billing_city']['required'] && ! $billing['billing_postcode']['required'] );
+$virtual = new WC_Order();
+$virtual->set_billing_city( 'Минск' );
+LoveCosmetics\Widgets\Checkout\Address_Fields::apply( $virtual );
+$check( 'certificate only: the profile address stays out of the order', '' === $virtual->get_billing_city() );
+WC()->cart->add_to_cart( $plast, 1 );
+$check( 'with a plastic card the address is back', ! LoveCosmetics\Widgets\Checkout\Address_Fields::nothing_to_ship() );
+WC()->cart->set_cart_contents( $saved_cart );
+
 $url  = Link_Target::resolve( array( 'link_type' => 'add_to_cart', 'link_add_to_cart' => (string) $ecert ) )['url'];
 $args = array();
 wp_parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $args );

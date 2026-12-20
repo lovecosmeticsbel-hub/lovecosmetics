@@ -1,11 +1,13 @@
 <?php
 /**
  * The checkout email is optional (the shop confirms orders by phone). Without it the buyer gets no
- * letters about the order. Account forms keep their own rules. An electronic certificate asks for
- * the recipient's email on its own page.
+ * letters about the order. Account forms keep their own rules. It stays required when the cart has an
+ * electronic certificate without the recipient's email: there is nowhere else to send it.
  */
 
 namespace LoveCosmetics\Widgets\Checkout;
+
+use LoveCosmetics\Widgets\Gift_Cards\Cart_Item;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +21,7 @@ final class Email_Field {
 
 	public static function make_optional( array $fields ): array {
 		if ( isset( $fields['billing'][ self::KEY ] ) ) {
-			$fields['billing'][ self::KEY ]['required'] = false;
+			$fields['billing'][ self::KEY ]['required'] = Cart_Item::recipient_missing();
 		}
 		return $fields;
 	}

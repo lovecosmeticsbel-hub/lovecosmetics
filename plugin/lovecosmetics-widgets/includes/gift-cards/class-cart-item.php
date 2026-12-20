@@ -39,6 +39,18 @@ final class Cart_Item {
 		}
 	}
 
+	/** An electronic certificate put in the cart past the gift form (catalog, direct link): nobody's email to send it to. */
+	public static function recipient_missing(): bool {
+		foreach ( WC()->cart ? WC()->cart->get_cart() : array() as $item ) {
+			$product = $item['data'] ?? null;
+			$kind    = $product instanceof \WC_Product ? Catalog::kind_of( $product ) : null;
+			if ( $kind && '' !== self::note( $item )->error( $kind ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private static function note( array $item ): Gift_Note {
 		return Gift_Note::from_array( (array) ( $item[ self::KEY ] ?? array() ) );
 	}

@@ -27,6 +27,7 @@
 /* fields */
 .lc-co :is(.lc-co__fields,.woocommerce-shipping-fields__field-wrapper,.woocommerce-additional-fields__field-wrapper){display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .lc-co .lc-co__address{margin-top:20px}
+.lc-co .lc-co__address>.lc-co__fields[hidden]{display:none}
 /* fields the chosen delivery does not need (Checkout\Address_Fields skips them in the order) */
 .lc-co .lc-co__form:has(input.shipping_method[data-lc-skip="address"]:checked) .lc-co__address{margin-top:0}
 .lc-co .lc-co__form:has(input.shipping_method[data-lc-skip="address"]:checked) .lc-co__address>.lc-co__fields,
