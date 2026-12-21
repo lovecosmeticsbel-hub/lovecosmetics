@@ -155,6 +155,11 @@ foreach ( $cases as $in => $out ) {
 	$check( 'map: ' . ( '' === $in ? '(empty)' : mb_substr( $in, 0, 50 ) ) . ' → ' . ( '' === $out ? 'rejected' : 'kept' ), $out === $got, $got );
 }
 
+$spec     = json_decode( (string) file_get_contents( '/pages/contacts.json' ), true );
+$contacts = array_column( $spec['sections'] ?? array(), 'settings', 'widget' )['lc-contacts'] ?? array();
+$embed    = (string) ( $contacts['map_embed'] ?? '' );
+$check( 'contacts page: map embed is on and its address is kept', 'embed' === ( $contacts['map_mode'] ?? '' ) && '' !== $embed && $embed === $map::sanitize( $embed ), $embed );
+
 /* ── 404 page ────────────────────────────────────────────────────── */
 
 WP_CLI::log( '404 page routing' );

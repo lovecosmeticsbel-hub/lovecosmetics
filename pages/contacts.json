@@ -44,8 +44,8 @@
             }
           }
         ],
-        "map_mode": "decor",
-        "map_pin": "LoveCosmetics",
+        "map_mode": "embed",
+        "map_embed": "https://yandex.by/map-widget/v1/?ll=23.830939,53.681786&z=17&pt=23.830939,53.681786,pm2rdm&lang=ru_RU",
         "map_label": "Карта: Найдуса, 1, пом. 208, Гродно"
       }
     }
