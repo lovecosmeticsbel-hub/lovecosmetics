@@ -40,10 +40,11 @@ foreach ( array_keys( Catalog::KINDS ) as $kind ) {
 		$ok = (float) $product->get_price() === (float) $sum
 			&& $product->is_purchasable() && $product->is_in_stock()
 			&& $product->get_image_id() > 0
-			&& 'hidden' === $product->get_catalog_visibility()
+			&& 'visible' === $product->get_catalog_visibility()
+			&& has_term( 'podarochnye-sertifikaty', 'product_cat', $product->get_id() )
 			&& ( Catalog::ECERT === $kind ) === $product->is_virtual()
 			&& $kind === Catalog::kind_of( $product );
-		$check( "$label: price, picture, hidden, " . ( Catalog::ECERT === $kind ? 'no delivery' : 'delivered' ), $ok );
+		$check( "$label: price, picture, in catalogue and category, " . ( Catalog::ECERT === $kind ? 'no delivery' : 'delivered' ), $ok );
 	}
 }
 $offers = Catalog::offers();
