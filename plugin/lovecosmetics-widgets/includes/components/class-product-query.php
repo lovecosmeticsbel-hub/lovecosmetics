@@ -7,9 +7,14 @@
 
 namespace LoveCosmetics\Widgets\Components;
 
+use LoveCosmetics\Widgets\Gift_Cards\Catalog as Gift_Catalog;
+
 defined( 'ABSPATH' ) || exit;
 
 final class Product_Query {
+
+	/** Sources where products are picked on purpose; every other shelf leaves gift certificates out. */
+	private const PICKED = array( 'manual', 'category' );
 
 	public const SOURCES = array( 'all', 'manual', 'category', 'brand', 'tag', 'attribute', 'sale', 'new', 'bestsellers', 'featured', 'top_rated', 'related', 'upsells', 'cross_sells' );
 
@@ -83,7 +88,7 @@ final class Product_Query {
 			'fields'              => 'ids',
 			'no_found_rows'       => true,
 			'ignore_sticky_posts' => true,
-			'tax_query'           => self::with_exclusions( $tax, $s ), // phpcs:ignore WordPress.DB.SlowDBQuery
+			'tax_query'           => self::with_exclusions( $tax, $s, $source ), // phpcs:ignore WordPress.DB.SlowDBQuery
 		);
 		if ( $post__in ) {
 			$args['post__in'] = array_map( 'intval', $post__in );
@@ -132,8 +137,12 @@ final class Product_Query {
 		};
 	}
 
-	private static function with_exclusions( array $tax, array $s ): array {
+	private static function with_exclusions( array $tax, array $s, string $source ): array {
 		$cats = self::ids( $s['exclude_category_ids'] ?? array() );
+		if ( ! in_array( $source, self::PICKED, true ) ) {
+			$cats[] = Gift_Catalog::category_id();
+			$cats   = array_values( array_filter( $cats ) );
+		}
 		if ( $cats ) {
 			$tax[] = array( 'taxonomy' => 'product_cat', 'field' => 'term_id', 'terms' => $cats, 'operator' => 'NOT IN', 'include_children' => true );
 		}

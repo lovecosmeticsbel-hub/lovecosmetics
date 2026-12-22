@@ -30,6 +30,11 @@ $check     = static function ( string $name, bool $ok, string $detail = '' ) use
 WP_CLI::log( 'Products' );
 $lc_gift_cat = get_term_by( 'slug', 'podarochnye-sertifikaty', 'product_cat' );
 $check( 'category lead: own text, not the cosmetics one', $lc_gift_cat && str_contains( $lc_gift_cat->description, 'от 50 до 500 Br' ) );
+$lc_gift_ids = static fn( array $products ): array => array_filter( $products, static fn( WC_Product $p ): bool => null !== Catalog::kind_of( $p ) );
+foreach ( array( 'bestsellers', 'new', 'all', 'featured', 'top_rated' ) as $lc_source ) {
+	$check( "shelf «{$lc_source}» leaves gift certificates out", ! $lc_gift_ids( \LoveCosmetics\Widgets\Components\Product_Query::products( array( 'source' => $lc_source, 'limit' => 48 ) ) ) );
+}
+$check( 'shelf of the gift category shows them', 20 === count( $lc_gift_ids( \LoveCosmetics\Widgets\Components\Product_Query::products( array( 'source' => 'category', 'category_ids' => array( Catalog::category_id() ), 'limit' => 48 ) ) ) ) );
 $check( 'category meta description starts with its own text', $lc_gift_cat && str_starts_with( \LoveCosmetics\Widgets\Seo\Yoast_Variables::describe_term( $lc_gift_cat ), 'Электронный сертификат' ) );
 $check( 'nominals 50…500 step 50', range( 50, 500, 50 ) === Catalog::SUMS );
 foreach ( array_keys( Catalog::KINDS ) as $kind ) {
