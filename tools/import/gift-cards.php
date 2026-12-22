@@ -3,7 +3,7 @@
  * Gift products, both kinds in every nominal of Gift_Cards\Catalog (50 to 500 Br in steps of 50):
  * electronic certificates (virtual, sent by the manager to the recipient's e-mail) and plastic cards
  * (delivered like an order). Shown in the catalogue and search, in the category LCGC_CATEGORY (created when
- * missing), and bought from the gift page as well.
+ * missing; its description is the lead under the category heading), and bought from the gift page as well.
  * Picture: design image gift-card-<sum> / gift-plastic-<sum> (design-media.php uploads it).
  * Found by SKU, so a second run only brings name, price and picture back in line.
  * Run: tools/wp.sh eval-file /tools/import/gift-cards.php   (deploy.sh full runs it)
@@ -18,14 +18,20 @@ const LCGC_TEXTS = array(
 	Catalog::CARD  => 'Пластиковая подарочная карта LoveCosmetics номиналом %d Br в конверте. Доставка как у обычного заказа.',
 );
 
-const LCGC_CATEGORY = array( 'slug' => 'podarochnye-sertifikaty', 'name' => 'Подарочные сертификаты' );
+const LCGC_CATEGORY = array(
+	'slug'        => 'podarochnye-sertifikaty',
+	'name'        => 'Подарочные сертификаты',
+	// Lead under the category heading (LC page head shows the term description) and Yoast's description.
+	'description' => 'Электронный сертификат придёт получателю на почту, пластиковая карта — в конверте с доставкой. Номиналы от 50 до 500 Br.',
+);
 
 function lcgc_category_id(): int {
 	$term = get_term_by( 'slug', LCGC_CATEGORY['slug'], 'product_cat' );
 	if ( $term ) {
+		wp_update_term( (int) $term->term_id, 'product_cat', array( 'description' => LCGC_CATEGORY['description'] ) );
 		return (int) $term->term_id;
 	}
-	$made = wp_insert_term( LCGC_CATEGORY['name'], 'product_cat', array( 'slug' => LCGC_CATEGORY['slug'] ) );
+	$made = wp_insert_term( LCGC_CATEGORY['name'], 'product_cat', array( 'slug' => LCGC_CATEGORY['slug'], 'description' => LCGC_CATEGORY['description'] ) );
 	if ( is_wp_error( $made ) ) {
 		WP_CLI::error( 'Категория подарочных сертификатов: ' . $made->get_error_message() );
 	}
