@@ -30,6 +30,7 @@ $check     = static function ( string $name, bool $ok, string $detail = '' ) use
 WP_CLI::log( 'Products' );
 $lc_gift_cat = get_term_by( 'slug', 'podarochnye-sertifikaty', 'product_cat' );
 $check( 'category lead: own text, not the cosmetics one', $lc_gift_cat && str_contains( $lc_gift_cat->description, 'от 50 до 500 Br' ) );
+$check( 'category meta description starts with its own text', $lc_gift_cat && str_starts_with( \LoveCosmetics\Widgets\Seo\Yoast_Variables::describe_term( $lc_gift_cat ), 'Электронный сертификат' ) );
 $check( 'nominals 50…500 step 50', range( 50, 500, 50 ) === Catalog::SUMS );
 foreach ( array_keys( Catalog::KINDS ) as $kind ) {
 	foreach ( Catalog::SUMS as $sum ) {
