@@ -208,6 +208,26 @@ WC()->cart->add_to_cart( $essence->get_id(), 2 );
 WC()->cart->calculate_totals();
 $check( '135 Br in the cart: «Доставка бесплатная»', 'Доставка бесплатная' === LoveCosmetics\Widgets\Cart\Free_Shipping_Note::text() );
 
+/* ── A line that ran out of stock after it was added ──────────────── */
+WP_CLI::log( 'Out of stock line' );
+WC()->cart->empty_cart();
+wc_clear_notices();
+WC()->cart->add_to_cart( $essence->get_id(), 1 );
+$essence_status = $essence->get_stock_status();
+$essence->set_stock_status( 'outofstock' );
+$essence->save();
+WC()->cart->set_session(); // reload items, as the next page view would
+WC()->cart->get_cart_from_session();
+$html = $cart_page ? Page_Content::html( $cart_page->ID ) : '';
+$check( 'cart says why checkout is blocked', (bool) preg_match( '~lc-cart__notices">.*?woocommerce-error.*?Mixsoon~s', $html ) );
+$check( 'line marked «Нет в наличии»', (bool) preg_match( '~<li class="lc-cart__row lc-cart__row--out">.*?<p class="lc-cart__out">Нет в наличии</p>~s', $html ) );
+$check( 'checkout button disabled', str_contains( $html, '<span class="lc-btn lc-btn--primary lc-cart__checkout" aria-disabled="true">' ) && ! str_contains( $html, 'lc-cart__checkout" href=' ) );
+$essence->set_stock_status( $essence_status );
+$essence->save();
+WC()->cart->empty_cart();
+wc_clear_notices();
+$html = '';
+
 /* ── Clean up ─────────────────────────────────────────────────── */
 WC()->cart->remove_coupon( 'lc-test-ten' );
 WC()->cart->empty_cart();

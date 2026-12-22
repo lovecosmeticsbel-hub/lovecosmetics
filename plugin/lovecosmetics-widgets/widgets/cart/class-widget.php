@@ -21,6 +21,9 @@ defined( 'ABSPATH' ) || exit;
 
 class Cart extends Widget_Base {
 
+	/** False when WooCommerce found errors in the cart (e.g. a line out of stock): checkout is not offered. */
+	private bool $can_checkout = true;
+
 	protected function slug(): string {
 		return 'cart';
 	}
@@ -110,9 +113,14 @@ class Cart extends Widget_Base {
 		$id   = 'lc-cart-' . $this->get_id();
 		$cart = WC()->cart;
 		$cart->calculate_totals();
+		$live = ! \Elementor\Plugin::$instance->editor->is_edit_mode();
+		if ( $live && ! $cart->is_empty() ) {
+			do_action( 'woocommerce_check_cart_items' ); // As WooCommerce's own cart: out of stock lines etc. become error notices.
+		}
+		$this->can_checkout = 0 === wc_notice_count( 'error' );
 
 		printf( '<div class="lc lc-cart" id="%s" data-lc-cart aria-live="polite">', esc_attr( $id ) );
-		if ( function_exists( 'wc_print_notices' ) && ! \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+		if ( $live ) {
 			echo '<div class="lc-cart__notices">';
 			wc_print_notices();
 			echo '</div>';
@@ -169,11 +177,12 @@ class Cart extends Widget_Base {
 		$remove = add_query_arg( array( 'remove_item' => $key, '_wpnonce' => wp_create_nonce( 'woocommerce-cart' ) ), $this->base_url() );
 		$thumb  = $product->get_image( 'woocommerce_thumbnail', array( 'alt' => '', 'loading' => 'lazy' ) );
 
-		echo '<li class="lc-cart__row">';
+		$out = ! $product->is_in_stock() || ! $product->has_enough_stock( $item['quantity'] );
+		echo $out ? '<li class="lc-cart__row lc-cart__row--out">' : '<li class="lc-cart__row">';
 		printf( '<a class="lc-cart__thumb" href="%1$s" tabindex="-1" aria-hidden="true">%2$s</a>', esc_url( $link ), $thumb ); // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup.
 		$price  = Line_Price::for_item( $item );
 		$badge  = Price_View::badge( $price, 'lc-cart__badge' );
-		printf( '<div class="lc-cart__info"><a class="lc-cart__name" href="%1$s">%2$s</a>%3$s<p class="lc-cart__unit">%4$s%5$s</p></div>', esc_url( $link ), esc_html( $name ), wp_kses_post( wc_get_formatted_cart_item_data( $item ) ), $badge, wp_kses_post( wc_price( $price['unit'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- badge holds an int.
+		printf( '<div class="lc-cart__info"><a class="lc-cart__name" href="%1$s">%2$s</a>%3$s<p class="lc-cart__unit">%4$s%5$s</p>%6$s</div>', esc_url( $link ), esc_html( $name ), wp_kses_post( wc_get_formatted_cart_item_data( $item ) ), $badge, wp_kses_post( wc_price( $price['unit'] ) ), $out ? '<p class="lc-cart__out">' . esc_html__( 'Нет в наличии', 'lovecosmetics-widgets' ) . '</p>' : '' ); // phpcs:ignore WordPress.Security.EscapeOutput -- badge holds an int.
 		echo '<div class="lc-cart__qty">';
 		if ( $product->is_sold_individually() ) {
 			printf( '<span>1</span><input type="hidden" name="cart[%s][qty]" value="1">', esc_attr( $key ) );
@@ -232,7 +241,11 @@ class Cart extends Widget_Base {
 		if ( round( $benefit, wc_get_price_decimals() ) > 0 ) {
 			printf( '<p class="lc-cart__benefit">%1$s <b>%2$s</b></p>', esc_html( $s['benefit_text'] ), wp_kses_post( wc_price( $benefit ) ) );
 		}
-		printf( '<a class="lc-btn lc-btn--primary lc-cart__checkout" href="%1$s">%2$s</a>', esc_url( $this->link( $s, 'checkout_link', wc_get_checkout_url() ) ), esc_html( $s['checkout_text'] ) );
+		if ( $this->can_checkout ) {
+			printf( '<a class="lc-btn lc-btn--primary lc-cart__checkout" href="%1$s">%2$s</a>', esc_url( $this->link( $s, 'checkout_link', wc_get_checkout_url() ) ), esc_html( $s['checkout_text'] ) );
+		} else { // Checkout would only send the shopper back here: the notices above say what to fix.
+			printf( '<span class="lc-btn lc-btn--primary lc-cart__checkout" aria-disabled="true">%s</span>', esc_html( $s['checkout_text'] ) );
+		}
 		if ( '' !== trim( (string) $s['secure_text'] ) ) {
 			echo '<p class="lc-cart__secure">' . Icons::svg( 'lock' ) . esc_html( $s['secure_text'] ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
