@@ -18,6 +18,7 @@ use LoveCosmetics\Widgets\Components\Icons;
 use LoveCosmetics\Widgets\Components\Link_Target;
 use LoveCosmetics\Widgets\Components\Term_Query;
 use LoveCosmetics\Widgets\Components\Term_Context;
+use LoveCosmetics\Widgets\Components\Term_Lead;
 use LoveCosmetics\Widgets\Controls\Search_Select_Control;
 
 defined( 'ABSPATH' ) || exit;
@@ -259,7 +260,7 @@ class Hero extends Widget_Base {
 			$slide['title'] = $term->name;
 		}
 		if ( '' === trim( (string) $slide['text'] ) ) {
-			$slide['text'] = wp_strip_all_tags( $term->description );
+			$slide['text'] = Term_Lead::first_paragraph( $term->description );
 		}
 		if ( '' === trim( (string) ( $slide['chip'] ?? '' ) ) ) {
 			$slide['chip'] = Brand_Profile::tagline( $term );

@@ -104,6 +104,26 @@ if ( $router::current_page() ) {
 	$check( 'hero text is the brand description', str_contains( $html, esc_html( mb_substr( wp_strip_all_tags( $brand->description ), 0, 40 ) ) ) );
 	$check( 'hero image is a brand product photo', (bool) preg_match( '~lc-hero[\s\S]*?<img~', $html ) );
 	$check( 'other brands block on the page', str_contains( $html, 'Другие бренды' ) && str_contains( $html, 'lc-brands' ) );
+
+	// A long description: the hero gets only its first paragraph, the full text goes to the text block.
+	$saved_desc = $brand->description;
+	$long       = "<p>Первый абзац о бренде.</p>\n<h2>Что есть в наличии</h2>\n<ul><li>Сыворотка</li></ul>\n<h2>Вопросы и ответы</h2>\n<h3>Это оригинал?</h3>\n<p>Да.</p>";
+	remove_filter( 'pre_term_description', 'wp_filter_kses' ); // As in wp-admin, where WooCommerce allows HTML in term descriptions.
+	wp_update_term( $brand->term_id, 'product_brand', array( 'description' => $long ) );
+	$GLOBALS['wp_the_query'] = new WP_Query( array( 'product_brand' => 'cu-skin' ) ); // Fresh queried term with the new description.
+	$GLOBALS['wp_query']     = $GLOBALS['wp_the_query'];
+	$html                    = $router::html();
+	preg_match( '~<section class="lc lc-hero".*?</section>~s', $html, $hero );
+	$hero = $hero[0] ?? '';
+	$check( 'hero text is the first paragraph only', str_contains( $hero, 'Первый абзац о бренде.' ) && ! str_contains( $hero, 'Что есть в наличии' ) );
+	$check( 'full description in the text block with headings', (bool) preg_match( '~lc-prose[\s\S]*<h2>Что есть в наличии</h2>[\s\S]*<h3>Это оригинал\?</h3>~u', $html ) );
+	$check( 'text block after the catalog', strpos( $html, 'lc-prose' ) > strpos( $html, 'id="products"' ) );
+	wp_update_term( $brand->term_id, 'product_brand', array( 'description' => $saved_desc ) );
+	add_filter( 'pre_term_description', 'wp_filter_kses' );
+	$lead = 'LoveCosmetics\Widgets\Components\Term_Lead';
+	$check( 'lead of plain text without <p>', 'Один абзац.' === $lead::first_paragraph( "Один абзац.\n\nВторой." ) );
+	$check( 'lead stops at a heading', 'Начало' === $lead::first_paragraph( 'Начало<h2>Заголовок</h2>' ) );
+	$check( 'lead of empty description', '' === $lead::first_paragraph( '' ) );
 } else {
 	$check( 'brand page is assigned in «Категории и бренды»', false );
 }

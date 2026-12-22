@@ -89,6 +89,14 @@
       }
     },
     {
+      "widget": "lc-text",
+      "settings": {
+        "source": "term",
+        "term_source": "auto",
+        "title": ""
+      }
+    },
+    {
       "widget": "lc-brands",
       "settings": {
         "show_heading": "yes",
