@@ -16,6 +16,10 @@
 .lc :focus-visible{outline:none;box-shadow:var(--lc-focus-ring)}
 .lc [hidden]{display:none!important}
 
+/* Page background: the «Фон страницы» token, so it does not depend on the Elementor kit's body background
+   (a background set in Site Settings still wins: body.elementor-kit-N is more specific). */
+body{background-color:var(--lc-color-bg)}
+
 /* Site width: page sections, header and footer share one content width and side padding.
    Below ~1920px the content fills the screen minus the padding; Elementor's kit width is overridden. */
 :root{--lc-site-max:1400px;--lc-site-pad:32px}

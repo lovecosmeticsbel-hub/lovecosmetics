@@ -2,7 +2,7 @@
 /**
  * Tests: vertical rhythm of pages built from JSON (Page_Builder\Spec_Compiler).
  *   tools/wp.sh eval-file /tools/tests/page-builder.php
- * Pure: writes nothing. Exits with code 1 on any failure.
+ * Writes only a temporary page, deleted at the end. Exits with code 1 on any failure.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -65,6 +65,7 @@ foreach ( $files as $file ) {
 $check( 'content sections use the shared rhythm (no hand-set vertical padding)', ! $manual, implode( ', ', $manual ) );
 
 $core = (string) file_get_contents( LCW_DIR . 'assets/css/core.css' );
+$check( 'page background from the token «Фон страницы» (sites without the Elementor kit background too)', str_contains( $core, 'body{background-color:var(--lc-color-bg)}' ) );
 $check( 'empty sections take no room', str_contains( $core, '.e-con.e-parent:not(:has(.elementor-widget)){display:none}' ) );
 
 // Without WP_DEBUG too: a fixed ?ver= keeps the old CSS in visitors' browsers after a deploy.
@@ -75,6 +76,20 @@ wp_styles();
 do_action( 'wp_enqueue_scripts' );
 $src = wp_styles()->registered[ $assets::widget_handle( 'header' ) ]->ver ?? '';
 $check( 'widget styles are registered with it', (string) filemtime( LCW_DIR . 'widgets/header/style.css' ) === (string) $src, (string) $src );
+
+WP_CLI::log( 'Rebuilding an existing page' );
+wp_set_current_user( (int) ( get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) )[0] ?? 0 ) );
+$writer = 'LoveCosmetics\Widgets\Page_Builder\Page_Writer';
+$spec   = array( 'title' => 'LC тест даты', 'slug' => 'lc-test-page-date', 'status' => 'publish', 'sections' => array( array( 'widget' => 'lc-page-head' ) ) );
+$first  = $writer::write( $spec, true );
+$tid    = is_array( $first ) ? $first['id'] : 0;
+wp_update_post( array( 'ID' => $tid, 'post_date' => '2026-01-10 12:00:00', 'post_date_gmt' => '2026-01-10 09:00:00' ) );
+$again  = $writer::write( $spec, true );
+$after  = get_post( $tid );
+$check( 'same page rebuilt', $tid && is_array( $again ) && $tid === $again['id'] );
+$check( 'publication date kept', $after && '2026-01-10 12:00:00' === $after->post_date && '2026-01-10 09:00:00' === $after->post_date_gmt, $after ? $after->post_date . ' / ' . $after->post_date_gmt : '' );
+$check( 'modified date is now', $after && strtotime( $after->post_modified_gmt . ' UTC' ) > time() - 300 );
+wp_delete_post( $tid, true );
 
 WP_CLI::log( sprintf( '%d passed, %d failed', $lc_passed, $lc_failed ) );
 if ( $lc_failed ) {

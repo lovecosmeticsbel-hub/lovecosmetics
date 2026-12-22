@@ -37,7 +37,8 @@ final class Page_Writer {
 			'post_status' => $status,
 		);
 		if ( $existing ) {
-			$postarr['ID'] = $existing->ID;
+			// wp_insert_post() sets an empty date to now: a rebuild keeps the page's publication date.
+			$postarr += array( 'ID' => $existing->ID, 'post_date' => $existing->post_date, 'post_date_gmt' => $existing->post_date_gmt );
 		}
 		$id = $existing || 'page' === $type ? wp_insert_post( wp_slash( $postarr ), true ) : self::create_template( $postarr, (string) ( $spec['template_type'] ?? 'container' ) );
 		if ( is_wp_error( $id ) ) {
