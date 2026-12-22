@@ -35,7 +35,8 @@ $terms = array_map(
 	$links[1]
 );
 $top = get_terms( array( 'taxonomy' => 'product_cat', 'parent' => 0, 'hide_empty' => true, 'exclude' => array_filter( array( LoveCosmetics\Widgets\Components\Term_Query::placeholder_category() ) ) ) );
-$top = array_filter( $top, static fn( $t ) => LoveCosmetics\Widgets\Components\Term_Query::count( $t ) > 0 );
+// The gift category has its own promo block on the home page, not a category tile.
+$top = array_filter( $top, static fn( $t ) => LoveCosmetics\Widgets\Components\Term_Query::count( $t ) > 0 && LoveCosmetics\Widgets\Gift_Cards\Catalog::CATEGORY !== $t->slug );
 $check( 'categories block on the page', '' !== $cats );
 $check( 'only top-level categories', $terms && ! array_filter( $terms, static fn( $t ) => ! $t instanceof WP_Term || 0 !== $t->parent ) );
 $check( 'every non-empty top-level category is there', count( $terms ) === count( $top ), count( $terms ) . ' из ' . count( $top ) );

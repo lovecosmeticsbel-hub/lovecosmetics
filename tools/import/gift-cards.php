@@ -19,7 +19,7 @@ const LCGC_TEXTS = array(
 );
 
 const LCGC_CATEGORY = array(
-	'slug'        => 'podarochnye-sertifikaty',
+	'slug'        => Catalog::CATEGORY,
 	'name'        => 'Подарочные сертификаты',
 	// Lead under the category heading (LC page head shows the term description) and Yoast's description.
 	'description' => 'Электронный сертификат придёт на почту, пластиковая карта — в конверте с доставкой. Номиналы от 50 до 500 Br.',

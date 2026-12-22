@@ -165,7 +165,7 @@ class Header extends Widget_Base {
 	protected function render() {
 		$s     = $this->get_settings_for_display();
 		$id    = 'lc-hdr-' . $this->get_id();
-		$nodes = 'yes' === ( $s['catalog_menu'] ?? '' ) || 'yes' === ( $s['mega_menu'] ?? '' ) ? Category_Tree::nodes( 'yes' === ( $s['catalog_hide_empty'] ?? '' ) ) : array();
+		$nodes = 'yes' === ( $s['catalog_menu'] ?? '' ) || 'yes' === ( $s['mega_menu'] ?? '' ) ? $this->category_nodes( $s ) : array();
 		$mega  = 'yes' === ( $s['mega_menu'] ?? '' ) ? $this->mega_menu( $s, $id, $nodes ) : '';
 		printf( '<div class="lc lc-hdr%1$s" id="%2$s" data-lc-header%3$s>', 'yes' === $s['sticky'] ? ' lc-hdr--sticky' : '', esc_attr( $id ), 'yes' === ( $s['open_on_add'] ?? '' ) && 'drawer' === $s['cart_mode'] ? ' data-lc-open-on-add' : '' );
 		$this->render_announcement( $s );
@@ -333,6 +333,13 @@ class Header extends Widget_Base {
 			echo '<p class="lc-hdr__minfo">' . nl2br( esc_html( $s['mobile_info'] ) ) . '</p>';
 		}
 		echo '</div>' . $catalog . '</div></div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Catalog_Menu.
+	}
+
+	/** Category tree for the catalog; the gift category is left out when the gift page item stands for it. */
+	private function category_nodes( array $s ): array {
+		$nodes = Category_Tree::nodes( 'yes' === ( $s['catalog_hide_empty'] ?? '' ) );
+		$gift  = null === $this->gift_node( $s ) ? 0 : Gift_Catalog::category_id();
+		return $gift ? array_values( array_filter( $nodes, static fn( array $node ): bool => $gift !== $node['id'] ) ) : $nodes;
 	}
 
 	/** Catalog item of the gift page in the Category_Tree::nodes() format; null without a link. */

@@ -33,7 +33,7 @@ $find  = static function ( array $nodes, string $name ): array {
 
 WP_CLI::log( 'Category tree' );
 $tree = Category_Tree::nodes();
-$check( 'top level in the shop order', array( 'Уход за лицом', 'Уход за волосами', 'Макияж', 'Уход за телом', 'Бомбочки для ванны', 'Диффузоры', 'Наборы и Боксы', 'Другое' ) === $names( $tree ), implode( ', ', $names( $tree ) ) );
+$check( 'top level in the shop order', array( 'Уход за лицом', 'Уход за волосами', 'Макияж', 'Уход за телом', 'Бомбочки для ванны', 'Диффузоры', 'Наборы и Боксы', 'Другое' ) === array_values( array_diff( $names( $tree ), array( 'Подарочные сертификаты' ) ) ), implode( ', ', $names( $tree ) ) ); // the gift category has its own catalog item.
 $reverse = static fn( $terms ) => is_array( $terms ) ? array_reverse( $terms ) : $terms;
 add_filter( 'get_terms', $reverse );
 $check( 'shop order holds when a plugin reorders get_terms()', $names( Category_Tree::nodes() ) === $names( $tree ) );
@@ -87,10 +87,12 @@ $check( 'the button controls the dropdown, hidden until opened', isset( $btn[1] 
 $check( 'dropdown brands link to the brands page', (bool) preg_match( '~class="lc-mega__top is-active" href="[^"]+/lc-brands-draft/"[^>]*>.*?Бренды~s', $out ) );
 preg_match_all( '~<span class="lc-mega__name">([^<]+)</span>~', $out, $sides );
 $check( 'dropdown: brands first, gift certificates last', 'Бренды' === ( $sides[1][0] ?? '' ) && 'Подарочные сертификаты' === end( $sides[1] ), implode( ', ', $sides[1] ) );
+$check( 'dropdown: the gift category is not a second item', 1 === count( array_keys( $sides[1], 'Подарочные сертификаты', true ) ), implode( ', ', $sides[1] ) );
 $check( 'gift pane links to both kinds', str_contains( $out, '/lc-gift-cards-draft/?lc-kind=ecert#lc-gift">Электронный сертификат</a>' ) && str_contains( $out, '/lc-gift-cards-draft/?lc-kind=card#lc-gift">Пластиковая карта</a>' ) );
 preg_match( '~id="[^"]+-cat" hidden data-lc-screen>.*?</ul>~s', $out, $screen );
 preg_match_all( '~class="lc-hdr__crow[^"]*"[^>]*>([^<]+)<~', $screen[0] ?? '', $rows );
 $check( 'phone catalog: whole catalog, brands, categories, gift certificates', array( 'Весь каталог', 'Бренды' ) === array_slice( $rows[1], 0, 2 ) && 'Подарочные сертификаты' === end( $rows[1] ), implode( ', ', $rows[1] ) );
+$check( 'phone catalog: the gift category is not a second item', 1 === count( array_keys( $rows[1], 'Подарочные сертификаты', true ) ), implode( ', ', $rows[1] ) );
 $check( 'dropdown script is loaded with the header', in_array( 'lcw-mega-menu', ( new LoveCosmetics\Widgets\Widgets_Lib\Header() )->get_script_depends(), true ) );
 
 WP_CLI::log( 'Desktop catalog dropdown' );

@@ -16,6 +16,9 @@ final class Catalog {
 
 	public const SUMS = array( 50, 100, 150, 200, 250, 300, 350, 400, 450, 500 );
 
+	/** Product category of all gift products (slug). */
+	public const CATEGORY = 'podarochnye-sertifikaty';
+
 	/** Kind => product naming; %d is the sum. `virtual`: no delivery. */
 	public const KINDS = array(
 		self::ECERT => array(
@@ -33,6 +36,12 @@ final class Catalog {
 			'virtual' => false,
 		),
 	);
+
+	/** Term id of CATEGORY; 0 when it does not exist. */
+	public static function category_id(): int {
+		$term = get_term_by( 'slug', self::CATEGORY, 'product_cat' );
+		return $term instanceof \WP_Term ? (int) $term->term_id : 0;
+	}
 
 	public static function sku( string $kind, int $sum ): string {
 		return sprintf( self::KINDS[ $kind ]['sku'], $sum );
