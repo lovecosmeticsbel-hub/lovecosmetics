@@ -11,3 +11,60 @@
 .lc-prose a{color:var(--lc-color-primary);text-decoration:underline;text-underline-offset:3px}
 .lc-prose blockquote{border-left:3px solid var(--lc-color-border-strong);padding:4px 0 4px 20px;font-family:var(--lc-font-heading);font-size:20px;letter-spacing:-.02em;color:var(--lc-color-primary)}
 .lc-prose img{border-radius:var(--lc-radius-md);height:auto}
+
+/* LC Text as a guide (category/brand description with H2 sections, Content\Guide_View):
+   lead paragraph → numbered step cards → task cards → FAQ accordion (styles of widgets/faq). */
+.lc-guide{display:grid;gap:clamp(40px,5vw,64px);color:var(--lc-color-text);font-size:16px;line-height:1.65}
+.lc-guide a{color:var(--lc-color-primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s}
+.lc-guide a:hover{color:var(--lc-color-heading)}
+.lc-guide__heading{margin-bottom:-24px}
+
+.lc .lc-guide__intro{max-width:860px;font-family:var(--lc-font-heading);font-size:clamp(19px,2vw,24px);line-height:1.4;letter-spacing:-.02em;color:var(--lc-color-heading)}
+.lc .lc-guide__intro>*+*{margin-top:.6em}
+
+.lc .lc-guide__head{display:grid;gap:8px;margin-bottom:22px;max-width:760px}
+.lc .lc-guide__title{margin:0;font-family:var(--lc-font-heading);font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.03em;color:var(--lc-color-heading)}
+.lc .lc-guide__lead{color:var(--lc-color-text-muted)}
+.lc .lc-guide__text{margin:0}
+
+/* steps: numbered cards in a row, a thin line joins the numbers */
+.lc .lc-guide__steps{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:0;padding:0;list-style:none;}
+.lc .lc-guide__step{position:relative;display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:var(--lc-radius-md);background:var(--lc-color-surface);transition:box-shadow .25s,transform .25s}
+.lc .lc-guide__step:hover{box-shadow:var(--lc-shadow-2,0 10px 30px rgba(94,37,48,.08));transform:translateY(-2px)}
+.lc .lc-guide__num{position:relative;z-index:1;display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:50%;background:var(--lc-color-primary);color:#fff;font-family:var(--lc-font-heading);font-size:20px;line-height:1;box-shadow:0 0 0 6px var(--lc-color-surface-soft)}
+.lc .lc-guide__step:not(:last-child) .lc-guide__num::after{content:"";position:absolute;left:calc(100% + 6px);top:50%;width:400px;border-top:1px dashed var(--lc-color-border-strong);z-index:-1}
+.lc .lc-guide__step{overflow:hidden}
+.lc .lc-guide__step-title{margin:0 0 6px;font-size:18px;font-weight:var(--lc-fw-strong);line-height:1.3;color:var(--lc-color-heading)}
+.lc .lc-guide__step-title a,.lc .lc-guide__tip-title a{color:inherit;text-decoration:none}
+.lc .lc-guide__step-title a::after,.lc .lc-guide__tip-title a::after{content:" →";color:var(--lc-color-primary)}
+.lc .lc-guide__step-title a:hover,.lc .lc-guide__tip-title a:hover{color:var(--lc-color-primary)}
+.lc .lc-guide__step .lc-guide__text{color:var(--lc-color-text-muted);font-size:15px}
+
+/* tips: "task → what to add" cards */
+.lc .lc-guide__tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.lc .lc-guide__tip{position:relative;padding:20px 22px 20px 58px;border:1px solid var(--lc-color-border);border-radius:var(--lc-radius-md);background:color-mix(in srgb,var(--lc-color-surface) 70%,transparent);transition:border-color .25s,background-color .25s}
+.lc .lc-guide__tip:hover{border-color:var(--lc-color-border-strong);background:var(--lc-color-surface)}
+.lc .lc-guide__tip::before{content:"";position:absolute;left:20px;top:22px;width:24px;height:24px;border-radius:50%;background:var(--lc-color-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A3A44' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/12px no-repeat}
+.lc .lc-guide__tip-title{margin:0 0 4px;font-weight:var(--lc-fw-strong);font-size:16px;line-height:1.35;color:var(--lc-color-heading)}
+.lc .lc-guide__tip .lc-guide__text{font-size:15px;color:var(--lc-color-text)}
+
+/* FAQ: the accordion of «LC Вопросы и ответы», questions stay H3 */
+.lc .lc-guide__sec--faq .lc-faq{max-width:860px}
+.lc .lc-guide__sec--faq .lc-faq__list{border-top:1px solid var(--lc-color-border)}
+.lc-guide .lc-faq__q-text{margin:0;font:inherit;color:inherit;letter-spacing:0}
+.lc-guide .lc-faq__a>*+*{margin-top:10px}
+
+.lc .lc-guide__sec--prose{max-width:720px}
+
+@media (max-width:767px){
+	.lc-guide{gap:40px}
+	.lc .lc-guide__head{margin-bottom:16px}
+	.lc .lc-guide__steps{grid-template-columns:1fr;gap:10px}
+	.lc .lc-guide__step{flex-direction:row;align-items:flex-start;gap:16px;padding:18px}
+	.lc .lc-guide__step:hover{transform:none}
+	.lc .lc-guide__num{width:38px;height:38px;font-size:18px;box-shadow:0 0 0 5px var(--lc-color-surface-soft)}
+	.lc .lc-guide__step:not(:last-child) .lc-guide__num::after{display:none}
+	.lc .lc-guide__step-title{font-size:17px}
+	.lc .lc-guide__tip{padding:16px 16px 16px 52px}
+	.lc .lc-guide__tip::before{left:16px;top:18px}
+}

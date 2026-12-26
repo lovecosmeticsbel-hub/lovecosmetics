@@ -40,6 +40,7 @@
 .lc-co .form-row .required{color:var(--lc-co-accent);text-decoration:none;border:0}
 .lc-co .form-row .optional{font-weight:400;font-size:12px;color:var(--lc-color-text-muted)}
 .lc-co :is(.form-row,form.checkout_coupon) :is(input.input-text,textarea,select),.lc-co .select2-container .select2-selection--single{width:100%;min-height:48px;padding:13px 16px;border:1px solid var(--lc-color-border-strong);border-radius:var(--lc-radius-sm);background:#fff;font:inherit;font-size:15px;color:var(--lc-color-heading);box-shadow:none;line-height:1.3;transition:border-color .2s,box-shadow .2s}
+.lc-co :is(.form-row,form.checkout_coupon) :is(select,input.input-text):not(input,.lc-tel__select){appearance:none;-webkit-appearance:none;background-image:var(--lc-select-arrow);background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
 .lc-co .form-row textarea{min-height:120px;resize:vertical}
 .lc-co :is(.form-row,form.checkout_coupon) :is(input.input-text,textarea,select):focus,.lc-co .select2-container--focus .select2-selection--single,.lc-co .select2-container--open .select2-selection--single{outline:0;border-color:var(--lc-co-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--lc-co-accent) 12%,transparent)}
 .lc-co .select2-container .select2-selection--single{display:flex;align-items:center;height:auto}
@@ -74,7 +75,7 @@
 .lc-co .lc-ep__title{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--lc-color-heading)}
 .lc-co .lc-ep__row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
 .lc-co .lc-ep__field{display:grid;gap:4px;margin:0;font-size:13px;color:var(--lc-color-text-muted)}
-.lc-co .lc-ep__field select{width:100%;min-width:0;min-height:48px;padding:12px 14px;border:1px solid var(--lc-color-border-strong);border-radius:var(--lc-radius-sm);background-color:#fff;font:inherit;font-size:15px;color:var(--lc-color-heading)}
+.lc-co .lc-ep__field select{width:100%;min-width:0;min-height:48px;padding:12px 40px 12px 16px;border:1px solid var(--lc-color-border-strong);border-radius:var(--lc-radius-sm);appearance:none;-webkit-appearance:none;background-color:#fff;background-image:var(--lc-select-arrow);background-repeat:no-repeat;background-position:right 16px center;text-overflow:ellipsis;font:inherit;font-size:15px;color:var(--lc-color-heading)}
 .lc-co .lc-ep__field select:focus{outline:0;border-color:var(--lc-co-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--lc-co-accent) 12%,transparent)}
 .lc-co .lc-ep__field select:disabled{opacity:.6}
 .lc-co .lc-ep__info{margin:8px 0 0;font-size:12px;color:var(--lc-color-text-muted)}
@@ -158,6 +159,23 @@
 	.lc-co :is(.lc-co__fields,.woocommerce-shipping-fields__field-wrapper,.woocommerce-additional-fields__field-wrapper){grid-template-columns:1fr}
 	.lc-co .woocommerce .lc-co__form :is(.form-row-first,.form-row-last),.lc-co .woocommerce .lc-co__contact .form-row{grid-column:1 / -1}
 	.lc-co .lc-co__step{font-size:18px}
+}
+
+/* phone: country pill (flag + code, native <select> over it for the system picker) + national number */
+.lc-co .lc-tel{display:flex;gap:8px;align-items:stretch}
+.lc-co .lc-tel input.input-text{flex:1 1 auto;min-width:0;letter-spacing:.02em}
+.lc-co .lc-tel__cc{position:relative;flex:0 0 auto;display:flex}
+.lc-co .lc-tel__face{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 30px 0 14px;border:1px solid var(--lc-color-border-strong);border-radius:var(--lc-radius-sm);background:#fff;font-size:15px;font-weight:600;color:var(--lc-color-heading);white-space:nowrap;transition:border-color .2s,box-shadow .2s;position:relative}
+.lc-co .lc-tel__face::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;margin-top:-5px;border:solid var(--lc-color-text-muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.lc-co .lc-tel__flag{font-size:18px;line-height:1}
+.lc-co .form-row .lc-tel__cc select.lc-tel__select{position:absolute;inset:0;width:100%;min-height:0;height:100%;padding:0;margin:0;border:0;opacity:0;cursor:pointer;font-size:16px}
+.lc-co .lc-tel__cc:hover .lc-tel__face{border-color:var(--lc-color-secondary)}
+.lc-co .lc-tel__cc:has(select:focus-visible) .lc-tel__face{border-color:var(--lc-co-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--lc-co-accent) 12%,transparent)}
+.lc-co .woocommerce-invalid .lc-tel__face{border-color:var(--lc-color-error)}
+.lc-co .lc-tel__error{display:block;margin-top:6px;font-size:12px;line-height:1.4;color:var(--lc-color-error)}
+.lc-co .lc-tel__error[hidden]{display:none}
+@media (max-width:767px){
+	.lc-co .lc-tel input.input-text{font-size:16px}
 }
 
 /* empty cart (same look as the LC cart) */

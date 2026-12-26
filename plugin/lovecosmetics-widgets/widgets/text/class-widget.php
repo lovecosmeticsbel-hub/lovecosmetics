@@ -2,15 +2,19 @@
 /**
  * LC Текстовый блок: an article-style text (SEO text under a category, delivery terms,
  * "about us" paragraphs) in the design's prose style. The text is typed in the widget or
- * taken from the description of a category or brand.
+ * taken from the description of a category or brand. A description with H2 sections is drawn
+ * as a guide (Content\Guide_Parser / Guide_View): steps, recommendation cards, FAQ accordion.
  */
 
 namespace LoveCosmetics\Widgets\Widgets_Lib;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
+use LoveCosmetics\Widgets\Assets;
 use LoveCosmetics\Widgets\Widget_Base;
 use LoveCosmetics\Widgets\Components\Term_Context;
+use LoveCosmetics\Widgets\Content\Guide_Parser;
+use LoveCosmetics\Widgets\Content\Guide_View;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,6 +36,11 @@ class Text extends Widget_Base {
 		return array_merge( parent::get_keywords(), array( 'текст', 'seo', 'описание', 'статья', 'text', 'prose' ) );
 	}
 
+	/** The guide's FAQ uses the accordion of «LC Вопросы и ответы». */
+	protected function extra_styles(): array {
+		return array( Assets::widget_handle( 'faq' ) );
+	}
+
 	protected function register_controls() {
 		$this->start_controls_section( 'section_text', array( 'label' => esc_html__( 'Текст', 'lovecosmetics-widgets' ) ) );
 		$this->add_control(
@@ -44,6 +53,20 @@ class Text extends Widget_Base {
 					'manual' => esc_html__( 'Из поля ниже', 'lovecosmetics-widgets' ),
 					'term'   => esc_html__( 'Из описания категории или бренда', 'lovecosmetics-widgets' ),
 				),
+			)
+		);
+		$this->add_control(
+			'layout',
+			array(
+				'label'       => esc_html__( 'Вид', 'lovecosmetics-widgets' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'auto',
+				'options'     => array(
+					'auto'  => esc_html__( 'Автоматически', 'lovecosmetics-widgets' ),
+					'guide' => esc_html__( 'Гид: шаги, карточки, вопросы', 'lovecosmetics-widgets' ),
+					'prose' => esc_html__( 'Обычный текст', 'lovecosmetics-widgets' ),
+				),
+				'description' => esc_html__( 'Автоматически: описание категории или бренда с заголовками H2 показывается гидом — нумерованный список шагами, маркированный карточками, вопросы H3 аккордеоном. Текст из поля ниже — обычным текстом.', 'lovecosmetics-widgets' ),
 			)
 		);
 		$this->add_control( 'title', array( 'label' => esc_html__( 'Заголовок', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'default' => '' ) );
@@ -76,7 +99,16 @@ class Text extends Widget_Base {
 			}
 			return;
 		}
-		$tag = in_array( $s['title_tag'], array( 'h2', 'h3', 'p' ), true ) ? $s['title_tag'] : 'h2';
+		$tag    = in_array( $s['title_tag'], array( 'h2', 'h3', 'p' ), true ) ? $s['title_tag'] : 'h2';
+		$layout = $s['layout'] ?? 'auto';
+		$guide  = 'guide' === $layout || ( 'auto' === $layout && 'term' === $s['source'] ) ? Guide_Parser::parse( $body ) : array();
+		if ( $guide ) {
+			if ( '' !== trim( (string) $s['title'] ) ) {
+				printf( '<%1$s class="lc-prose__title lc-guide__heading">%2$s</%1$s>', tag_escape( $tag ), esc_html( $s['title'] ) );
+			}
+			echo Guide_View::render( $guide ); // phpcs:ignore WordPress.Security.EscapeOutput -- built with wp_kses_post / esc_html.
+			return;
+		}
 		echo '<section class="lc lc-prose">';
 		if ( '' !== trim( (string) $s['title'] ) ) {
 			printf( '<%1$s class="lc-prose__title">%2$s</%1$s>', tag_escape( $tag ), esc_html( $s['title'] ) );

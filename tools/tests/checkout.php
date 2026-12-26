@@ -202,9 +202,99 @@ foreach ( array( '123', '+375 29', 'позвоните мне', '+375-29-abc-45-
 $errors = new WP_Error();
 $phone::validate( array( 'billing_phone' => '12345' ), $errors );
 $check( 'short number stops the order with a message', in_array( 'billing_phone_invalid', $errors->get_error_codes(), true ) );
+$check( 'the message names the country and an example', str_contains( (string) $errors->get_error_message( 'billing_phone_invalid' ), '+375' ) && str_contains( (string) $errors->get_error_message( 'billing_phone_invalid' ), '29 123-45-67' ) );
 $errors = new WP_Error();
 $phone::validate( array( 'billing_phone' => '+375 33 304-10-05' ), $errors );
 $check( 'good number passes', ! $errors->has_errors() );
+$errors = new WP_Error( 'billing_phone_validation', 'WooCommerce: not a phone' );
+$phone::validate( array( 'billing_phone' => 'abc' ), $errors );
+$check( 'no second message after WooCommerce\'s own phone error', 1 === count( $errors->get_error_codes() ) );
+
+WP_CLI::log( 'Phone: country code' );
+$number = 'LoveCosmetics\Widgets\Checkout\Phone_Number';
+$normal = array(
+	array( '29 123-45-67', 'BY', '+375291234567' ),
+	array( '(29) 1234567', 'BY', '+375291234567' ),
+	array( '80291234567', 'BY', '+375291234567' ),
+	array( '8 029 123 45 67', 'BY', '+375291234567' ),
+	array( '375291234567', 'BY', '+375291234567' ),
+	array( '+375 (33) 304-10-05', 'BY', '+375333041005' ),
+	array( '17 123-45-67', 'BY', '+375171234567' ),
+	array( '912 345-67-89', 'RU', '+79123456789' ),
+	array( '89123456789', 'RU', '+79123456789' ),
+	array( '+7 912 345 67 89', 'BY', '+79123456789' ),
+	array( '+7 701 234 56 78', 'BY', '+77012345678' ),
+	array( '0501234567', 'UA', '+380501234567' ),
+	array( '512 345 678', 'PL', '+48512345678' ),
+	array( '00375291234567', 'PL', '+375291234567' ),
+	array( '612 34567', 'LT', '+37061234567' ),
+);
+foreach ( $normal as list( $in, $iso, $out ) ) {
+	$got = $number::normalize( $in, $iso );
+	$check( "normalize «{$in}» ({$iso}) → {$out}", $out === $got, (string) $got );
+}
+$bad = array(
+	array( '', 'BY' ),
+	array( '29 123-45-6', 'BY' ),
+	array( '29 123-45-678', 'BY' ),
+	array( '99 123-45-67', 'BY' ),
+	array( '291234567', 'RU' ),
+	array( '+375 29', 'BY' ),
+	array( '+999 123456789', 'BY' ),
+	array( 'позвоните', 'BY' ),
+	array( '29 123-45-67 доб. 1', 'BY' ),
+	array( '+7 512 345 67 89', 'BY' ),
+);
+foreach ( $bad as list( $in, $iso ) ) {
+	$got = $number::normalize( $in, $iso );
+	$check( "rejected «{$in}» ({$iso})", null === $got, (string) $got );
+}
+$check( 'unknown country falls back to Belarus', '+375291234567' === $number::normalize( '291234567', 'XX' ) );
+$check( 'stored form is recognised', $number::is_international( '+375291234567' ) && ! $number::is_international( '375291234567' ) && ! $number::is_international( '+375 29 123-45-67' ) );
+$check( 'split: Belarus', array( 'iso' => 'BY', 'national' => '291234567' ) === $number::split( '+375 29 123-45-67' ) );
+$check( 'split: Kazakhstan by its leading 7', array( 'iso' => 'KZ', 'national' => '7012345678' ) === $number::split( '+77012345678' ) );
+$check( 'split: Russia', array( 'iso' => 'RU', 'national' => '9123456789' ) === $number::split( '+79123456789' ) );
+$check( 'split: old national entry read as Belarus', array( 'iso' => 'BY', 'national' => '291234567' ) === $number::split( '80291234567' ) );
+$check( 'split: broken number keeps its digits', array( 'iso' => 'BY', 'national' => '12' ) === $number::split( '12' ) );
+$check( 'format by the country groups', '29 123-45-67' === $number::format( '291234567', 'BY' ) && '912 345-67-89' === $number::format( '9123456789', 'RU' ) && '29 1' === $number::format( '291', 'BY' ) );
+$check( 'example for Belarus', '29 123-45-67' === $number::example( 'BY' ) );
+$countries = LoveCosmetics\Widgets\Checkout\Phone_Countries::all();
+$check( 'Belarus is first in the list', 'BY' === array_key_first( $countries ) );
+$check( 'every shipping country has a phone code', ! array_diff( (array) get_option( 'woocommerce_specific_allowed_countries' ), array_keys( $countries ) ) );
+$check( 'flag emoji', "\u{1F1E7}\u{1F1FE}" === LoveCosmetics\Widgets\Checkout\Phone_Countries::flag( 'BY' ) );
+
+// Classic checkout: posted national number + picked country → stored international form.
+$_POST['lc_phone_country'] = 'RU';
+$posted = $phone::normalize_posted( array( 'billing_phone' => '8 912 345-67-89' ) );
+$check( 'posted: country picker + national → +7…', '+79123456789' === $posted['billing_phone'], (string) $posted['billing_phone'] );
+$errors = new WP_Error();
+$phone::validate( array( 'billing_phone' => '29 123-45-67' ), $errors );
+$check( 'posted: Belarusian number with Russia picked is refused', in_array( 'billing_phone_invalid', $errors->get_error_codes(), true ) && str_contains( (string) $errors->get_error_message( 'billing_phone_invalid' ), 'Россия' ) );
+$_POST['lc_phone_country'] = '<script>';
+$posted = $phone::normalize_posted( array( 'billing_phone' => '29 123-45-67' ) );
+$check( 'posted: bad country value → Belarus', '+375291234567' === $posted['billing_phone'] );
+unset( $_POST['lc_phone_country'] );
+$posted = $phone::normalize_posted( array( 'billing_phone' => '29 123-45' ) );
+$check( 'posted: invalid number left as typed (validation reports it)', '29 123-45' === $posted['billing_phone'] );
+$check( 'posted: no phone, nothing added', array( 'billing_email' => '' ) === $phone::normalize_posted( array( 'billing_email' => '' ) ) );
+$check( 'posted-data hook registered', false !== has_filter( 'woocommerce_checkout_posted_data', array( $phone, 'normalize_posted' ) ) );
+
+// Markup of the field on the checkout.
+add_filter( 'woocommerce_is_checkout', '__return_true' );
+$html = woocommerce_form_field( 'billing_phone', array( 'type' => 'tel', 'label' => 'Телефон', 'required' => true, 'return' => true ), '+7 912 345 67 89' );
+$check( 'field: country picker before the number', str_contains( $html, 'name="lc_phone_country"' ) && strpos( $html, 'lc_phone_country' ) < strpos( $html, 'name="billing_phone"' ) );
+$check( 'field: saved number split into country and national part', (bool) preg_match( '~<option value="RU" selected~', $html ) && str_contains( $html, 'value="912 345-67-89"' ), $html );
+$check( 'field: national input is a tel with numeric keyboard', str_contains( $html, 'type="tel"' ) && str_contains( $html, 'inputmode="tel"' ) );
+$check( 'field: rules for the script', str_contains( $html, 'data-lc-tel="' ) && str_contains( $html, '&quot;dial&quot;:&quot;375&quot;' ) );
+$check( 'field: error line for the script', str_contains( $html, 'class="lc-tel__error"' ) && str_contains( $html, 'role="alert"' ) );
+$check( 'field: script enqueued', wp_script_is( $phone::SCRIPT, 'enqueued' ) );
+$html = woocommerce_form_field( 'billing_phone', array( 'type' => 'tel', 'return' => true ), '' );
+$check( 'field: empty phone → Belarus chosen', (bool) preg_match( '~<option value="BY" selected~', $html ) );
+$other = woocommerce_form_field( 'shipping_phone', array( 'type' => 'tel', 'return' => true ), '' );
+$check( 'other tel fields untouched', ! str_contains( $other, 'lc-tel' ) );
+remove_filter( 'woocommerce_is_checkout', '__return_true' );
+$html = woocommerce_form_field( 'billing_phone', array( 'type' => 'tel', 'return' => true ), '' );
+$check( 'outside checkout (account addresses): plain field', ! str_contains( $html, 'lc-tel' ) );
 
 $block_order = wc_create_order();
 $block_order->set_shipping_phone( '555' );
@@ -230,12 +320,17 @@ try {
 	$block_ok = false;
 }
 $check( 'Checkout block: good billing number passes', $block_ok );
+$check( 'Checkout block: number saved in the international form', '+375333041005' === $block_order->get_billing_phone() );
+$block_order->set_billing_phone( '29 123-45-67' );
+$phone::validate_block( $block_order, $post_req );
+$check( 'Checkout block: number without a code read as Belarusian', '+375291234567' === $block_order->get_billing_phone() );
 $check( 'Checkout block hook registered', false !== has_action( 'woocommerce_store_api_checkout_update_order_from_request', array( $phone, 'validate_block' ) ) );
 $block_order->delete( true );
 
 add_filter( 'woocommerce_is_checkout', '__return_true' );
 $fields = $phone::decorate( array( 'billing_phone' => array( 'required' => true ) ) );
-$check( 'checkout: hint about the call-back under the phone', $phone::DEFAULT_NOTE === ( $fields['billing_phone']['description'] ?? '' ) && '' !== ( $fields['billing_phone']['placeholder'] ?? '' ) );
+$check( 'checkout: hint about the call-back under the phone', $phone::DEFAULT_NOTE === ( $fields['billing_phone']['description'] ?? '' ) && '29 123-45-67' === ( $fields['billing_phone']['placeholder'] ?? '' ) );
+$check( 'checkout: the field takes the national part', 'tel-national' === ( $fields['billing_phone']['autocomplete'] ?? '' ) );
 $fields = $phone::decorate( array( 'billing_phone' => array( 'required' => false ) ) );
 $check( 'optional phone: no hint', ! isset( $fields['billing_phone']['description'] ) );
 remove_filter( 'woocommerce_is_checkout', '__return_true' );

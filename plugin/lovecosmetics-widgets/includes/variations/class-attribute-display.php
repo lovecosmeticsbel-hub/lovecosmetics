@@ -19,13 +19,6 @@ final class Attribute_Display {
 	public const BUTTON = 'button';
 	public const SELECT = 'select';
 
-	/** Card: text buttons only while they fit one row of a narrow card. */
-	private const CARD_MAX_BUTTONS = 3;
-	private const CARD_MAX_CHARS   = 7;
-	private const CARD_MAX_TOTAL   = 16;
-	/** Product page: buttons wrap, a dropdown reads better past this many values. */
-	private const PAGE_MAX_BUTTONS = 12;
-
 	/** Setting value => admin label. */
 	public static function choices(): array {
 		return array(
@@ -78,7 +71,9 @@ final class Attribute_Display {
 	}
 
 	/**
-	 * Final mode for a group of values.
+	 * Final mode for a group of values: color/image dots when the values have them, otherwise
+	 * text chips (a card scrolls them in one row, the page wraps them). A dropdown only when the
+	 * attribute is set to «Выпадающий список» in the admin.
 	 *
 	 * @param string   $setting    Stored setting (auto|color|image|button|select).
 	 * @param string[] $labels     Value labels, units included.
@@ -93,13 +88,6 @@ final class Attribute_Display {
 		if ( $has_visual && in_array( $setting, array( 'auto', 'color', 'image' ), true ) ) {
 			return self::SWATCH;
 		}
-		$count = count( $labels );
-		if ( 'page' === $context ) {
-			return self::BUTTON === $setting || $count <= self::PAGE_MAX_BUTTONS ? self::BUTTON : self::SELECT;
-		}
-		$lengths = array_map( 'mb_strlen', $labels );
-		$short   = $lengths && max( $lengths ) <= self::CARD_MAX_CHARS && array_sum( $lengths ) <= self::CARD_MAX_TOTAL;
-		$fits    = $count <= self::CARD_MAX_BUTTONS && ( self::BUTTON === $setting || $short );
-		return $fits ? self::BUTTON : self::SELECT;
+		return self::BUTTON;
 	}
 }

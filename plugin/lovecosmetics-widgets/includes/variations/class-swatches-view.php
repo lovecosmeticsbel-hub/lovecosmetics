@@ -1,7 +1,8 @@
 <?php
 /**
  * Markup of one attribute's choice (model from Swatch_Group): a fieldset of native radios
- * drawn as color/image dots or text buttons, or a native <select>. Native controls give the
+ * drawn as color/image dots or text chips, or a native <select> (only when set in the admin).
+ * Card chips sit in one row that scrolls sideways; page chips wrap. Native controls give the
  * radiogroup semantics, arrow keys and form submission without scripts; swatches.js only
  * updates the caption and announces the change.
  */
@@ -33,8 +34,10 @@ final class Swatches_View {
 		if ( $card ) {
 			return '<legend class="lc-visually-hidden">' . esc_html( $group['label'] ) . '</legend>';
 		}
-		$value = $swatch ? '<span class="lc-sw__value" data-lc-sw-current aria-live="polite">' . esc_html( $group['current'] ) . '</span>' : '';
-		return '<legend class="lc-sw__legend">' . esc_html( $group['label'] ) . ( $swatch ? ': ' : '' ) . $value . '</legend>';
+		// Dots and chips name the chosen value next to the attribute: «Аромат: Crystal».
+		$named = Attribute_Display::SELECT !== $group['mode'];
+		$value = $named ? '<span class="lc-sw__value" data-lc-sw-current aria-live="polite">' . esc_html( $group['current'] ) . '</span>' : '';
+		return '<legend class="lc-sw__legend">' . esc_html( $group['label'] ) . ( $named ? '<span class="lc-sw__sep">: </span>' : '' ) . $value . '</legend>';
 	}
 
 	private static function radios( array $group, bool $card, bool $swatch ): string {
@@ -43,7 +46,9 @@ final class Swatches_View {
 		if ( $card && $swatch ) {
 			$options = array_slice( $options, 0, Swatch_Group::CARD_DOTS );
 		}
-		$html = '<div class="lc-sw__row"><div class="lc-sw__list">';
+		// Card chips: one row scrolled sideways (swatches.js fades the edges that hide more chips).
+		$scroll = $card && ! $swatch ? ' data-lc-sw-scroll' : '';
+		$html   = '<div class="lc-sw__row"' . $scroll . '><div class="lc-sw__list">';
 		foreach ( $options as $option ) {
 			$html .= self::option( $group['name'], $option, $card, $swatch );
 		}
@@ -69,8 +74,10 @@ final class Swatches_View {
 		);
 		$face = $visual
 			? '<span class="lc-sw__dot' . ( $own ? '' : ' lc-sw__dot--none' ) . ( $own && '' === $option['image'] && '' !== ( $option['color_2'] ?? '' ) ? ' lc-sw__dot--two' : '' ) . '"' . ( $own ? ' style="' . esc_attr( self::dot_style( $option ) ) . '"' : '' ) . ' aria-hidden="true"></span><span class="lc-visually-hidden">' . esc_html( $label ) . '</span>'
-			: '<span class="lc-sw__text">' . esc_html( $option['label'] ) . '</span>' . ( $option['available'] ? '' : '<span class="lc-visually-hidden"> — ' . esc_html__( 'нет в наличии', 'lovecosmetics-widgets' ) . '</span>' );
-		return '<label class="' . esc_attr( $classes ) . '" data-lc-label="' . esc_attr( $label ) . '">' . $input . $face . '</label>';
+			: '<span class="lc-sw__text"><span class="lc-sw__text-in">' . esc_html( $option['label'] ) . '</span></span>' . ( $option['available'] ? '' : '<span class="lc-visually-hidden"> — ' . esc_html__( 'нет в наличии', 'lovecosmetics-widgets' ) . '</span>' );
+		// A card chip may be cut short; the full name shows on hover.
+		$title = $card && ! $visual ? ' title="' . esc_attr( $option['label'] ) . '"' : '';
+		return '<label class="' . esc_attr( $classes ) . '" data-lc-label="' . esc_attr( $label ) . '"' . $title . '>' . $input . $face . '</label>';
 	}
 
 	/** Color from sanitize_hex_color only; the image URL is escaped for CSS url(). */

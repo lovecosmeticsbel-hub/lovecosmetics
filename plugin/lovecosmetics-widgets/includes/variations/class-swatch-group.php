@@ -43,6 +43,8 @@ final class Swatch_Group {
 		$mode = self::mode( $setting['display'], $options, 'card' );
 		if ( Attribute_Display::SWATCH === $mode ) {
 			$options = self::lift_checked( $options );
+		} elseif ( Attribute_Display::BUTTON === $mode ) {
+			$options = self::available_first( $options );
 		}
 		static $salt = null;
 		$salt = $salt ?? strtolower( wp_generate_password( 4, false, false ) );
@@ -152,6 +154,14 @@ final class Swatch_Group {
 		$checked = array_splice( $options, (int) $index, 1 );
 		array_splice( $options, self::CARD_ALWAYS_VISIBLE - 1, 0, $checked );
 		return $options;
+	}
+
+	/** Card chips scroll in one row: what can be bought comes first, sold-out values after it, each in its order. */
+	private static function available_first( array $options ): array {
+		return array_merge(
+			array_values( array_filter( $options, static fn( $o ) => $o['available'] ) ),
+			array_values( array_filter( $options, static fn( $o ) => ! $o['available'] ) )
+		);
 	}
 
 	private static function current_label( array $options ): string {

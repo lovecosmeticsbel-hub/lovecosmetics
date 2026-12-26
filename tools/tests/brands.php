@@ -116,8 +116,8 @@ if ( $router::current_page() ) {
 	preg_match( '~<section class="lc lc-hero".*?</section>~s', $html, $hero );
 	$hero = $hero[0] ?? '';
 	$check( 'hero text is the first paragraph only', str_contains( $hero, 'Первый абзац о бренде.' ) && ! str_contains( $hero, 'Что есть в наличии' ) );
-	$check( 'full description in the text block with headings', (bool) preg_match( '~lc-prose[\s\S]*<h2>Что есть в наличии</h2>[\s\S]*<h3>Это оригинал\?</h3>~u', $html ) );
-	$check( 'text block after the catalog', strpos( $html, 'lc-prose' ) > strpos( $html, 'id="products"' ) );
+	$check( 'full description in the text block as a guide, headings kept', (bool) preg_match( '~lc-guide[\s\S]*<h2 class="lc-guide__title">Что есть в наличии</h2>[\s\S]*<h3 class="lc-faq__q-text">Это оригинал\?</h3>~u', $html ) );
+	$check( 'text block after the catalog', strpos( $html, 'lc-guide' ) > strpos( $html, 'id="products"' ) );
 	wp_update_term( $brand->term_id, 'product_brand', array( 'description' => $saved_desc ) );
 	add_filter( 'pre_term_description', 'wp_filter_kses' );
 	$lead = 'LoveCosmetics\Widgets\Components\Term_Lead';
