@@ -32,6 +32,27 @@
 .lc-hero .lc-hero__go{width:40px;height:40px;border-radius:50%;background:var(--lc-color-primary);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .25s}
 .lc-hero a.lc-hero__tile:is(:hover,:focus-visible) .lc-hero__go{transform:rotate(45deg)}
 
+/* photo tile as a small ad: the photo stops at the panel, the packshot stands on the panel and rises over the photo */
+.lc-hero .lc-hero__tile--ad{--lc-ad-h:176px;container-type:inline-size;background:#F9E6E3}
+.lc-hero .lc-hero__tile--ad .lc-hero__tile-img{position:absolute;left:0;top:0;height:calc(100% - var(--lc-ad-h) + 24px);object-position:50% 60%}
+.lc-hero .lc-hero__ad{position:absolute;left:0;right:0;bottom:0;height:var(--lc-ad-h);padding:20px;background:#F9E6E3;border-radius:24px 24px 0 0;display:flex;align-items:center;gap:12px;color:var(--lc-color-heading)}
+.lc-hero .lc-hero__ad--pack{padding-left:154px}
+.lc-hero .lc-hero__ad-pack{position:absolute;left:24px;bottom:18px;width:auto;height:226px;max-width:none;filter:drop-shadow(0 10px 12px rgba(94,37,48,.2));transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-origin:50% 100%}
+.lc-hero a.lc-hero__tile--ad:is(:hover,:focus-visible) .lc-hero__ad-pack{transform:rotate(-2deg) scale(1.03)}
+.lc-hero .lc-hero__ad-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.lc-hero .lc-hero__ad-brand{font-size:12px;font-weight:var(--lc-fw-strong);letter-spacing:.14em;line-height:1.2;color:var(--lc-color-primary)}
+.lc-hero .lc-hero__ad-title{font-family:var(--lc-font-heading);font-weight:400;font-size:20px;letter-spacing:-.03em;line-height:1.15}
+.lc-hero .lc-hero__ad-desc{font-size:13px;line-height:1.4}
+.lc-hero .lc-hero__ad .lc-hero__go{align-self:flex-end}
+/* narrow tile: a smaller packshot, the arrow moves to the edge of the panel and leaves its place to the text */
+@container (max-width:410px){
+	.lc-hero .lc-hero__ad{padding:18px}
+	.lc-hero .lc-hero__ad--pack{padding-left:clamp(108px,36cqi,130px)}
+	.lc-hero .lc-hero__ad-pack{left:16px;height:clamp(176px,58cqi,206px)}
+	.lc-hero .lc-hero__ad-title{font-size:clamp(16px,5.2cqi,19px)}
+	.lc-hero .lc-hero__ad .lc-hero__go{position:absolute;right:18px;top:-20px}
+}
+
 .lc-hero .lc-hero__tile--promo{background:#F3D3D4;padding:28px;container-type:inline-size;display:flex;flex-direction:column}
 .lc-hero .lc-hero__promo-body{position:relative;z-index:2;display:flex;flex-direction:column}
 .lc-hero .lc-hero__promo-body--img{max-width:62%}

@@ -145,6 +145,8 @@ class Hero extends Widget_Base {
 		);
 		$r->add_control( 'label', array( 'label' => esc_html__( 'Подпись', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'condition' => array( 'type' => array( 'photo', 'product', 'image' ) ) ) );
 		$r->add_control( 'sublabel', array( 'label' => esc_html__( 'Вторая строка подписи', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'condition' => array( 'type' => 'photo' ) ) );
+		$r->add_control( 'brand_label', array( 'label' => esc_html__( 'Бренд над подписью', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Бренд или фото упаковки превращают плитку в рекламную: внизу панель с товаром и текстом.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'condition' => array( 'type' => 'photo' ) ) );
+		$r->add_control( 'product_image', array( 'label' => esc_html__( 'Фото упаковки', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'PNG или WebP с прозрачным фоном, вертикальное.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::MEDIA, 'default' => array( 'url' => '' ), 'condition' => array( 'type' => 'photo' ) ) );
 		$r->add_control( 'number', array( 'label' => esc_html__( 'Крупный текст', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Пусто — скидка выбранного товара, например «−59%».', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'condition' => array( 'type' => 'promo' ) ) );
 		$r->add_control( 'text', array( 'label' => esc_html__( 'Текст', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 2, 'condition' => array( 'type' => 'promo' ) ) );
 		$r->add_control( 'code', array( 'label' => esc_html__( 'Промокод', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'condition' => array( 'type' => 'promo' ) ) );
@@ -343,6 +345,10 @@ class Hero extends Widget_Base {
 
 	private function render_photo_tile( array $tile, int $index ): void {
 		$link = Link_Target::resolve( $tile );
+		if ( '' !== trim( (string) ( $tile['brand_label'] ?? '' ) ) || ! empty( $tile['product_image']['id'] ) ) {
+			$this->render_campaign_tile( $tile, $index, $link );
+			return;
+		}
 		echo $this->tile_open( $tile, $index, 'photo', $link ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped.
 		echo $this->tile_image( $tile, 'large', (string) $tile['image_alt'] ); // phpcs:ignore WordPress.Security.EscapeOutput
 		if ( '' !== trim( $tile['label'] . $tile['sublabel'] ) ) {
@@ -353,6 +359,26 @@ class Hero extends Widget_Base {
 				empty( $link['url'] ) ? '' : '<span class="lc-hero__go">' . Icons::svg( 'arrow-ur' ) . '</span>' // phpcs:ignore WordPress.Security.EscapeOutput
 			);
 		}
+		echo $this->tile_close( $link ); // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+
+	/** Photo tile as a small ad: the photo above, a panel with the packshot, brand, title and text below. */
+	private function render_campaign_tile( array $tile, int $index, array $link ): void {
+		$pack_id = (int) ( $tile['product_image']['id'] ?? 0 );
+		$pack    = $pack_id ? wp_get_attachment_image( $pack_id, 'large', false, array( 'class' => 'lc-hero__ad-pack', 'alt' => '', 'sizes' => '130px' ) ) : '';
+		$line    = static fn( string $tag, string $class, $text ) => '' !== trim( (string) $text ) ? sprintf( '<%1$s class="%2$s">%3$s</%1$s>', $tag, $class, esc_html( $text ) ) : '';
+
+		echo $this->tile_open( $tile, $index, 'photo lc-hero__tile--ad', $link ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped.
+		echo $this->tile_image( $tile, 'large', (string) $tile['image_alt'] ); // phpcs:ignore WordPress.Security.EscapeOutput
+		printf(
+			'<span class="lc-hero__ad%1$s">%2$s<span class="lc-hero__ad-text">%3$s%4$s%5$s</span>%6$s</span>',
+			$pack ? ' lc-hero__ad--pack' : '',
+			$pack, // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup.
+			$line( 'span', 'lc-hero__ad-brand', $tile['brand_label'] ?? '' ), // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in $line.
+			$line( 'b', 'lc-hero__ad-title', $tile['label'] ?? '' ), // phpcs:ignore WordPress.Security.EscapeOutput
+			$line( 'span', 'lc-hero__ad-desc', $tile['sublabel'] ?? '' ), // phpcs:ignore WordPress.Security.EscapeOutput
+			empty( $link['url'] ) ? '' : '<span class="lc-hero__go">' . Icons::svg( 'arrow-ur' ) . '</span>' // phpcs:ignore WordPress.Security.EscapeOutput
+		);
 		echo $this->tile_close( $link ); // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 

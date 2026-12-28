@@ -3,31 +3,39 @@
 .elementor-widget-lc-brand-showcase{width:100%}
 .lc-bshow .lc-bshow__list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px}
 .lc-bshow .lc-bshow__item{min-width:0}
-.lc-bshow .lc-bshow__card{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--lc-radius-lg);overflow:hidden;isolation:isolate;background:var(--lc-color-surface-soft);color:#fff}
+.lc-bshow .lc-bshow__card{position:relative;display:block;aspect-ratio:9/10;border-radius:var(--lc-radius-lg);overflow:hidden;isolation:isolate;background:var(--lc-color-surface-soft);color:var(--lc-color-heading)}
+.lc-bshow .lc-bshow__pic{display:contents}
 .lc-bshow .lc-bshow__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-/* marsala veil under the name: white text stays readable on any photo */
-.lc-bshow .lc-bshow__card::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(180deg,rgba(62,20,28,0),rgba(62,20,28,.68));pointer-events:none}
-.lc-bshow .lc-bshow__foot{position:absolute;left:28px;right:24px;bottom:24px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.lc-bshow .lc-bshow__name{min-width:0;font-family:var(--lc-font-heading);font-weight:400;font-size:clamp(20px,2.6vw,38px);letter-spacing:-.03em;line-height:1.1}
+/* dark photos only: white text over a marsala veil */
+.lc-bshow .lc-bshow__card--light{color:#fff}
+.lc-bshow .lc-bshow__card--light::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(180deg,rgba(62,20,28,0),rgba(62,20,28,.6));pointer-events:none}
+.lc-bshow .lc-bshow__foot{position:absolute;left:28px;right:24px;bottom:24px;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.lc-bshow .lc-bshow__text{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lc-bshow .lc-bshow__name{font-family:var(--lc-font-heading);font-weight:400;font-size:clamp(20px,2.3vw,34px);letter-spacing:-.03em;line-height:1.05}
+.lc-bshow .lc-bshow__desc{max-width:290px;font-size:15px;line-height:1.4}
 .lc-bshow .lc-bshow__logo{width:auto;height:auto;max-width:60%;max-height:44px;object-fit:contain}
 .lc-bshow .lc-bshow__go{flex-shrink:0;width:48px;height:48px;border:1px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background-color .3s,color .3s,border-color .3s}
 .lc-bshow .lc-bshow__go svg{width:20px;height:20px}
-.lc-bshow .lc-bshow__card:is(:hover,:focus-visible) .lc-bshow__img{transform:scale(1.05)}
-.lc-bshow .lc-bshow__card:is(:hover,:focus-visible) .lc-bshow__go{background:#fff;border-color:#fff;color:var(--lc-color-primary)}
+.lc-bshow .lc-bshow__card:is(:hover,:focus-visible) .lc-bshow__img{transform:scale(1.04)}
+.lc-bshow .lc-bshow__card:is(:hover,:focus-visible) .lc-bshow__go{background:var(--lc-color-primary);border-color:var(--lc-color-primary);color:#fff}
+.lc-bshow .lc-bshow__card--light:is(:hover,:focus-visible) .lc-bshow__go{background:#fff;border-color:#fff;color:var(--lc-color-primary)}
 
-@media (max-width:1024px){
+/* three narrow cards: taller, so the text fits under the products */
+@media (max-width:1200px){
+	.lc-bshow .lc-bshow__card{aspect-ratio:3/4}
 	.lc-bshow .lc-bshow__list{gap:14px}
-	.lc-bshow .lc-bshow__foot{left:18px;right:16px;bottom:16px}
+	.lc-bshow .lc-bshow__foot{left:18px;right:16px;bottom:18px;gap:10px}
+	.lc-bshow .lc-bshow__desc{font-size:13px}
 	.lc-bshow .lc-bshow__go{width:38px;height:38px}
 	.lc-bshow .lc-bshow__go svg{width:16px;height:16px}
 }
-/* phones: all brands one under another, no sideways scrolling */
+/* phones: all brands one under another, no sideways scrolling; text on the left, products on the right */
 @media (max-width:767px){
 	.lc-bshow .lc-bshow__list{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);gap:12px}
 	.lc-bshow .lc-bshow__card{aspect-ratio:3/2}
-	.lc-bshow .lc-bshow__foot{left:20px;right:18px;bottom:18px}
-	.lc-bshow .lc-bshow__name{font-size:28px}
-	.lc-bshow .lc-bshow__go{width:44px;height:44px}
+	.lc-bshow .lc-bshow__foot{top:20px;left:20px;right:auto;bottom:18px;width:41%;flex-direction:column;align-items:flex-start}
+	.lc-bshow .lc-bshow__name{font-size:clamp(20px,6.4vw,28px)}
+	.lc-bshow .lc-bshow__go{width:40px;height:40px}
 }
 @media (prefers-reduced-motion:reduce){
 	.lc-bshow .lc-bshow__img{transition:none}
