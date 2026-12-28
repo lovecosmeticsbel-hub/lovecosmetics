@@ -1,14 +1,16 @@
 <?php
 /**
- * «Заполненность» filter in the product list: products without a description, composition, usage
- * or main characteristics. Gift certificates are left out of the cosmetic checks.
+ * «Заполненность» filter in the product list: products without a description, composition, usage,
+ * brand or main characteristics, with text attributes or doubts of the migration. What a category
+ * does not need (Applicability) is not counted.
  */
 
 namespace LoveCosmetics\Widgets\Product_Editor;
 
 use LoveCosmetics\Widgets\Characteristics\Registry;
-use LoveCosmetics\Widgets\Gift_Cards\Catalog;
+use LoveCosmetics\Widgets\Product_Content\Applicability;
 use LoveCosmetics\Widgets\Product_Content\Product_Fields;
+use LoveCosmetics\Widgets\Product_Content\Review;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,11 +30,14 @@ final class Missing_Filter {
 			'short'       => __( 'Нет краткого описания', 'lovecosmetics-widgets' ),
 			'composition' => __( 'Нет состава', 'lovecosmetics-widgets' ),
 			'usage'       => __( 'Нет способа применения', 'lovecosmetics-widgets' ),
+			'brand'       => __( 'Нет бренда', 'lovecosmetics-widgets' ),
 			'size'        => __( 'Нет объёма, веса или количества', 'lovecosmetics-widgets' ),
 			'actives'     => __( 'Нет активных компонентов', 'lovecosmetics-widgets' ),
 			'type'        => __( 'Нет типа кожи или волос', 'lovecosmetics-widgets' ),
 			'country'     => __( 'Нет страны', 'lovecosmetics-widgets' ),
 			'any'         => __( 'Не заполнено хотя бы одно поле', 'lovecosmetics-widgets' ),
+			'local'       => __( 'Есть текстовые атрибуты', 'lovecosmetics-widgets' ),
+			'review'      => __( 'Нужна ручная проверка', 'lovecosmetics-widgets' ),
 		);
 	}
 
@@ -62,13 +67,9 @@ final class Missing_Filter {
 		global $wpdb;
 		$keys = array( 'size' => Registry::SIZE, 'actives' => array( 'actives' ), 'type' => array( 'skin', 'hair' ), 'country' => array( 'country' ) );
 		if ( 'any' === $what ) {
-			$all = array_diff( array_keys( self::choices() ), array( 'any' ) );
+			$all = array_diff( array_keys( self::choices() ), array( 'any', 'local', 'review' ) );
 			return '(' . implode( ' OR ', array_map( array( self::class, 'sql' ), $all ) ) . ')';
 		}
-		$gift = $wpdb->prepare(
-			"NOT EXISTS (SELECT 1 FROM {$wpdb->term_relationships} g JOIN {$wpdb->term_taxonomy} gt ON gt.term_taxonomy_id = g.term_taxonomy_id WHERE g.object_id = {$wpdb->posts}.ID AND gt.taxonomy = 'product_cat' AND gt.term_id = %d)",
-			Catalog::category_id()
-		);
 		switch ( $what ) {
 			case 'description':
 				return "TRIM({$wpdb->posts}.post_content) = ''";
@@ -76,12 +77,18 @@ final class Missing_Filter {
 				return "TRIM({$wpdb->posts}.post_excerpt) = ''";
 			case 'composition':
 			case 'usage':
-				return $wpdb->prepare( "({$gift} AND NOT EXISTS (SELECT 1 FROM {$wpdb->postmeta} f WHERE f.post_id = {$wpdb->posts}.ID AND f.meta_key = %s AND f.meta_value <> ''))", Product_Fields::META[ $what ] ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $gift is prepared above.
+				return $wpdb->prepare( '(' . Applicability::sql( $what ) . " AND NOT EXISTS (SELECT 1 FROM {$wpdb->postmeta} f WHERE f.post_id = {$wpdb->posts}.ID AND f.meta_key = %s AND f.meta_value <> ''))", Product_Fields::META[ $what ] ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Applicability::sql() has ids and a constant only.
+			case 'brand':
+				return "NOT EXISTS (SELECT 1 FROM {$wpdb->term_relationships} b JOIN {$wpdb->term_taxonomy} bt ON bt.term_taxonomy_id = b.term_taxonomy_id WHERE b.object_id = {$wpdb->posts}.ID AND bt.taxonomy = 'product_brand') AND " . Applicability::sql( 'country' );
+			case 'local':
+				return "EXISTS (SELECT 1 FROM {$wpdb->postmeta} l WHERE l.post_id = {$wpdb->posts}.ID AND l.meta_key = '_product_attributes' AND (l.meta_value LIKE '%\"is_taxonomy\";i:0;%' OR l.meta_value LIKE '%\"is_taxonomy\";s:1:\"0\";%'))";
+			case 'review':
+				return $wpdb->prepare( "EXISTS (SELECT 1 FROM {$wpdb->postmeta} v WHERE v.post_id = {$wpdb->posts}.ID AND v.meta_key = %s)", Review::META );
 		}
 		if ( ! isset( $keys[ $what ] ) ) {
 			return '1=1';
 		}
-		$parts      = array( $gift );
+		$parts      = array( Applicability::sql( $what ) );
 		$taxonomies = array_filter( array_map( array( Registry::class, 'taxonomy' ), $keys[ $what ] ) );
 		if ( $taxonomies ) {
 			$in      = implode( ',', array_fill( 0, count( $taxonomies ), '%s' ) );

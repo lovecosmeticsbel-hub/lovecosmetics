@@ -83,7 +83,7 @@ final class Normalizer {
 	);
 
 	/** Words around skin and hair types that carry no value of their own. */
-	private const FILLER = 'для|кожи|кожа|кожу|коже|волос|волосы|типов|типы|типам|типа|типо|типу|тип|и|или|а|также|включая|в|том|числе|особенно|идеально|рекомендуется|подходит|подходят|к|с|неровным|тоном|тона|неровного|склонная|склонной|жирности|сухости';
+	private const FILLER = 'для|кожи|кожа|кожу|коже|волос|волосы|типов|типы|типам|типа|типо|типу|тип|и|или|а|также|включая|в|том|числе|особенно|идеально|рекомендуется|подходит|подходят|к|с|неровным|тоном|тона|неровного|рекомендована|склонная|склонной|жирности|сухости';
 
 	/**
 	 * @return array{values:string[], unknown:string[]}
@@ -107,7 +107,7 @@ final class Normalizer {
 			case 'function':
 				return self::listed( $text, self::index( self::FUNCTIONS ) );
 			case 'actives':
-				return self::listed( $text, self::ingredient_index() );
+				return self::listed( $text, self::phrase_index() + self::ingredient_index() );
 		}
 		return array( 'values' => array(), 'unknown' => array( $text ) );
 	}
@@ -122,6 +122,13 @@ final class Normalizer {
 		static $dictionary = null;
 		$dictionary ??= require __DIR__ . '/dictionary.php';
 		return (array) apply_filters( 'lcw_ingredient_dictionary', $dictionary );
+	}
+
+	/** @return array<string, string[]> Exact text => values, see phrases.php. */
+	public static function phrases(): array {
+		static $phrases = null;
+		$phrases ??= require __DIR__ . '/phrases.php';
+		return (array) apply_filters( 'lcw_ingredient_phrases', $phrases );
 	}
 
 	/** Comparable form of an ingredient: without percentages, «экстракт», «N видов». */
@@ -168,7 +175,7 @@ final class Normalizer {
 		return array( 'values' => array_values( array_unique( $values ) ), 'unknown' => $unknown );
 	}
 
-	/** @param array<string,string> $index Comparable form => value. */
+	/** @param array<string,string|string[]> $index Comparable form => value or values. */
 	private static function listed( string $text, array $index ): array {
 		$values  = array();
 		$unknown = array();
@@ -189,7 +196,7 @@ final class Normalizer {
 
 	private static function lookup( string $item, array $index ): array {
 		$value = $index[ Registry::key( $item ) ] ?? $index[ self::ingredient_key( $item ) ] ?? null;
-		return null === $value ? array() : array( $value );
+		return null === $value ? array() : (array) $value;
 	}
 
 	private static function index( array $list ): array {
@@ -197,6 +204,21 @@ final class Normalizer {
 		foreach ( $list as $value => $aliases ) {
 			foreach ( array_merge( array( $value ), $aliases ) as $alias ) {
 				$index[ Registry::key( $alias ) ] = $value;
+			}
+		}
+		return $index;
+	}
+
+	/** Written both as in the product and as a value, so a typed «Арбуз» or «Масло лайма» is known too. */
+	private static function phrase_index(): array {
+		static $index = null;
+		if ( null === $index ) {
+			$index = array();
+			foreach ( self::phrases() as $text => $values ) {
+				$index[ Registry::key( (string) $text ) ] = $values;
+				if ( 1 === count( $values ) && ! isset( self::ingredient_index()[ Registry::key( $values[0] ) ] ) ) {
+					$index[ Registry::key( $values[0] ) ] = $values;
+				}
 			}
 		}
 		return $index;

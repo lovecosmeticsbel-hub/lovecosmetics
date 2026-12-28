@@ -22,7 +22,7 @@ final class Attribute_Migration {
 	/**
 	 * What happens to each text attribute of a product.
 	 *
-	 * @return array<int, array{attribute:string, name:string, text:string, action:string, key:?string, values:string[], reason:string}>
+	 * @return array<int, array{attribute:string, name:string, text:string, action:string, key:?string, values:string[], reason:string, manufacturer:bool}>
 	 */
 	public static function plan( \WC_Product $product ): array {
 		if ( ! Product_Fields::is_cosmetic( $product->get_id() ) ) {
@@ -40,7 +40,7 @@ final class Attribute_Migration {
 				continue;
 			}
 			$text   = implode( ', ', $attribute->get_options() );
-			$row    = array( 'attribute' => (string) $index, 'name' => $attribute->get_name(), 'text' => html_entity_decode( $text, ENT_QUOTES, 'UTF-8' ), 'action' => self::KEEP, 'key' => null, 'values' => array(), 'reason' => '' );
+			$row    = array( 'attribute' => (string) $index, 'name' => $attribute->get_name(), 'text' => html_entity_decode( $text, ENT_QUOTES, 'UTF-8' ), 'action' => self::KEEP, 'key' => null, 'values' => array(), 'reason' => '', 'manufacturer' => Registry::is_manufacturer( $attribute->get_name() ) );
 			$rows[] = array_merge( $row, self::decide( $product, $attribute, $row['text'], $taken ) );
 			$last   = end( $rows );
 			if ( self::MOVE === $last['action'] ) {
@@ -93,11 +93,13 @@ final class Attribute_Migration {
 		}
 		// A product changed twice (new words in the dictionary) keeps the very first copy.
 		$backup          = get_post_meta( $id, self::BACKUP, true );
+		// Edited by hand since then: rollback must keep asking for --force.
+		$edited          = is_array( $backup ) && self::hash( $id ) !== ( $backup['hash'] ?? '' );
 		$backup          = is_array( $backup ) ? $backup : array( 'attributes' => $before, 'taxonomies' => array(), 'date' => current_time( 'mysql' ) );
 		$backup['taxonomies'] = array_values( array_unique( array_merge( $backup['taxonomies'], array_keys( $added ) ) ) );
 		update_post_meta( $id, self::BACKUP, wp_slash( $backup ) );
 		self::save( $product, $new );
-		$backup['hash'] = md5( maybe_serialize( get_post_meta( $id, '_product_attributes', true ) ) );
+		$backup['hash'] = $edited ? '' : self::hash( $id );
 		update_post_meta( $id, self::BACKUP, wp_slash( $backup ) );
 		return count( $plan );
 	}
@@ -108,7 +110,7 @@ final class Attribute_Migration {
 		if ( ! is_array( $backup ) ) {
 			return __( 'не переносился', 'lovecosmetics-widgets' );
 		}
-		if ( ! $force && md5( maybe_serialize( get_post_meta( $product_id, '_product_attributes', true ) ) ) !== ( $backup['hash'] ?? '' ) ) {
+		if ( ! $force && self::hash( $product_id ) !== ( $backup['hash'] ?? '' ) ) {
 			return __( 'атрибуты меняли после переноса', 'lovecosmetics-widgets' );
 		}
 		foreach ( $backup['taxonomies'] as $taxonomy ) {
@@ -120,6 +122,10 @@ final class Attribute_Migration {
 		clean_post_cache( $product_id );
 		self::save( wc_get_product( $product_id ), null );
 		return '';
+	}
+
+	private static function hash( int $product_id ): string {
+		return md5( maybe_serialize( get_post_meta( $product_id, '_product_attributes', true ) ) );
 	}
 
 	/** Two characteristics may live in one attribute; before the attributes exist the key stands for it. */
@@ -144,6 +150,14 @@ final class Attribute_Migration {
 			return array( 'reason' => __( 'нет такого глобального атрибута', 'lovecosmetics-widgets' ) );
 		}
 		$result = Normalizer::normalize( $key, $text );
+		if ( 'skin' === $key && $result['unknown'] ) {
+			// Hair types written under «Тип кожи»: moved only when every word is a hair type.
+			$hair = Normalizer::normalize( 'hair', $text );
+			if ( $hair['values'] && ! $hair['unknown'] ) {
+				$key    = 'hair';
+				$result = $hair;
+			}
+		}
 		if ( $result['unknown'] || ! $result['values'] ) {
 			/* translators: %s: values. */
 			return array( 'key' => $key, 'values' => $result['values'], 'reason' => sprintf( __( 'не распознано: %s', 'lovecosmetics-widgets' ), implode( '; ', $result['unknown'] ) ) );

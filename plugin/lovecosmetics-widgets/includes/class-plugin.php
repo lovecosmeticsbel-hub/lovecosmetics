@@ -129,6 +129,7 @@ final class Plugin {
 		Product_Editor\Product_Editor::register_hooks();
 		Product_Editor\Category_Attributes::register_hooks();
 		Product_Editor\Missing_Filter::register_hooks();
+		Product_Editor\Csv_Columns::register_hooks();
 		add_filter( 'woocommerce_shipping_methods', array( $this, 'register_shipping_methods' ) );
 		add_filter( 'woocommerce_payment_gateways', array( $this, 'register_payment_gateways' ) );
 

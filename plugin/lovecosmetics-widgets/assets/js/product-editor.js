@@ -270,17 +270,39 @@
 		} ).get();
 	}
 
+	/** Fields that the chosen categories (or the «Аксессуар» mark) do not need. */
+	function notNeeded() {
+		var out = checkedCategories().reduce( function ( list, id ) {
+			return list.concat( data.free[ id ] || [] );
+		}, [] );
+		var mark = root.querySelector( '[data-lcw-not-cosmetic]' );
+		return mark && mark.checked ? out.concat( [ 'composition', 'usage', 'size', 'actives', 'type' ] ) : out;
+	}
+
 	function missing() {
 		var out = [];
-		var gift = isGift();
-		[ 'description', 'short' ].concat( gift ? [] : [ 'composition', 'usage' ] ).forEach( function ( field ) {
+		var free = notNeeded();
+		[ 'description', 'short', 'composition', 'usage' ].forEach( function ( field ) {
+			if ( free.indexOf( field ) > -1 ) {
+				return;
+			}
 			if ( ! hasText( read( field ) ) ) {
 				out.push( { label: t[ field ], target: document.getElementById( 'wp-' + FIELDS[ field ] + '-wrap' ) || root } );
 			}
 		} );
+		var brands = document.getElementById( 'product_brandchecklist' );
+		if ( brands && ! isGift() && ! brands.querySelector( 'input:checked' ) ) {
+			out.push( { label: t.brand, target: document.getElementById( 'product_branddiv' ) || brands } );
+		}
 		var texts = textAttributes();
 		wanted().forEach( function ( taxonomy ) {
-			var same = data.size.indexOf( taxonomy ) > -1 ? data.size : [ taxonomy ];
+			var group = Object.keys( data.groups ).filter( function ( name ) {
+				return data.groups[ name ].indexOf( taxonomy ) > -1;
+			} )[ 0 ];
+			if ( free.indexOf( group ) > -1 ) {
+				return;
+			}
+			var same = group ? data.groups[ group ] : [ taxonomy ];
 			var filled = same.some( function ( name ) {
 				return values( name ).length || texts.indexOf( key( data.labels[ name ] || '' ) ) > -1;
 			} );
@@ -549,6 +571,7 @@
 			defaultRows();
 			later();
 		} );
+		$( '#product_brandchecklist, [data-lcw-not-cosmetic]' ).on( 'change', later );
 		$( document ).on( 'input change', '#content, #excerpt, #lcw_composition, #lcw_usage', later );
 		if ( window.tinymce ) {
 			var watch = function ( editor ) {

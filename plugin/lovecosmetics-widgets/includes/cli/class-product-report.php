@@ -6,6 +6,7 @@
 namespace LoveCosmetics\Widgets\Cli;
 
 use LoveCosmetics\Widgets\Characteristics\Attribute_Migration;
+use LoveCosmetics\Widgets\Characteristics\Normalizer;
 use LoveCosmetics\Widgets\Characteristics\Registry;
 use LoveCosmetics\Widgets\Product_Content\Section_Migration;
 use LoveCosmetics\Widgets\Product_Content\Section_Parser;
@@ -31,6 +32,9 @@ final class Product_Report {
 
 	/** @var array<string, array<string, array{values:string[], count:int}>> Attribute => source text => target. */
 	private array $values = array();
+
+	/** Label → value nobody recognized → products. @var array<string, array<string, int>> */
+	private array $unknown = array();
 
 	public function __construct( string $title ) {
 		$this->title = $title;
@@ -63,6 +67,11 @@ final class Product_Report {
 			if ( Attribute_Migration::MOVE === $row['action'] ) {
 				$this->values[ $row['name'] . ' → ' . $target ][ $row['text'] ] ??= array( 'values' => $row['values'], 'count' => 0 );
 				++$this->values[ $row['name'] . ' → ' . $target ][ $row['text'] ]['count'];
+			}
+			if ( Attribute_Migration::KEEP === $row['action'] && $row['key'] ) {
+				foreach ( Normalizer::normalize( $row['key'], $row['text'] )['unknown'] as $item ) {
+					$this->unknown[ $target ][ $item ] = ( $this->unknown[ $target ][ $item ] ?? 0 ) + 1;
+				}
 			}
 			$body .= '<tr class="' . esc_attr( $row['action'] ) . '"><td>' . esc_html( $row['name'] ) . '</td><td>' . esc_html( $row['text'] ) . '</td><td>' . esc_html( $labels[ $row['action'] ] ) . '</td><td>' . esc_html( $target ) . '</td><td>' . esc_html( implode( ' · ', $row['values'] ) ) . '</td><td>' . esc_html( $row['reason'] ) . '</td></tr>';
 		}
@@ -102,7 +111,17 @@ final class Product_Report {
 			$html .= '</table>';
 		}
 		if ( $this->values ) {
-			$html .= '<h2>Таблица соответствий</h2>' . $this->value_tables();
+			$html .= '<h2>Таблица соответствий</h2><p>Неоднозначные значения — в следующем разделе.</p>' . $this->value_tables();
+		}
+		if ( $this->unknown ) {
+			$html .= '<h2>Значения, по которым нужно решение</h2><p>Из-за них весь атрибут товара остаётся текстом.</p><table><tr><th>Атрибут</th><th>Сейчас написано</th><th>Товаров</th><th>Статус</th></tr>';
+			foreach ( $this->unknown as $label => $items ) {
+				arsort( $items );
+				foreach ( $items as $item => $count ) {
+					$html .= '<tr class="keep"><td>' . esc_html( $label ) . '</td><td>' . esc_html( (string) $item ) . '</td><td>' . (int) $count . '</td><td>Нужно решение</td></tr>';
+				}
+			}
+			$html .= '</table>';
 		}
 		return $html . '<h2>Товары</h2>' . implode( "\n", $this->rows ) . '</html>';
 	}
@@ -113,20 +132,20 @@ final class Product_Report {
 		foreach ( $this->values as $title => $sources ) {
 			$map = array();
 			foreach ( $sources as $text => $target ) {
-				$items = \LoveCosmetics\Widgets\Characteristics\Normalizer::items( (string) $text );
+				$items = Normalizer::items( (string) $text );
 				$key   = Registry::by_name( explode( ' → ', $title )[0] );
 				foreach ( $items as $item ) {
-					$one   = \LoveCosmetics\Widgets\Characteristics\Normalizer::normalize( (string) $key, $item );
+					$one   = Normalizer::normalize( (string) $key, $item );
 					$value = implode( ' · ', $one['values'] );
 					$map[ $value ][ $item ] = ( $map[ $value ][ $item ] ?? 0 ) + $target['count'];
 				}
 			}
 			uasort( $map, static fn( $a, $b ) => array_sum( $b ) <=> array_sum( $a ) );
-			$html .= '<details open><summary><b>' . esc_html( $title ) . '</b> — значений: ' . count( $map ) . '</summary><table><tr><th>Станет</th><th>Товаров</th><th>Сейчас написано</th></tr>';
+			$html .= '<details open><summary><b>' . esc_html( $title ) . '</b> — значений: ' . count( $map ) . '</summary><table><tr><th>Станет</th><th>Товаров</th><th>Сейчас написано</th><th>Статус</th></tr>';
 			foreach ( $map as $value => $items ) {
 				arsort( $items );
 				$list  = array_map( static fn( $item, $count ) => esc_html( $item ) . ' <small>×' . (int) $count . '</small>', array_keys( $items ), $items );
-				$html .= '<tr><td>' . esc_html( (string) $value ) . '</td><td>' . (int) array_sum( $items ) . '</td><td>' . implode( ', ', $list ) . '</td></tr>';
+				$html .= '<tr><td>' . esc_html( (string) $value ) . '</td><td>' . (int) array_sum( $items ) . '</td><td>' . implode( ', ', $list ) . '</td><td>' . ( array( (string) $value ) === array_map( 'strval', array_keys( $items ) ) ? 'Без изменений' : 'Автоматически' ) . '</td></tr>';
 			}
 			$html .= '</table></details>';
 		}

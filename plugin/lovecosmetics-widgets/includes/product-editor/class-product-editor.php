@@ -11,7 +11,9 @@ use LoveCosmetics\Widgets\Characteristics\Registry;
 use LoveCosmetics\Widgets\Characteristics\Suggester;
 use LoveCosmetics\Widgets\Characteristics\Terms;
 use LoveCosmetics\Widgets\Gift_Cards\Catalog;
+use LoveCosmetics\Widgets\Product_Content\Applicability;
 use LoveCosmetics\Widgets\Product_Content\Product_Fields;
+use LoveCosmetics\Widgets\Product_Content\Review;
 use LoveCosmetics\Widgets\Product_Content\Section_Parser;
 
 defined( 'ABSPATH' ) || exit;
@@ -26,6 +28,8 @@ final class Product_Editor {
 	public static function register_hooks(): void {
 		add_action( 'edit_form_after_editor', array( self::class, 'render' ) );
 		add_action( 'woocommerce_process_product_meta', array( self::class, 'save' ) );
+		// After the attributes are saved.
+		add_action( 'woocommerce_process_product_meta', array( self::class, 'save_review' ), 100 );
 		add_action( 'woocommerce_product_options_attributes', array( self::class, 'row_templates' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ), 20 );
 		add_action( 'wp_ajax_' . self::ACTION, array( self::class, 'assist' ) );
@@ -48,6 +52,7 @@ final class Product_Editor {
 		echo '<button type="button" class="button" data-lcw-suggest>' . esc_html__( 'Подобрать характеристики', 'lovecosmetics-widgets' ) . '</button> ';
 		echo '<span class="lcw-product__hint">' . esc_html__( 'Вставьте в описание весь текст с сайта производителя и нажмите «Распределить».', 'lovecosmetics-widgets' ) . '</span></div>';
 		echo '<div class="lcw-product__status" data-lcw-status aria-live="polite"></div>';
+		self::render_review( $post->ID );
 		echo '<div class="lcw-product__fields" data-lcw-cosmetic>';
 		$legacy = Section_Parser::parse( $post->post_content )['found'];
 		foreach ( self::boxes() as $field => [ $title, $hint ] ) {
@@ -71,6 +76,37 @@ final class Product_Editor {
 			echo '<p class="description">' . esc_html( $hint ) . '</p></div>';
 		}
 		echo '</div></div>';
+	}
+
+	private static function render_review( int $product_id ): void {
+		$reasons = Review::get( $product_id );
+		echo '<div class="lcw-product__review">';
+		if ( $reasons ) {
+			echo '<details><summary>' . esc_html__( 'Нужна ручная проверка', 'lovecosmetics-widgets' ) . ' (' . count( $reasons ) . ')</summary><ul><li>' . implode( '</li><li>', array_map( 'esc_html', $reasons ) ) . '</li></ul>'
+				. '<label><input type="checkbox" name="lcw_review_checked" value="1"> ' . esc_html__( 'Проверено, оставить как есть', 'lovecosmetics-widgets' ) . '</label></details>';
+		}
+		echo '<label><input type="checkbox" name="lcw_not_cosmetic" value="1" data-lcw-not-cosmetic' . checked( '1', get_post_meta( $product_id, Applicability::PRODUCT_META, true ), false ) . '> ' . esc_html__( 'Аксессуар: состав, применение и характеристики косметики не нужны', 'lovecosmetics-widgets' ) . '</label></div>';
+	}
+
+	/** Same save as below, after WooCommerce has stored the attributes. */
+	public static function save_review( int $post_id ): void {
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked by WooCommerce.
+		if ( isset( $_POST['lcw_composition'] ) ) { // The form has our fields.
+			if ( isset( $_POST['lcw_not_cosmetic'] ) ) {
+				update_post_meta( $post_id, Applicability::PRODUCT_META, '1' );
+			} else {
+				delete_post_meta( $post_id, Applicability::PRODUCT_META );
+			}
+		}
+		if ( isset( $_POST['lcw_review_checked'] ) ) {
+			Review::mark_checked( $post_id );
+		} else {
+			Review::refresh( $post_id );
+		}
+		// phpcs:enable
 	}
 
 	/** Runs inside WooCommerce's product save: its nonce and capability are already checked. */
@@ -123,7 +159,8 @@ final class Product_Editor {
 				'isNew'      => 'post-new.php' === $hook,
 				'gift'       => Catalog::category_id(),
 				'basic'      => Registry::default_taxonomies(),
-				'size'       => array_values( array_intersect_key( Registry::existing(), array_flip( Registry::SIZE ) ) ),
+				'groups'     => (object) self::groups(),
+				'free'       => (object) Applicability::categories(),
 				'categories' => (object) Registry::category_lists(),
 				'terms'      => (object) self::term_lists(),
 				'labels'     => (object) self::labels(),
@@ -168,6 +205,13 @@ final class Product_Editor {
 		wp_send_json_success( $out + array( 'suggest' => Suggester::suggest( $texts ) ) );
 	}
 
+	/** Attributes that stand for one another: any size, skin or hair type. @return array<string, string[]> */
+	private static function groups(): array {
+		$existing = Registry::existing();
+		$keys     = array( 'size' => Registry::SIZE, 'actives' => array( 'actives' ), 'type' => array( 'skin', 'hair' ), 'country' => array( 'country' ) );
+		return array_map( static fn( $list ) => array_values( array_intersect_key( $existing, array_flip( $list ) ) ), $keys );
+	}
+
 	/** @return string[] */
 	private static function offered_taxonomies(): array {
 		return array_values( array_unique( array_merge( array_values( Registry::existing() ), ...array_values( Registry::category_lists() ) ) ) );
@@ -208,6 +252,8 @@ final class Product_Editor {
 			'short'        => __( 'Краткое описание', 'lovecosmetics-widgets' ),
 			'composition'  => __( 'Состав', 'lovecosmetics-widgets' ),
 			'usage'        => __( 'Способ применения', 'lovecosmetics-widgets' ),
+			'brand'        => __( 'Бренд', 'lovecosmetics-widgets' ),
+			'local'        => __( 'Текстовые атрибуты', 'lovecosmetics-widgets' ),
 			'missing'      => __( 'Не заполнено:', 'lovecosmetics-widgets' ),
 			'complete'     => __( 'Все основные поля заполнены', 'lovecosmetics-widgets' ),
 			'splitTitle'   => __( 'Распределить текст по полям', 'lovecosmetics-widgets' ),

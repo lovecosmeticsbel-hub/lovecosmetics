@@ -66,3 +66,19 @@
 	.lcw-attributes .woocommerce_attribute.wc-metabox { grid-template-columns: 1fr; }
 	.lcw-attributes .woocommerce_attribute > h3 .remove_row { opacity: 1; }
 }
+
+.lcw-product__review {
+	display: grid;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.lcw-product__review summary {
+	color: #b32d2e;
+	cursor: pointer;
+}
+
+.lcw-product__review ul {
+	margin: 6px 0 6px 18px;
+	list-style: disc;
+}

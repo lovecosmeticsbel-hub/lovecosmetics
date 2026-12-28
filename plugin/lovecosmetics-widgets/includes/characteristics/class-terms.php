@@ -63,7 +63,7 @@ final class Terms {
 	}
 
 	/** Numbers are compared as numbers: «1,2» = «1.2» = «1,20». */
-	private static function key( string $taxonomy, string $value ): string {
+	public static function key( string $taxonomy, string $value ): string {
 		if ( preg_match( '~^\s*(\d+(?:[.,]\d+)?)\s*(?:мл|г|гр|шт)?\.?\s*$~iu', $value, $m ) ) {
 			return 'n' . (float) str_replace( ',', '.', $m[1] );
 		}

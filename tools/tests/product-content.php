@@ -119,6 +119,8 @@ WP_CLI::log( 'Values' );
 $n = static fn( $key, $value ) => Normalizer::normalize( $key, $value );
 $check( 'ingredients: spellings, percentages, order', array( 'Центелла азиатская', 'Ниацинамид (Витамин B3)', 'Гиалуроновая кислота' ) === $n( 'actives', 'экстракт центеллы азиатской, Ниацинамид (2%), 10 видов гиалуроновой кислоты' )['values'] );
 $check( 'unknown ingredient is reported', array( 'Лунная пыль' ) === $n( 'actives', 'Пантенол, Лунная пыль' )['unknown'] );
+$check( 'phrases: several in one string, own values', array( 'AHA-кислоты', 'BHA-кислота', 'PHA-кислоты', 'Арбуз' ) === $n( 'actives', 'Кислоты (АНА, ВНА, РНА), арбуз' )['values'] );
+$check( 'different substances are not merged', array( 'Гиалуронат натрия', 'Гиалуроновая кислота', 'Гидроксиэтилмочевина', 'Мочевина' ) === $n( 'actives', 'Гиалуронат натрия, Гиалуроновая кислота, Гидроксиэтилмочевина, Мочевина' )['values'] );
 $check( 'skin types', array( 'для сухой кожи', 'для нормальной кожи' ) === $n( 'skin', 'для сухой, нормальной кожи' )['values'] && $n( 'skin', 'для сухой кожи головы' )['unknown'] );
 $check( 'volume', array( '1,3' ) === $n( 'volume', '1.3 мл' )['values'] && $n( 'volume', '30+30' )['unknown'] );
 $check( 'brand comparison', Registry::brand_key( 'Dr. Althea' ) === Registry::brand_key( 'DR.ALTHEA' ) && Registry::brand_key( 'Тorriden' ) === Registry::brand_key( 'Torriden' ) );
@@ -162,6 +164,89 @@ $check( 'composition', $has( 'composition', $brand ) && ! $has( 'composition', $
 $check( 'description', $has( 'description', $brand ) && ! $has( 'description', $id ) );
 $check( 'characteristics', $has( 'size', $id ) && ! $has( 'size', $brand ) && ! $has( 'actives', $brand ) && $has( 'country', $id ) && ! $has( 'country', $gift ) );
 $check( 'any', $has( 'any', $brand ) && $has( 'any', $id ) && '' === $wpdb->last_error );
+
+WP_CLI::log( 'Exceptions, manual review, CSV' );
+use LoveCosmetics\Widgets\Product_Content\Applicability;
+use LoveCosmetics\Widgets\Product_Content\Review;
+use LoveCosmetics\Widgets\Product_Editor\Csv_Columns;
+$comb = wp_insert_term( 'LC Test Combs', 'product_cat' )['term_id'];
+$sub  = wp_insert_term( 'LC Test Combs small', 'product_cat', array( 'parent' => $comb ) )['term_id'];
+wp_set_object_terms( $id, array( $sub ), 'product_cat' );
+$asked = $has( 'composition', $id ) || $has( 'size', $id );
+update_term_meta( $comb, Applicability::CATEGORY_META, array( 'composition', 'size' ) );
+$check( 'a category needs no composition or size, its children too', $asked && ! $has( 'composition', $id ) && ! $has( 'size', $id ) && $has( 'actives', $id ) );
+$check( 'the editor gets the same list', ! array_diff( array( 'composition', 'size' ), Applicability::categories()[ $sub ] ?? array() ) );
+update_post_meta( $id, Applicability::PRODUCT_META, '1' );
+$check( 'accessory mark', ! $has( 'actives', $id ) && ! $has( 'usage', $id ) && $has( 'country', $id ) );
+$check( 'no brand', $has( 'brand', $id ) && ! $has( 'brand', $brand ) && ! $has( 'brand', $gift ) );
+
+$local = static function ( string $name, array $options ): WC_Product_Attribute {
+	$a = new WC_Product_Attribute();
+	$a->set_name( $name );
+	$a->set_options( $options );
+	$a->set_visible( true );
+	return $a;
+};
+$p = wc_get_product( $id );
+$p->set_attributes( array( $local( 'Активные компоненты', array( 'Пантенол, Лунная пыль' ) ), $local( 'Тип кожи', array( 'для сухих волос' ) ) ) );
+$p->save();
+Attribute_Migration::apply( wc_get_product( $id ) );
+$names = array_map( static fn( $a ) => $a->get_name(), wc_get_product( $id )->get_attributes( 'edit' ) );
+$check( 'hair type under «Тип кожи» goes to «Тип волос»', in_array( Registry::taxonomy( 'hair' ), $names, true ) && ! in_array( Registry::taxonomy( 'skin' ), $names, true ), implode( ',', $names ) );
+$check( 'an ambiguous value waits for a person', 1 === count( Review::refresh( $id ) ) && $has( 'review', $id ) && $has( 'local', $id ) && ! $has( 'review', $brand ) );
+Review::mark_checked( $id );
+$check( 'checked: the same reason does not come back', ! Review::refresh( $id ) && ! $has( 'review', $id ) );
+
+$p     = wc_get_product( $id );
+$attrs = $p->get_attributes( 'edit' );
+foreach ( $attrs as $key => $a ) {
+	if ( ! $a->is_taxonomy() ) {
+		$attrs[ $key ] = $local( $a->get_name(), array( 'Пантенол' ) );
+	}
+}
+$first = get_post_meta( $id, Attribute_Migration::BACKUP, true )['attributes'];
+$p->set_attributes( $attrs );
+$p->save();
+$moved = Attribute_Migration::apply( wc_get_product( $id ) );
+$check( 'corrected by hand: moved on the next run, first copy kept, rollback asks for --force', 1 === $moved && $first === get_post_meta( $id, Attribute_Migration::BACKUP, true )['attributes'] && '' !== Attribute_Migration::rollback( $id ) );
+
+Product_Fields::save( $id, Product_Fields::COMPOSITION, "<p>Aqua, \"Glycerin\"</p>\n<p>\\ 1,2-Hexanediol</p>" );
+Product_Fields::save( $id, Product_Fields::USAGE, 'нанесите' );
+require_once WC_ABSPATH . 'includes/export/class-wc-product-csv-exporter.php';
+require_once WC_ABSPATH . 'includes/import/class-wc-product-csv-importer.php';
+$exporter = new class() extends WC_Product_CSV_Exporter {
+	public function row( WC_Product $product ): array {
+		$this->enable_meta_export( true );
+		$row = $this->generate_row_data( $product );
+		return array( $this->get_column_names(), $row );
+	}
+};
+[ $columns, $row ] = $exporter->row( wc_get_product( $id ) );
+$check( 'CSV: own columns, no service data', isset( $row['lcw_composition'], $row['lcw_usage'] ) && ! array_filter( Csv_Columns::service_keys( array() ), static fn( $key ) => isset( $row[ 'meta:' . $key ] ) ), implode( ',', array_keys( $row ) ) );
+$was  = array( Product_Fields::get( $id, 'composition' ), Product_Fields::get( $id, 'usage' ) );
+$file = get_temp_dir() . 'lcw-test-' . $id . '.csv';
+$csv  = fopen( $file, 'w' );
+fputcsv( $csv, array( 'ID', $columns['lcw_composition'], $columns['lcw_usage'] ), ',', '"', "\0" );
+fputcsv( $csv, array( $id, $row['lcw_composition'], '' ), ',', '"', "\0" );
+fclose( $csv );
+Product_Fields::save( $id, 'composition', 'другое' );
+$auto   = apply_filters( 'woocommerce_csv_product_import_mapping_default_columns', array( 'ID' => 'id' ) );
+$result = ( new WC_Product_CSV_Importer( $file, array( 'mapping' => array_intersect_key( $auto, array_flip( array( 'ID', $columns['lcw_composition'], $columns['lcw_usage'] ) ) ), 'parse' => true, 'update_existing' => true, 'escape' => "\0" ) ) )->import();
+wp_delete_file( $file );
+$check( 'CSV: export and import return the same text, an empty cell changes nothing', $was === array( Product_Fields::get( $id, 'composition' ), Product_Fields::get( $id, 'usage' ) ), wp_json_encode( array( $was, Product_Fields::get( $id, 'composition' ), count( $result['updated'] ), $result['failed'] ), JSON_UNESCAPED_UNICODE ) );
+
+if ( ! class_exists( 'WC_Admin_Duplicate_Product' ) ) {
+	require_once WC_ABSPATH . 'includes/admin/class-wc-admin-duplicate-product.php';
+}
+$copy = ( new WC_Admin_Duplicate_Product() )->product_duplicate( wc_get_product( $id ) )->get_id();
+$check( 'a copy takes the texts, not the rollback data', $was[0] === Product_Fields::get( $copy, 'composition' ) && '' === get_post_meta( $copy, Attribute_Migration::BACKUP, true ) );
+wp_delete_post( $copy, true );
+
+$audit = \LoveCosmetics\Widgets\Cli\Product_Audit::run( array( $id, $gift, $brand ) );
+$rows  = array_column( $audit['rows'], 2, 0 );
+$check( 'audit counts', '3' === $rows['Проверено товаров'] && '1' === $rows['Из них сертификаты (исключены из переноса)'] && '2' === $rows['Товары, переведённые на глобальные атрибуты'], wp_json_encode( $audit, JSON_UNESCAPED_UNICODE ) );
+wp_delete_term( $sub, 'product_cat' );
+wp_delete_term( $comb, 'product_cat' );
 
 foreach ( array( $id, $gift, $brand ) as $post ) {
 	wp_delete_post( $post, true );
