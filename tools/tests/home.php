@@ -43,6 +43,19 @@ $check( 'every non-empty top-level category is there', count( $terms ) === count
 $check( 'no product counts', ! str_contains( $cats, 'lc-cats__cnt' ) );
 $check( 'every tile has a photo', substr_count( $cats, 'lc-cats__img' ) === count( $terms ) );
 
+WP_CLI::log( '«Любимые бренды»' );
+preg_match( '~<section class="lc lc-bshow">[\s\S]*?</section>~', $html, $fav );
+$fav = $fav[0] ?? '';
+preg_match_all( '~<a class="lc-bshow__card" href="([^"]+)">~', $fav, $fav_links );
+preg_match_all( '~lc-bshow__name">([^<]+)<~', $fav, $fav_names );
+$fav_urls = array_map( static fn( $slug ) => esc_url( (string) get_term_link( $slug, 'product_brand' ) ), array( 'aestura', 'anua', 'skin1004' ) );
+$check( 'title and subtitle', str_contains( $fav, 'Любимые бренды' ) && str_contains( $fav, 'Бренды, которым доверяют свою красоту' ) );
+$check( 'AESTURA, ANUA, SKIN1004 in this order', array( 'AESTURA', 'ANUA', 'SKIN1004' ) === $fav_names[1], implode( ', ', $fav_names[1] ) );
+$check( 'whole card links to the WooCommerce brand page', $fav_urls === $fav_links[1], implode( ', ', $fav_links[1] ) );
+$check( 'own webp photo with srcset, lazy, on every card', 3 === preg_match_all( '~<img(?=[^>]*lc-bshow__img)(?=[^>]*brand-(?:aestura|anua|skin1004)[^>]*\.webp)(?=[^>]*srcset=)(?=[^>]*loading="lazy")~', $fav ) );
+$check( 'arrow on every card', 3 === substr_count( $fav, 'lc-bshow__go' ) );
+$check( 'above the marquee of all brands', '' !== $fav && strpos( $html, $fav ) < strpos( $html, 'lc-brands--marquee' ) );
+
 WP_CLI::log( 'First screen: promo tile' );
 preg_match( '~lc-hero__tile--promo[\s\S]*?</(?:a|div)>\s*(?=<(?:a|div)[^>]*lc-hero__tile|</div>)~', $html, $promo );
 $promo = $promo[0] ?? '';

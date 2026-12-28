@@ -22,6 +22,7 @@ final class Plugin {
 		Widgets_Lib\Product_Collection::class,
 		Widgets_Lib\Categories::class,
 		Widgets_Lib\Brands::class,
+		Widgets_Lib\Brand_Showcase::class,
 		Widgets_Lib\Promotions::class,
 		Widgets_Lib\Deal::class,
 		Widgets_Lib\Photo_Banners::class,

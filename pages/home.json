@@ -184,6 +184,33 @@
       }
     },
     {
+      "widget": "lc-brand-showcase",
+      "settings": {
+        "heading_title": "Любимые бренды",
+        "heading_subtitle": "Бренды, которым доверяют свою красоту",
+        "items": [
+          {
+            "brand": "@product_brand:aestura",
+            "title": "AESTURA",
+            "image": "@media:brand-aestura",
+            "focus_mobile": "center 25%"
+          },
+          {
+            "brand": "@product_brand:anua",
+            "title": "ANUA",
+            "image": "@media:brand-anua",
+            "focus_mobile": "center 25%"
+          },
+          {
+            "brand": "@product_brand:skin1004",
+            "title": "SKIN1004",
+            "image": "@media:brand-skin1004",
+            "focus_mobile": "center 25%"
+          }
+        ]
+      }
+    },
+    {
       "widget": "lc-brands",
       "settings": {
         "heading_title": "Только оригинальные бренды",
