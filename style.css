@@ -115,6 +115,19 @@ a:hover .go{transform:rotate(45deg)}
 .deck-btns button{flex:1;background:var(--primary);color:#fff}
 .deck-btns a{display:flex;align-items:center;padding:0 24px;background:#fff}
 
+/* 6. бренды */
+.brands{display:flex;flex-direction:column;background:#fff}
+.brands-head{padding:22px 28px 18px}
+.brands-head span{display:block;margin-top:4px;font-size:14px}
+.brand{position:relative;flex:1;min-height:0;overflow:hidden;display:block}
+.brand-aestura{background:#D6E3F3}.brand-anua{background:#F8DCD5}.brand-skin1004{background:#D8E8DA}
+.brand img{position:absolute;right:0;top:50%;height:112%;aspect-ratio:3/2;transform:translateY(-50%);transform-origin:80% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.brand:is(:hover,:focus-visible) img{transform:translateY(-50%) scale(1.05)}
+.brand:focus-visible{outline-offset:-4px}
+.brand span{position:absolute;left:28px;top:20px;width:43%;font-size:14px;line-height:1.4}
+.brand b{display:block;margin-bottom:6px;font:400 22px/1.1 Unbounded,system-ui,sans-serif;letter-spacing:-.03em}
+.brand .go{position:absolute;left:28px;bottom:18px}
+
 @media (max-width:1279px){
 	.hero{grid-template-columns:1fr 1fr;grid-template-rows:520px 680px}
 	.main{grid-column:1/-1}
@@ -131,6 +144,8 @@ a:hover .go{transform:rotate(45deg)}
 	.tile h3{font-size:24px}
 	.pick,.deck{padding:24px 20px}.ritual{padding:24px 20px 12px}
 	.ritual li a{gap:12px}
+	.brands-head{padding-inline:20px}.brand span,.brand .go{left:20px}.brand span{width:46%;font-size:13px}.brand b{font-size:19px}
+	.brand img{height:100%}
 	.switch button{padding:0 14px}
 	.ingredient h3{font-size:min(216px,48.4cqw)}
 }
