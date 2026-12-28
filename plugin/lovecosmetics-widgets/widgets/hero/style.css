@@ -53,6 +53,33 @@
 	.lc-hero .lc-hero__ad .lc-hero__go{position:absolute;right:18px;top:-20px}
 }
 
+/* brands: strips one under another, products on the right, the photo's left edge melts into the strip colour */
+.lc-hero .lc-hero__tile--brands{display:flex;flex-direction:column;container-type:inline-size}
+.lc-hero .lc-hero__brands-head{padding:22px 28px 18px}
+.lc-hero .lc-hero__brands-title{font-family:var(--lc-font-heading);font-weight:400;font-size:28px;letter-spacing:-.04em;line-height:1.15}
+.lc-hero .lc-hero__brands-text{margin-top:4px;font-size:14px;line-height:1.5}
+.lc-hero .lc-hero__brands{flex:1;display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
+.lc-hero .lc-hero__brands>li{flex:1;display:flex;min-height:178px}
+.lc-hero .lc-hero__brand{position:relative;flex:1;overflow:hidden;background:var(--lc-color-surface-soft);color:var(--lc-color-heading)}
+.lc-hero .lc-hero__brand-img{position:absolute;right:0;top:-6%;width:auto;height:112%;max-width:none;transform-origin:80% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.lc-hero .lc-hero__brand-text{position:absolute;left:28px;top:20px;width:43%;font-size:14px;line-height:1.4}
+.lc-hero .lc-hero__brand-name{display:block;margin-bottom:6px;font-family:var(--lc-font-heading);font-weight:400;font-size:22px;letter-spacing:-.03em;line-height:1.1}
+.lc-hero .lc-hero__brand .lc-hero__go{position:absolute;left:28px;bottom:18px;width:34px;height:34px}
+.lc-hero .lc-hero__brand:is(:hover,:focus-visible) .lc-hero__brand-img{transform:scale(1.05)}
+.lc-hero .lc-hero__brand:is(:hover,:focus-visible) .lc-hero__go{transform:rotate(45deg)}
+.lc-hero .lc-hero__brand:focus-visible{outline:3px solid var(--lc-color-primary);outline-offset:-3px}
+@container (max-width:410px){
+	.lc-hero .lc-hero__brands-head{padding-inline:20px}
+	.lc-hero .lc-hero__brand-img{top:0;height:100%}
+	.lc-hero .lc-hero__brand-text{left:20px;font-size:13px}
+	.lc-hero .lc-hero__brand-name{font-size:19px}
+	.lc-hero .lc-hero__brand .lc-hero__go{left:20px}
+}
+@container (max-width:330px){
+	.lc-hero .lc-hero__brand-img{right:-40px}
+}
+@media (prefers-reduced-motion:reduce){ .lc-hero .lc-hero__brand-img{transition:none} }
+
 .lc-hero .lc-hero__tile--promo{background:#F3D3D4;padding:28px;container-type:inline-size;display:flex;flex-direction:column}
 .lc-hero .lc-hero__promo-body{position:relative;z-index:2;display:flex;flex-direction:column}
 .lc-hero .lc-hero__promo-body--img{max-width:62%}

@@ -86,16 +86,10 @@
         ],
         "tiles": [
           {
-            "type": "photo",
-            "brand_label": "ROUND LAB",
-            "label": "Ритуал мягкого очищения",
-            "sublabel": "Гель-маска с камелией для деликатного очищения кожи.",
-            "product_image": "@media:roundlab-camellia-cleanser",
-            "rows": "2",
-            "image": "@media:l-cleansing",
-            "image_alt": "Девушка умывается пенкой",
-            "link_type": "product",
-            "link_product": "@product:gel-maska-dlya-ochishheniya-kozhi-c-kameliej-round-lab-camellia-deep-collagen-jelly-mask-cleanser-150-ml-2"
+            "type": "brands",
+            "label": "Ваш выбор",
+            "sublabel": "Самые продаваемые бренды нашего магазина",
+            "rows": "2"
           },
           {
             "type": "promo",
@@ -116,7 +110,30 @@
             "product": "@product:tkanevaya-lifting-maska-s-pdrn-i-peptidami-medicube-pdrn-pink-peptide-serum-mask"
           }
         ],
-        "title_tag": "h2"
+        "title_tag": "h2",
+        "brands": [
+          {
+            "brand": "@product_brand:anua",
+            "title": "ANUA",
+            "desc": "Деликатный уход и натуральные компоненты.",
+            "image": "@media:top-brand-anua-m",
+            "bg": "#F8DCD5"
+          },
+          {
+            "brand": "@product_brand:skin1004",
+            "title": "SKIN1004",
+            "desc": "Успокаивающий уход с мадагаскарской центеллой.",
+            "image": "@media:top-brand-skin1004-m",
+            "bg": "#D8E8DA"
+          },
+          {
+            "brand": "@product_brand:aestura",
+            "title": "AESTURA",
+            "desc": "Восстановление и укрепление защитного барьера кожи.",
+            "image": "@media:top-brand-aestura-m",
+            "bg": "#D6E3F3"
+          }
+        ]
       },
       "container": {
         "padding_top": 16,
@@ -183,39 +200,6 @@
         "limit": 8,
         "layout": "carousel",
         "nav_position": "top"
-      }
-    },
-    {
-      "widget": "lc-brand-showcase",
-      "settings": {
-        "heading_title": "Ваш выбор",
-        "heading_subtitle": "Самые продаваемые бренды нашего магазина",
-        "items": [
-          {
-            "brand": "@product_brand:aestura",
-            "title": "AESTURA",
-            "desc": "Восстановление и укрепление защитного барьера кожи.",
-            "image": "@media:top-brand-aestura",
-            "image_mobile": "@media:top-brand-aestura-m",
-            "focus": "center top"
-          },
-          {
-            "brand": "@product_brand:anua",
-            "title": "ANUA",
-            "desc": "Деликатный уход и натуральные компоненты.",
-            "image": "@media:top-brand-anua",
-            "image_mobile": "@media:top-brand-anua-m",
-            "focus": "center top"
-          },
-          {
-            "brand": "@product_brand:skin1004",
-            "title": "SKIN1004",
-            "desc": "Успокаивающий уход с мадагаскарской центеллой.",
-            "image": "@media:top-brand-skin1004",
-            "image_mobile": "@media:top-brand-skin1004-m",
-            "focus": "center top"
-          }
-        ]
       }
     },
     {

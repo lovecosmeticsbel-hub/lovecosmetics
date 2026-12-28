@@ -1,7 +1,7 @@
 <?php
 /**
  * LC Hero — first screen as a bento grid: a main block (one slide or a slider) plus side tiles
- * (photo with glass caption, promo number with code, product of the week, plain image banner).
+ * (photo with glass caption, promo number with code, product of the week, plain image banner, brand list).
  */
 
 namespace LoveCosmetics\Widgets\Widgets_Lib;
@@ -12,6 +12,7 @@ use Elementor\Repeater;
 use LoveCosmetics\Widgets\Assets;
 use LoveCosmetics\Widgets\Brands\Brand_Profile;
 use LoveCosmetics\Widgets\Widget_Base;
+use LoveCosmetics\Widgets\Components\Brand_Cards;
 use LoveCosmetics\Widgets\Components\Card_Data;
 use LoveCosmetics\Widgets\Components\Chip;
 use LoveCosmetics\Widgets\Components\Icons;
@@ -31,6 +32,7 @@ class Hero extends Widget_Base {
 		'promo'   => 'render_promo_tile',
 		'product' => 'render_product_tile',
 		'image'   => 'render_image_tile',
+		'brands'  => 'render_brands_tile',
 	);
 
 	protected function slug(): string {
@@ -57,6 +59,7 @@ class Hero extends Widget_Base {
 		$this->register_slides_controls();
 		$this->register_term_controls();
 		$this->register_tiles_controls();
+		$this->register_brands_controls();
 		$this->register_layout_controls();
 
 		$this->register_main_style_controls();
@@ -140,11 +143,12 @@ class Hero extends Widget_Base {
 					'promo'   => esc_html__( 'Акция (крупная цифра, промокод)', 'lovecosmetics-widgets' ),
 					'product' => esc_html__( 'Товар недели', 'lovecosmetics-widgets' ),
 					'image'   => esc_html__( 'Картинка-баннер', 'lovecosmetics-widgets' ),
+					'brands'  => esc_html__( 'Бренды (список — в разделе «Плитка „Бренды“»)', 'lovecosmetics-widgets' ),
 				),
 			)
 		);
-		$r->add_control( 'label', array( 'label' => esc_html__( 'Подпись', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'condition' => array( 'type' => array( 'photo', 'product', 'image' ) ) ) );
-		$r->add_control( 'sublabel', array( 'label' => esc_html__( 'Вторая строка подписи', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'condition' => array( 'type' => 'photo' ) ) );
+		$r->add_control( 'label', array( 'label' => esc_html__( 'Подпись', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'condition' => array( 'type' => array( 'photo', 'product', 'image', 'brands' ) ) ) );
+		$r->add_control( 'sublabel', array( 'label' => esc_html__( 'Вторая строка подписи', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'condition' => array( 'type' => array( 'photo', 'brands' ) ) ) );
 		$r->add_control( 'brand_label', array( 'label' => esc_html__( 'Бренд над подписью', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Бренд или фото упаковки превращают плитку в рекламную: внизу панель с товаром и текстом.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'condition' => array( 'type' => 'photo' ) ) );
 		$r->add_control( 'product_image', array( 'label' => esc_html__( 'Фото упаковки', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'PNG или WebP с прозрачным фоном, вертикальное.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::MEDIA, 'default' => array( 'url' => '' ), 'condition' => array( 'type' => 'photo' ) ) );
 		$r->add_control( 'number', array( 'label' => esc_html__( 'Крупный текст', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Пусто — скидка выбранного товара, например «−59%».', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'condition' => array( 'type' => 'promo' ) ) );
@@ -152,7 +156,7 @@ class Hero extends Widget_Base {
 		$r->add_control( 'code', array( 'label' => esc_html__( 'Промокод', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'condition' => array( 'type' => 'promo' ) ) );
 		$r->add_control( 'cta', array( 'label' => esc_html__( 'Текст кнопки', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Показывается, когда у плитки есть ссылка и нет промокода.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'default' => esc_html__( 'Все акции', 'lovecosmetics-widgets' ), 'condition' => array( 'type' => 'promo' ) ) );
 		$r->add_control( 'product', array( 'label' => esc_html__( 'Товар', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Фото, название и цена берутся из WooCommerce. Для акции — фото и скидка.', 'lovecosmetics-widgets' ), 'type' => Search_Select_Control::TYPE, 'search_type' => 'product', 'multiple' => false, 'label_block' => true, 'condition' => array( 'type' => array( 'product', 'promo' ) ) ) );
-		$r->add_control( 'image', array( 'label' => esc_html__( 'Изображение', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Для товара и акции — необязательно: заменит фото товара.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::MEDIA, 'default' => array( 'url' => '' ) ) );
+		$r->add_control( 'image', array( 'label' => esc_html__( 'Изображение', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Для товара и акции — необязательно: заменит фото товара.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::MEDIA, 'default' => array( 'url' => '' ), 'condition' => array( 'type!' => 'brands' ) ) );
 		$r->add_control( 'image_alt', array( 'label' => esc_html__( 'Alt изображения', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'condition' => array( 'type' => array( 'photo', 'image' ) ) ) );
 		Link_Target::add_controls( $r, '', array( 'type' => array( 'photo', 'image', 'promo' ) ) );
 		$r->add_control( 'rows', array( 'label' => esc_html__( 'Высота', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SELECT, 'default' => '1', 'options' => array( '1' => esc_html__( '1 ряд', 'lovecosmetics-widgets' ), '2' => esc_html__( '2 ряда', 'lovecosmetics-widgets' ) ), 'separator' => 'before' ) );
@@ -171,6 +175,28 @@ class Hero extends Widget_Base {
 					array( 'type' => 'promo', 'number' => '−20%', 'text' => "на второе средство\nиз серии Anua Peach", 'code' => 'PEACH20', 'rows' => '1' ),
 					array( 'type' => 'product', 'label' => 'Маска недели', 'rows' => '1' ),
 				),
+			)
+		);
+		$this->end_controls_section();
+	}
+
+	/** Brands of the «Бренды» tile: Elementor has no repeater inside a repeater, so the list is a section of its own. */
+	private function register_brands_controls(): void {
+		$this->start_controls_section( 'section_brands', array( 'label' => esc_html__( 'Плитка «Бренды»', 'lovecosmetics-widgets' ) ) );
+		$r = new Repeater();
+		$r->add_control( 'brand', array( 'label' => esc_html__( 'Бренд', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Полоса ведёт на страницу этого бренда.', 'lovecosmetics-widgets' ), 'type' => Search_Select_Control::TYPE, 'search_type' => Brand_Cards::TAXONOMY, 'multiple' => false, 'label_block' => true ) );
+		$r->add_control( 'title', array( 'label' => esc_html__( 'Название', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Пусто — название бренда из WooCommerce.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true ) );
+		$r->add_control( 'desc', array( 'label' => esc_html__( 'Короткое описание', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 2 ) );
+		$r->add_control( 'image', array( 'label' => esc_html__( 'Фото', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Горизонтальное 3:2, товары справа: текст слева. Пусто — фото самого продаваемого товара бренда.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::MEDIA, 'default' => array( 'url' => '' ) ) );
+		$r->add_control( 'bg', array( 'label' => esc_html__( 'Фон', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'В цвет левого края фото: фото плавно переходит в фон.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} {{CURRENT_ITEM}} .lc-hero__brand' => 'background-color: {{VALUE}};' ) ) );
+		$this->add_control(
+			'brands',
+			array(
+				'label'       => esc_html__( 'Бренды', 'lovecosmetics-widgets' ),
+				'description' => esc_html__( 'Показываются в плитке с типом «Бренды». Лучше всего смотрятся три; порядок меняется перетаскиванием.', 'lovecosmetics-widgets' ),
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $r->get_controls(),
+				'title_field' => '{{{ title || "' . esc_html__( 'Бренд', 'lovecosmetics-widgets' ) . '" }}}',
 			)
 		);
 		$this->end_controls_section();
@@ -464,6 +490,43 @@ class Hero extends Widget_Base {
 			echo '<span class="lc-hero__label">' . esc_html( $tile['label'] ) . '</span>';
 		}
 		echo $this->tile_close( $link ); // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+
+	/** Brands one under another, each strip leads to its brand page. */
+	private function render_brands_tile( array $tile, int $index ): void {
+		$cards = Brand_Cards::resolve( (array) $this->get_settings_for_display( 'brands' ) );
+		if ( ! $cards ) {
+			if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+				echo '<div class="lc-empty">' . esc_html__( 'Выберите бренды в разделе «Плитка „Бренды“».', 'lovecosmetics-widgets' ) . '</div>';
+			}
+			return;
+		}
+		$title = trim( (string) ( $tile['label'] ?? '' ) );
+		$text  = trim( (string) ( $tile['sublabel'] ?? '' ) );
+
+		echo $this->tile_open( $tile, $index, 'brands', array() ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped.
+		if ( '' !== $title . $text ) {
+			printf(
+				'<div class="lc-hero__brands-head">%1$s%2$s</div>',
+				'' !== $title ? '<h2 class="lc-hero__brands-title">' . esc_html( $title ) . '</h2>' : '', // phpcs:ignore WordPress.Security.EscapeOutput -- escaped.
+				'' !== $text ? '<p class="lc-hero__brands-text">' . esc_html( $text ) . '</p>' : '' // phpcs:ignore WordPress.Security.EscapeOutput -- escaped.
+			);
+		}
+		echo '<ul class="lc-hero__brands">';
+		foreach ( $cards as $card ) {
+			$desc     = trim( (string) ( $card['item']['desc'] ?? '' ) );
+			$image_id = (int) ( $card['item']['image']['id'] ?? 0 ) ?: Term_Query::product_image_id( $card['term'] );
+			printf(
+				'<li class="elementor-repeater-item-%1$s"><a class="lc-hero__brand" href="%2$s">%3$s<span class="lc-hero__brand-text"><b class="lc-hero__brand-name">%4$s</b>%5$s</span><span class="lc-hero__go" aria-hidden="true">%6$s</span></a></li>',
+				esc_attr( $card['item']['_id'] ?? '' ),
+				esc_url( $card['url'] ),
+				$image_id ? wp_get_attachment_image( $image_id, 'large', false, array( 'class' => 'lc-hero__brand-img', 'alt' => '', 'loading' => 'eager', 'sizes' => '340px' ) ) : '', // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup.
+				esc_html( $card['name'] ),
+				esc_html( $desc ),
+				Icons::svg( 'arrow-ur' ) // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG.
+			);
+		}
+		echo '</ul>' . $this->tile_close( array() ); // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 
 	/* ── Helpers ────────────────────────────────────────────────────── */

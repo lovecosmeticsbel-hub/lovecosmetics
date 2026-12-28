@@ -10,6 +10,7 @@ use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
 use Elementor\Repeater;
 use LoveCosmetics\Widgets\Widget_Base;
+use LoveCosmetics\Widgets\Components\Brand_Cards;
 use LoveCosmetics\Widgets\Components\Icons;
 use LoveCosmetics\Widgets\Components\Term_Query;
 use LoveCosmetics\Widgets\Controls\Search_Select_Control;
@@ -17,8 +18,6 @@ use LoveCosmetics\Widgets\Controls\Search_Select_Control;
 defined( 'ABSPATH' ) || exit;
 
 class Brand_Showcase extends Widget_Base {
-
-	private const TAXONOMY = 'product_brand';
 
 	/** Rendered photo width: a square photo covers a 9:10 card a little wider than the card itself. */
 	private const SIZES = '(max-width:767px) 100vw, (max-width:1200px) 38vw, 500px';
@@ -55,7 +54,7 @@ class Brand_Showcase extends Widget_Base {
 	private function register_items_controls(): void {
 		$this->start_controls_section( 'section_items', array( 'label' => esc_html__( 'Бренды', 'lovecosmetics-widgets' ) ) );
 		$r = new Repeater();
-		$r->add_control( 'brand', array( 'label' => esc_html__( 'Бренд', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Карточка ведёт на страницу этого бренда.', 'lovecosmetics-widgets' ), 'type' => Search_Select_Control::TYPE, 'search_type' => self::TAXONOMY, 'multiple' => false, 'label_block' => true ) );
+		$r->add_control( 'brand', array( 'label' => esc_html__( 'Бренд', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Карточка ведёт на страницу этого бренда.', 'lovecosmetics-widgets' ), 'type' => Search_Select_Control::TYPE, 'search_type' => Brand_Cards::TAXONOMY, 'multiple' => false, 'label_block' => true ) );
 		$r->add_control( 'title', array( 'label' => esc_html__( 'Название на карточке', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Пусто — название бренда из WooCommerce.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true ) );
 		$r->add_control( 'desc', array( 'label' => esc_html__( 'Короткое описание', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 2 ) );
 		$r->add_control( 'image', array( 'label' => esc_html__( 'Фото', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Вертикальное 3:4, от 1000 px в ширину, внизу место для текста. Пусто — фото самого продаваемого товара бренда.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::MEDIA, 'default' => array( 'url' => '' ) ) );
@@ -115,23 +114,9 @@ class Brand_Showcase extends Widget_Base {
 		$this->end_controls_section();
 	}
 
-	/** @return array<int,array{item:array,term:\WP_Term,url:string}> Cards whose brand exists. */
-	private function cards( array $items ): array {
-		$cards = array();
-		foreach ( $items as $item ) {
-			$id   = Term_Query::ids( $item['brand'] ?? '' )[0] ?? 0;
-			$term = $id ? get_term( $id, self::TAXONOMY ) : null;
-			$url  = $term instanceof \WP_Term ? get_term_link( $term ) : '';
-			if ( is_string( $url ) && '' !== $url ) {
-				$cards[] = array( 'item' => $item, 'term' => $term, 'url' => $url );
-			}
-		}
-		return $cards;
-	}
-
 	protected function render() {
 		$s     = $this->get_settings_for_display();
-		$cards = $this->cards( (array) ( $s['items'] ?? array() ) );
+		$cards = Brand_Cards::resolve( (array) ( $s['items'] ?? array() ) );
 		if ( ! $cards ) {
 			if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
 				echo '<div class="lc lc-empty">' . esc_html__( 'LC Любимые бренды: добавьте карточки и выберите бренды.', 'lovecosmetics-widgets' ) . '</div>';
@@ -151,7 +136,7 @@ class Brand_Showcase extends Widget_Base {
 				esc_attr( $card['item']['_id'] ?? '' ),
 				esc_url( $card['url'] ),
 				$this->photo( $card['item'], $card['term'] ), // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup.
-				$this->face( $card['item'], $card['term'] ), // phpcs:ignore WordPress.Security.EscapeOutput -- escapes inside.
+				$this->face( $card['item'], $card['name'] ), // phpcs:ignore WordPress.Security.EscapeOutput -- escapes inside.
 				Icons::svg( 'arrow-ur' ), // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG.
 				esc_attr( $classes ),
 				'' !== $desc ? '<span class="lc-bshow__desc">' . esc_html( $desc ) . '</span>' : '' // phpcs:ignore WordPress.Security.EscapeOutput -- escaped.
@@ -171,9 +156,7 @@ class Brand_Showcase extends Widget_Base {
 	}
 
 	/** Logo with the brand name as alt, or the name itself. */
-	private function face( array $item, \WP_Term $term ): string {
-		$name = trim( (string) ( $item['title'] ?? '' ) );
-		$name = '' !== $name ? $name : $term->name;
+	private function face( array $item, string $name ): string {
 		$logo = (int) ( $item['logo']['id'] ?? 0 );
 		$html = $logo ? wp_get_attachment_image( $logo, 'medium', false, array( 'class' => 'lc-bshow__logo', 'alt' => $name, 'loading' => 'lazy' ) ) : '';
 		return $html ? $html : '<span class="lc-bshow__name">' . esc_html( $name ) . '</span>';

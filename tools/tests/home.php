@@ -43,27 +43,38 @@ $check( 'every non-empty top-level category is there', count( $terms ) === count
 $check( 'no product counts', ! str_contains( $cats, 'lc-cats__cnt' ) );
 $check( 'every tile has a photo', substr_count( $cats, 'lc-cats__img' ) === count( $terms ) );
 
-WP_CLI::log( '«Ваш выбор» (brands)' );
-preg_match( '~<section class="lc lc-bshow">[\s\S]*?</section>~', $html, $fav );
+WP_CLI::log( 'First screen: «Ваш выбор» (brands tile)' );
+preg_match( '~<div class="lc-hero__tile lc-hero__tile--brands[\s\S]*?</ul></div>~', $html, $fav );
 $fav = $fav[0] ?? '';
-preg_match_all( '~<a class="lc-bshow__card" href="([^"]+)">~', $fav, $fav_links );
-preg_match_all( '~lc-bshow__name">([^<]+)<~', $fav, $fav_names );
-$fav_urls = array_map( static fn( $slug ) => esc_url( (string) get_term_link( $slug, 'product_brand' ) ), array( 'aestura', 'anua', 'skin1004' ) );
-$check( 'title and subtitle', str_contains( $fav, '>Ваш выбор<' ) && str_contains( $fav, 'Самые продаваемые бренды нашего магазина' ) );
-$check( 'AESTURA, ANUA, SKIN1004 in this order', array( 'AESTURA', 'ANUA', 'SKIN1004' ) === $fav_names[1], implode( ', ', $fav_names[1] ) );
-$check( 'whole card links to the WooCommerce brand page', $fav_urls === $fav_links[1], implode( ', ', $fav_links[1] ) );
-$check( 'own webp photo with srcset, lazy, on every card', 3 === preg_match_all( '~<img(?=[^>]*lc-bshow__img)(?=[^>]*top-brand-(?:aestura|anua|skin1004)[^>]*\.webp)(?=[^>]*srcset=)(?=[^>]*loading="lazy")~', $fav ) );
-$check( 'phone photo and description on every card', 3 === preg_match_all( '~<source media="\(max-width:767px\)" srcset="[^"]*top-brand-[a-z0-9]+-m~', $fav ) && 3 === substr_count( $fav, 'lc-bshow__desc' ) );
-$check( 'dark text, no veil', ! str_contains( $fav, 'lc-bshow__card--light' ) );
-$check( 'arrow on every card', 3 === substr_count( $fav, 'lc-bshow__go' ) );
-$check( 'above the marquee of all brands', '' !== $fav && strpos( $html, $fav ) < strpos( $html, 'lc-brands--marquee' ) );
+preg_match_all( '~<a class="lc-hero__brand" href="([^"]+)">~', $fav, $fav_links );
+preg_match_all( '~lc-hero__brand-name">([^<]+)<~', $fav, $fav_names );
+$fav_urls = array_map( static fn( $slug ) => esc_url( (string) get_term_link( $slug, 'product_brand' ) ), array( 'anua', 'skin1004', 'aestura' ) );
+$check( 'title and subtitle', str_contains( $fav, '>Ваш выбор</h2>' ) && str_contains( $fav, 'Самые продаваемые бренды нашего магазина' ) );
+$check( 'ANUA, SKIN1004, AESTURA in this order', array( 'ANUA', 'SKIN1004', 'AESTURA' ) === $fav_names[1], implode( ', ', $fav_names[1] ) );
+$check( 'whole strip links to the WooCommerce brand page', $fav_urls === $fav_links[1], implode( ', ', $fav_links[1] ) );
+$check( 'own photo and arrow on every strip', 3 === preg_match_all( '~<img(?=[^>]*lc-hero__brand-img)(?=[^>]*top-brand-(?:aestura|anua|skin1004)-m[^>]*\.webp)~', $fav ) && 3 === substr_count( $fav, 'lc-hero__go' ) );
+$check( 'descriptions', str_contains( $fav, 'Деликатный уход и натуральные компоненты.' ) && str_contains( $fav, 'Успокаивающий уход с мадагаскарской центеллой.' ) && str_contains( $fav, 'Восстановление и укрепление защитного барьера кожи.' ) );
+$check( 'full height of the first screen', str_contains( $fav, 'lc-hero__tile--rows-2' ) );
+$check( 'no separate brands block, the marquee stays', ! str_contains( $html, 'lc-bshow' ) && str_contains( $html, 'lc-brands--marquee' ) );
 
-WP_CLI::log( 'First screen: Round Lab tile' );
-preg_match( '~<a[^>]*lc-hero__tile--ad[\s\S]*?</a>~', $html, $ad );
-$ad = $ad[0] ?? '';
-$check( 'brand, title and text', str_contains( $ad, '>ROUND LAB<' ) && str_contains( $ad, '>Ритуал мягкого очищения<' ) && str_contains( $ad, 'Гель-маска с камелией для деликатного очищения кожи.' ) );
-$check( 'girl photo and packshot', str_contains( $ad, 'l-cleansing' ) && (bool) preg_match( '~lc-hero__ad-pack~', $ad ) && str_contains( $ad, 'roundlab-camellia-cleanser' ) );
-$check( 'arrow, link to the product', str_contains( $ad, 'lc-hero__go' ) && str_contains( $ad, 'round-lab-camellia' ) );
+// Not on the page now, still offered in Elementor.
+$widget = static function ( string $type, array $settings ): string {
+	$element = \Elementor\Plugin::$instance->elements_manager->create_element_instance( array( 'id' => 'lctest1', 'elType' => 'widget', 'widgetType' => $type, 'settings' => $settings ) );
+	ob_start();
+	$element->print_element();
+	return (string) ob_get_clean();
+};
+$anua = (string) ( get_term_by( 'slug', 'anua', 'product_brand' )->term_id ?? '' );
+
+WP_CLI::log( 'Widget «LC Любимые бренды»' );
+$show = $widget( 'lc-brand-showcase', array( 'items' => array( array( '_id' => 'a1', 'brand' => $anua, 'desc' => 'Описание' ), array( '_id' => 'a2', 'brand' => '999999999' ) ) ) );
+$check( 'card of an existing brand, name from WooCommerce', 1 === substr_count( $show, 'lc-bshow__card' ) && (bool) preg_match( '~lc-bshow__name">Anua<~i', $show ) && str_contains( $show, '>Описание<' ) );
+
+WP_CLI::log( 'First screen tiles' );
+$ad = $widget( 'lc-hero', array( 'slides' => array(), 'tiles' => array( array( '_id' => 't1', 'type' => 'photo', 'brand_label' => 'ROUND LAB', 'label' => 'Заголовок', 'sublabel' => 'Описание' ) ) ) );
+$check( 'photo tile with a brand is an ad', str_contains( $ad, 'lc-hero__tile--ad' ) && str_contains( $ad, '>ROUND LAB<' ) && str_contains( $ad, '>Заголовок<' ) );
+$none = $widget( 'lc-hero', array( 'slides' => array(), 'tiles' => array( array( '_id' => 't1', 'type' => 'brands', 'label' => 'Ваш выбор' ) ), 'brands' => array() ) );
+$check( 'brands tile without brands is not shown', ! str_contains( $none, 'lc-hero__tile--brands' ) );
 
 WP_CLI::log( 'First screen: promo tile' );
 preg_match( '~lc-hero__tile--promo[\s\S]*?</(?:a|div)>\s*(?=<(?:a|div)[^>]*lc-hero__tile|</div>)~', $html, $promo );
