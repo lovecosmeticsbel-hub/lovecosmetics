@@ -152,6 +152,9 @@ $check( 'no skin type from ingredients, no volume of a set', ! array_intersect( 
 $s = Suggester::suggest( array( 'title' => 'Крем 777 мл', 'description' => '', 'composition' => '' ) );
 $check( 'a missing value is reported, not created', ! $s['items'] && array( 'Объем (мл): 777' ) === $s['unknown'], wp_json_encode( $s, JSON_UNESCAPED_UNICODE ) );
 
+$terms = array_map( static fn( $name ) => new WP_Term( (object) array( 'name' => $name ) ), array( '1000', 'набор', '30', '4,5', '1.3', '100', '4' ) );
+$check( 'filter sizes go from small to large', array( '1.3', '4', '4,5', '30', '100', '1000', 'набор' ) === array_column( \LoveCosmetics\Widgets\Catalog\Catalog_Facets::by_number( $terms ), 'name' ) );
+
 WP_CLI::log( 'Unfilled products' );
 global $wpdb;
 $has = static fn( string $what, int $id ): bool => (bool) $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE ID = {$id} AND " . Missing_Filter::sql( $what ) );

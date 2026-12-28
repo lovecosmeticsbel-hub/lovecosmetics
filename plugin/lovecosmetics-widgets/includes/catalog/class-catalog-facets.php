@@ -9,6 +9,8 @@
 
 namespace LoveCosmetics\Widgets\Catalog;
 
+use LoveCosmetics\Widgets\Characteristics\Registry;
+
 defined( 'ABSPATH' ) || exit;
 
 final class Catalog_Facets {
@@ -43,6 +45,9 @@ final class Catalog_Facets {
 		if ( is_wp_error( $terms ) ) {
 			return array();
 		}
+		if ( in_array( $taxonomy, array_map( array( Registry::class, 'taxonomy' ), Registry::SIZE ), true ) ) {
+			$terms = self::by_number( $terms );
+		}
 		$out = array();
 		foreach ( $this->in_tree_order( $terms, $this->root( $taxonomy ) ) as $item ) {
 			$count = $this->count_for( $item['term'] );
@@ -51,6 +56,18 @@ final class Catalog_Facets {
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * Volume, weight and quantity go from small to large («1,2», «30», «100»); values without a number go last.
+	 *
+	 * @param \WP_Term[] $terms
+	 * @return \WP_Term[]
+	 */
+	public static function by_number( array $terms ): array {
+		$number = static fn( \WP_Term $term ): float => preg_match( '/^\s*(\d+(?:[.,]\d+)?)/u', $term->name, $m ) ? (float) str_replace( ',', '.', $m[1] ) : INF;
+		usort( $terms, static fn( \WP_Term $a, \WP_Term $b ): int => $number( $a ) <=> $number( $b ) ?: strnatcasecmp( $a->name, $b->name ) );
+		return $terms;
 	}
 
 	/**
