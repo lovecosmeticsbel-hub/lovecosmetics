@@ -1,6 +1,7 @@
 /* Variation choice (Swatches_View): color/image dots, text chips, dropdown.
    Card: dots or chips in one row while they fit, otherwise a dropdown (container queries);
-   every kind is 44px high, so cards of one row stay level. Page: wraps, larger. */
+   chips and the dropdown are 44px high, dots with the name under them 52px; the price row sits at
+   the bottom of the card, so cards of one row stay level. Page: wraps, larger. */
 
 .lc .lc-sw{--lc-sw-size:22px;--lc-sw-gap:10px;position:relative;z-index:2;min-width:0;margin:0;padding:0;border:0}
 .lc .lc-sw__list{display:flex;align-items:center;gap:var(--lc-sw-gap);padding:4px}
@@ -34,7 +35,7 @@
 .lc .lc-sw__select{appearance:none;-webkit-appearance:none;background-image:var(--lc-select-arrow);background-repeat:no-repeat;background-position:right 16px center;width:100%;max-width:100%;min-width:0;border:1px solid var(--lc-color-border-strong);border-radius:var(--lc-radius-sm);background-color:var(--lc-color-surface);color:var(--lc-color-heading);text-overflow:ellipsis}
 
 /* ── card ─────────────────────────────────────────────────────── */
-.lc .lc-sw--card{margin-top:12px;height:44px}
+.lc .lc-sw--card{margin-top:12px}
 .lc .lc-sw__fit{container-type:inline-size}
 .lc .lc-sw--card .lc-sw__pick{display:flex;flex-direction:column;justify-content:center;height:44px}
 .lc .lc-sw--card .lc-sw__list{flex-wrap:nowrap;padding:0}
@@ -42,7 +43,9 @@
 .lc .lc-sw--card .lc-sw__opt--text{flex:0 1 auto;min-width:0}
 .lc .lc-sw--card .lc-sw__text{height:34px;padding:0 10px;font-size:12.5px;max-width:100%}
 .lc .lc-sw--card .lc-sw__text::before{display:none} /* the fill shows the choice; a tick would widen the chip */
-.lc .lc-sw__current{margin-top:4px;font-size:12px;line-height:18px;color:var(--lc-color-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 12px under the dots = 4px of the chosen dot's ring + 8px of air; the height is fixed, the name is one line */
+.lc .lc-sw--card.lc-sw--swatch .lc-sw__pick{height:52px}
+.lc .lc-sw__current{height:18px;margin-top:12px;font-size:12px;line-height:18px;color:var(--lc-color-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* dropdown field: name and number of values, the chosen value, chevron */
 .lc .lc-sw__field{position:relative;height:44px}

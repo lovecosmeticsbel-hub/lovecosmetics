@@ -17,6 +17,7 @@ final class Evropochta {
 		Store_Picker::register_hooks();
 		Store_Choice::register_hooks();
 		Order_Box::register_hooks();
+		Telegram_Variable::register_hooks();
 		add_action( 'update_option_lcw_ep_url', array( Stores::class, 'flush' ) );
 		add_action( 'update_option_lcw_ep_token', array( Stores::class, 'flush' ) );
 	}

@@ -245,6 +245,7 @@ WC()->session->set( 'chosen_shipping_methods', array( $other['Гродно'] ) )
 $rate_at();
 $placed = wc_get_order( $checkout->create_order( $data ) );
 $check( 'Гродно: the city is put into the order instead of the profile one', ! $errors->has_errors() && $placed && array( 'ул. Советская, 5', 'Гродно', 'Гродно', '', '' ) === array( $placed->get_billing_address_1(), $placed->get_billing_city(), $placed->get_shipping_city(), $placed->get_billing_state(), $placed->get_billing_postcode() ), $codes( $errors ) );
+$check( 'Telegram: another delivery — empty', $placed && '' === ( apply_filters( 'wootb_message_interpolate', array( 'evropochta.full_address' => 'stale' ), $placed->get_id() )['evropochta.full_address'] ?? null ) );
 $placed && $placed->delete( true );
 WC()->session->set( 'order_awaiting_payment', null );
 WC()->session->set( 'chosen_shipping_methods', array( $rate_id ) );
@@ -257,6 +258,8 @@ WC()->session->set( 'chosen_shipping_methods', array( $rate_id ) );
 $rate_at();
 $placed = wc_get_order( $checkout->create_order( $data ) );
 $check( 'order to an office: no buyer address, the office is saved', $placed && '' === $placed->get_billing_address_1() . $placed->get_billing_city() . $placed->get_shipping_address_1() . $placed->get_shipping_city() && 'BY' === $placed->get_billing_country() && 40130190 === Store_Choice::order_store_id( $placed ) );
+$telegram = static fn( $o ) => apply_filters( 'wootb_message_interpolate', array( 'evropochta.full_address' => 'stale' ), $o ? $o->get_id() : 0 )['evropochta.full_address'] ?? null;
+$check( 'Telegram: a placed order gives the buyer office', 'Отделение №777 г. Гродно, ул. Я. Купалы, 87' === $telegram( $placed ), wp_json_encode( $telegram( $placed ), JSON_UNESCAPED_UNICODE ) );
 $check( 'one address per order (no «ship to a different address»)', ! WC()->cart->needs_shipping_address() );
 $placed && $placed->delete( true );
 $_POST = array();
@@ -282,6 +285,27 @@ $order->save();
 $order = wc_get_order( $order->get_id() );
 $check( 'office id on the shipping line', 40130190 === Store_Choice::order_store_id( $order ) );
 $check( 'office shown as «Отделение»', str_contains( (string) current( $order->get_shipping_methods() )->get_meta( 'Отделение' ), '№777' ) );
+
+
+/* {evropochta.full_address} of the Telegram bot */
+$line = current( $order->get_shipping_methods() );
+$line->update_meta_data( Store_Choice::META_ID, 70130010 );
+$line->update_meta_data( 'Отделение', 'Отделение №1 г. Минск, ул. Монтажников, 2' );
+$line->save();
+$calls = array();
+Stores::flush();
+$check( 'Telegram: the buyer office, not the shop one', 'Отделение №1 г. Минск, ул. Монтажников, 2' === $telegram( $order ) && '40130190' === (string) Settings::start_store() );
+$check( 'Telegram: no API requests', array() === $calls );
+$line->update_meta_data( 'Отделение', 'Отделение №1 <ТЦ> A&B' );
+$line->save();
+$check( 'Telegram: HTML characters escaped', 'Отделение №1  A&amp;B' === $telegram( $order ) || 'Отделение №1 A&amp;B' === $telegram( $order ), (string) $telegram( $order ) );
+$line->update_meta_data( Store_Choice::META_ID, 40130190 );
+$line->update_meta_data( 'Отделение', 'Отделение №777 г. Гродно, ул. Я. Купалы, 87' );
+$line->save();
+$order = wc_get_order( $order->get_id() );
+$check( 'Telegram: unknown order — empty', '' === $telegram( null ) );
+$fields = apply_filters( 'woocommerce_get_settings_wootb', array( array( 'id' => 'wootb_setting_template', 'type' => 'textarea' ), array( 'id' => 'wootb_link_mode' ) ), 'template' );
+$check( 'Telegram: the variable is listed at the template field only', str_contains( $fields[0]['desc'] ?? '', '{evropochta.full_address}' ) && ! isset( $fields[1]['desc'] ) );
 
 $check( 'letters show the office as the destination', str_contains( LoveCosmetics\Widgets\Emails\Delivery::of( $order )['place'] ?? '', '№777' ) );
 $calls  = array();
@@ -347,6 +371,7 @@ $by_courier->add_item( $ship );
 $by_courier->save();
 $sent = Payload::from_order( $by_courier );
 $check( 'courier parcel: to the door, with the address, no office', is_array( $sent ) && 2 === $sent['delivery_type'] && 'Минск' === $sent['address_city'] && '12' === $sent['address_house_number'] && ! isset( $sent['store_id_finish'] ), is_wp_error( $sent ) ? $sent->get_error_message() : wp_json_encode( $sent, JSON_UNESCAPED_UNICODE ) );
+$check( 'Telegram: courier — empty', '' === $telegram( $by_courier ) );
 $by_courier->set_billing_address_1( 'без дома' );
 $check( 'courier without a house: clear message', is_wp_error( Payload::from_order( $by_courier ) ) );
 $by_courier->delete( true );
