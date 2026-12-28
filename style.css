@@ -1,0 +1,137 @@
+/* Цвета, шрифты и сетка — из дизайн-системы плагина (виджет «LC Первый экран»). */
+:root{--bg:#FBF4F2;--text:#5E2530;--primary:#8A3A44;--accent:#F3C9CC;--muted:#7A555B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+img{display:block}
+:focus-visible{outline:3px solid #B5707A;outline-offset:2px}
+h1,h2,h3,.main-title,.num,.price,.disc,.stories strong,.ritual ol li a>em{font-family:Unbounded,system-ui,sans-serif;font-weight:400;letter-spacing:-.04em;margin:0}
+
+.top,main{max-width:1464px;margin:0 auto;padding:0 32px}
+.top{padding-top:48px}
+h1{font-size:clamp(26px,3vw,40px);line-height:1.15}
+.top p,.variant>p{margin:12px 0 0;max-width:680px;font-size:16px}
+.top nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.top nav a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;font-weight:600}
+.top nav a:hover{background:var(--accent)}
+.variant{padding:72px 0 0}
+.variant:last-child{padding-bottom:72px}
+.variant h2{font-size:24px;line-height:1.2}
+
+.hero{display:grid;grid-template-columns:1.25fr 1fr .8fr;grid-template-rows:680px;gap:20px;margin-top:24px}
+.tile{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;min-width:0}
+.tile h3{font-size:28px;line-height:1.15}
+.go{width:40px;height:40px;flex-shrink:0;border-radius:50%;background:var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .25s}
+.go-s{width:34px;height:34px}.go-l{width:52px;height:52px}
+a:hover .go{transform:rotate(45deg)}
+.price{display:block;font-size:18px;color:var(--primary);white-space:nowrap}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.88);border-radius:20px;padding:14px 14px 14px 20px}
+.bar small,.deck-info small{display:block;font-size:13px;color:var(--muted)}
+.bar b,.deck-info b{display:block;font-weight:600;line-height:1.3}
+
+/* соседние плитки — как на сайте */
+.main{background:var(--primary);color:#FBE9E8;padding:48px}
+.chip{display:inline-block;border:1px solid rgba(251,233,232,.45);border-radius:999px;padding:6px 14px;font-size:13px}
+.main-title{margin-top:24px;font-size:66px;line-height:1.02}
+.main p{margin:20px 0 0;max-width:330px;font-size:16px;line-height:1.6;color:#F3DAD9}
+.btn{display:inline-block;margin-top:30px;padding:15px 26px;border-radius:999px;background:var(--bg);color:var(--text);font-weight:600}
+.main img{position:absolute;right:-30px;bottom:-40px;width:360px;height:360px;object-fit:contain;transform:rotate(-12deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.3))}
+.disc{position:absolute;right:30px;top:30px;width:120px;height:120px;border-radius:50%;background:var(--accent);color:var(--text);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.3;letter-spacing:0;transform:rotate(-12deg)}
+.side{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:20px;min-width:0}
+.promo{background:#F3D3D4;padding:28px;display:flex;flex-direction:column;align-items:flex-start}
+.promo img{position:absolute;z-index:-1;right:-4%;bottom:-8%;width:42%;height:84%;object-fit:contain;object-position:bottom right;mix-blend-mode:multiply;transform:rotate(8deg)}
+.num{font-size:66px;font-weight:300;line-height:1;color:var(--primary)}
+.promo p{margin:10px 0 0;max-width:180px}
+.cta{margin-top:auto;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(255,255,255,.75);font-size:14px;font-weight:600}
+.product{background:#F8E8E7;display:flex;justify-content:center;align-items:flex-start}
+.product img{margin-top:44px;height:212px;object-fit:contain;mix-blend-mode:multiply}
+.label{position:absolute;left:20px;top:18px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.85);font-size:12px;font-weight:600}
+.product .bar{position:absolute;left:14px;right:14px;bottom:14px;padding:12px 12px 12px 16px;background:rgba(251,244,242,.92);font-size:14px}
+
+/* 1. подбор */
+.pick{padding:28px;display:flex;flex-direction:column;background:#DCEAF3;transition:background-color .5s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips button{height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.75);font-size:14px;font-weight:600;transition:background-color .25s,color .25s}
+.chips button[aria-pressed=true]{background:var(--primary);color:#fff}
+.pick-photo{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:14px 0}
+.pick-photo img{width:100%;max-width:340px;height:100%;max-height:326px;object-fit:contain;mix-blend-mode:multiply}
+
+/* 2. ритуал */
+.ritual{--line:#F3E2E1;--sub:var(--muted);--num:#B5707A;background:#fff;padding:28px 28px 16px;display:flex;flex-direction:column;transition:background-color .6s,color .6s}
+.ritual.night{--line:rgba(251,233,232,.18);--sub:#D9B4B7;--num:var(--accent);background:#2F1720;color:#FBE9E8}
+.ritual-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.switch{display:flex;padding:4px;border-radius:999px;background:#F7E9E8}
+.night .switch{background:rgba(251,233,232,.12)}
+.switch button{height:44px;padding:0 18px;border-radius:999px;background:none;font-size:14px;font-weight:600}
+.switch button[aria-pressed=true]{background:var(--primary);color:#fff}
+.night .switch button[aria-pressed=true]{background:var(--accent);color:var(--text)}
+.ritual ol{flex:1;display:flex;flex-direction:column;margin:20px 0 0;padding:0;list-style:none}
+.ritual li{flex:1;display:flex;border-top:1px solid var(--line)}
+.ritual li a{flex:1;min-width:0;display:flex;align-items:center;gap:18px;padding:10px 0}
+.ritual ol li a>em{width:34px;font-size:34px;font-style:normal;font-weight:300;color:var(--num)}
+.ritual .thumb{width:92px;height:104px;flex-shrink:0;border-radius:18px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+.ritual .thumb img{width:104px;height:104px;object-fit:contain}
+.ritual .step{flex:1;min-width:0;font-size:14px;line-height:1.4;color:var(--sub)}
+.ritual .step b{display:block;margin-bottom:4px;font-size:17px;font-weight:600;line-height:1.25;color:var(--text)}
+.ritual.night .step b{color:#FBE9E8}
+.ritual li svg{flex-shrink:0}
+
+/* 3. ингредиент */
+.ingredient{display:block;background:#D5DFD6;container-type:inline-size}
+.ingredient-label{position:absolute;left:28px;top:28px;font-weight:600}
+.ingredient h3{position:absolute;left:4.5cqw;top:74px;font-size:min(216px,48.4cqw);line-height:.92;letter-spacing:-.07em;color:var(--primary)}
+.ingredient>img{position:absolute;left:14.8cqw;top:112px;width:min(376px,84.3cqw);aspect-ratio:1;object-fit:contain;transform:rotate(9deg);filter:drop-shadow(0 26px 28px rgba(47,30,30,.32));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.ingredient:hover>img{transform:rotate(3deg) scale(1.03)}
+.ingredient-foot{position:absolute;left:28px;right:28px;bottom:28px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;font-size:16px}
+.ingredient-foot>span{max-width:290px}
+.ingredient-foot b{display:block;margin-top:12px;font-size:15px;font-weight:600}
+
+/* 4. сторис */
+.stories{background:var(--text)}
+.stories [data-frames] img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.stories [data-frames] img.on{opacity:1}
+.shade{position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(rgba(47,23,32,.55),rgba(47,23,32,0))}
+.tap{position:absolute;top:90px;bottom:130px;background:none}
+.tap-prev{left:0;width:40%}.tap-next{right:0;width:60%}
+.tap:focus-visible{outline-offset:-6px}
+.bars{position:absolute;left:20px;right:20px;top:20px;display:flex;gap:6px}
+.bars span{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.4);overflow:hidden}
+.bars i{display:block;height:100%;width:0;background:#fff}
+.pause{position:absolute;right:14px;top:34px;width:44px;height:44px;padding:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center}
+.stories .bar{position:absolute;left:20px;right:20px;bottom:20px;padding:18px 18px 18px 22px;background:rgba(251,244,242,.92)}
+.stories strong{display:block;margin-bottom:6px;font-size:22px;line-height:1.15}
+
+/* 5. колода */
+.deck{padding:28px;display:flex;flex-direction:column;background:#F5E3AE}
+.fan{position:relative;flex:1}
+.fan div{position:absolute;left:50%;top:50%;width:224px;height:318px;margin:-159px 0 0 -112px;border-radius:16px;overflow:hidden;background:#1B1416;box-shadow:0 14px 30px rgba(94,37,48,.28);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.fan img{width:100%;height:100%;object-fit:cover;transform:scale(1.05)}
+.deck-info{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.deck-info small{font-size:14px;color:inherit}.deck-info b{font-size:17px}.deck-info .price{font-size:20px}
+.deck-btns{display:flex;gap:10px;margin-top:18px}
+.deck-btns>*{height:52px;border-radius:999px;font-weight:600}
+.deck-btns button{flex:1;background:var(--primary);color:#fff}
+.deck-btns a{display:flex;align-items:center;padding:0 24px;background:#fff}
+
+@media (max-width:1279px){
+	.hero{grid-template-columns:1fr 1fr;grid-template-rows:520px 680px}
+	.main{grid-column:1/-1}
+}
+@media (max-width:767px){
+	.top,main{padding-inline:16px}
+	.top{padding-top:32px}
+	.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:480px 640px auto}
+	.side{grid-template-rows:repeat(2,330px)}
+	.main{padding:32px 24px}
+	.main-title{font-size:40px}
+	.main img{width:250px;height:250px}
+	.disc{right:20px;top:20px;width:92px;height:92px;font-size:10px}
+	.tile h3{font-size:24px}
+	.pick,.deck{padding:24px 20px}.ritual{padding:24px 20px 12px}
+	.ritual li a{gap:12px}
+	.switch button{padding:0 14px}
+	.ingredient h3{font-size:min(216px,48.4cqw)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
