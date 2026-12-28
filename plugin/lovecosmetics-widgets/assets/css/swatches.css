@@ -1,8 +1,8 @@
-/* Variation choice (Swatches_View): color/image dots, text chips, dropdown (admin setting only).
-   Card: one row — dots with «+N» picked by container queries, chips scroll sideways with faded
-   edges; page: wraps, larger. */
+/* Variation choice (Swatches_View): color/image dots, text chips, dropdown.
+   Card: dots or chips in one row while they fit, otherwise a dropdown (container queries);
+   every kind is 44px high, so cards of one row stay level. Page: wraps, larger. */
 
-.lc .lc-sw{--lc-sw-size:22px;--lc-sw-gap:10px;--lc-sw-more:28px;position:relative;z-index:2;min-width:0;margin:0;padding:0;border:0}
+.lc .lc-sw{--lc-sw-size:22px;--lc-sw-gap:10px;position:relative;z-index:2;min-width:0;margin:0;padding:0;border:0}
 .lc .lc-sw__list{display:flex;align-items:center;gap:var(--lc-sw-gap);padding:4px}
 .lc .lc-sw__opt{position:relative;display:inline-flex;flex-shrink:0;cursor:pointer}
 .lc .lc-sw__input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
@@ -30,40 +30,72 @@
 .lc .lc-sw__opt.is-unavailable .lc-sw__input:checked+.lc-sw__text{color:#fff;background:var(--lc-color-text-muted);border-color:var(--lc-color-text-muted)}
 .lc .lc-sw__text-in{overflow:hidden;text-overflow:ellipsis}
 
-/* dropdown */
+/* product page dropdown (admin setting) */
 .lc .lc-sw__select{appearance:none;-webkit-appearance:none;background-image:var(--lc-select-arrow);background-repeat:no-repeat;background-position:right 16px center;width:100%;max-width:100%;min-width:0;border:1px solid var(--lc-color-border-strong);border-radius:var(--lc-radius-sm);background-color:var(--lc-color-surface);color:var(--lc-color-heading);text-overflow:ellipsis}
 
 /* ── card ─────────────────────────────────────────────────────── */
-.lc .lc-sw--card{margin-top:10px;height:54px}
-.lc .lc-sw--card .lc-sw__row{container-type:inline-size;overflow:hidden;margin:-4px}
-.lc .lc-sw--card .lc-sw__list{flex-wrap:nowrap}
-.lc .lc-sw--card .lc-sw__opt--text{flex:0 0 auto;max-width:148px}
-.lc .lc-sw--card .lc-sw__text{height:30px;padding:0 12px;font-size:12.5px;max-width:100%}
-/* chips row: scrolls sideways (swipe, trackpad, wheel via swatches.js), edges fade where chips hide */
-.lc .lc-sw--card .lc-sw__row[data-lc-sw-scroll]{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;--lc-sw-fade-l:0px;--lc-sw-fade-r:0px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--lc-sw-fade-l),#000 calc(100% - var(--lc-sw-fade-r)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--lc-sw-fade-l),#000 calc(100% - var(--lc-sw-fade-r)),transparent 100%)}
-.lc .lc-sw--card .lc-sw__row[data-lc-sw-scroll]::-webkit-scrollbar{display:none}
-.lc .lc-sw--card .lc-sw__row[data-lc-sw-scroll] .lc-sw__opt{scroll-snap-align:start}
-.lc .lc-sw--card .lc-sw__row.has-more-l{--lc-sw-fade-l:28px}
-.lc .lc-sw--card .lc-sw__row.has-more-r{--lc-sw-fade-r:36px}
-.lc .lc-sw--card.lc-sw--button .lc-sw__list{gap:6px;width:max-content}
-.lc .lc-sw--card .lc-sw__select{height:32px;padding:0 30px 0 12px;background-position:right 12px center;font-size:13px}
-.lc .lc-sw__current{margin-top:6px;font-size:12px;line-height:18px;color:var(--lc-color-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc .lc-sw--card{margin-top:12px;height:44px}
+.lc .lc-sw__fit{container-type:inline-size}
+.lc .lc-sw--card .lc-sw__pick{display:flex;flex-direction:column;justify-content:center;height:44px}
+.lc .lc-sw--card .lc-sw__list{flex-wrap:nowrap;padding:0}
+.lc .lc-sw--card.lc-sw--button .lc-sw__list{gap:6px}
+.lc .lc-sw--card .lc-sw__opt--text{flex:0 1 auto;min-width:0}
+.lc .lc-sw--card .lc-sw__text{height:34px;padding:0 10px;font-size:12.5px;max-width:100%}
+.lc .lc-sw--card .lc-sw__text::before{display:none} /* the fill shows the choice; a tick would widen the chip */
+.lc .lc-sw__current{margin-top:4px;font-size:12px;line-height:18px;color:var(--lc-color-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.lc .lc-sw__more{display:none;flex-shrink:0;align-items:center;justify-content:center;min-width:var(--lc-sw-more);height:var(--lc-sw-size);font-size:12px;font-weight:var(--lc-fw-strong);color:var(--lc-color-heading);text-decoration:none;border-radius:999px}
-.lc .lc-sw__more:hover{color:var(--lc-color-primary)}
-.lc .lc-sw__more.has-5{display:inline-flex}
-.lc .lc-sw__more::after{content:attr(data-n5)}
-/* 5 dots + «+N» need 196px (5×22 + 5×10 + 28 + 8 padding); 4 need 164px. */
-@container (max-width:195.98px){
-	.lc .lc-sw--card .lc-sw__opt:nth-of-type(n+5){display:none}
-	.lc .lc-sw__more.has-4{display:inline-flex}
-	.lc .lc-sw__more::after{content:attr(data-n4)}
-}
-@container (max-width:163.98px){
-	.lc .lc-sw--card .lc-sw__opt:nth-of-type(n+4){display:none}
-	.lc .lc-sw__more.has-3{display:inline-flex}
-	.lc .lc-sw__more::after{content:attr(data-n3)}
-}
+/* dropdown field: name and number of values, the chosen value, chevron */
+.lc .lc-sw__field{position:relative;height:44px}
+.lc [class*="lc-sw--fit-"] .lc-sw__field{display:none}
+.lc .lc-sw__btn{display:flex;align-items:center;gap:8px;width:100%;height:100%;padding:0 12px;border:1px solid var(--lc-color-border-strong);border-radius:12px;background:var(--lc-color-surface);color:var(--lc-color-primary);text-align:left;transition:border-color .2s,box-shadow .2s}
+.lc .lc-sw__field:not(.lc-sw__field--single):hover .lc-sw__btn,.lc .lc-sw__btn[aria-expanded="true"]{border-color:var(--lc-color-primary)}
+.lc .lc-sw__btn:focus-visible,.lc .lc-sw__native:focus-visible{box-shadow:var(--lc-focus-ring)}
+.lc .lc-sw__field--single .lc-sw__btn{border-color:var(--lc-color-border)}
+.lc .lc-sw__face{display:flex;flex-direction:column;flex:1;min-width:0}
+.lc .lc-sw__cap{display:flex;gap:6px;min-width:0;font-size:11px;line-height:15px;color:var(--lc-color-text-muted);white-space:nowrap}
+.lc .lc-sw__name{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.lc .lc-sw__count{flex-shrink:0}
+.lc .lc-sw__count::before{content:"·";margin-right:6px}
+.lc .lc-sw__val{font-size:13.5px;line-height:18px;font-weight:500;color:var(--lc-color-heading);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc .lc-sw__chev{flex-shrink:0;width:18px;height:18px;pointer-events:none;color:currentColor;transition:transform .2s ease}
+.lc .lc-sw__btn[aria-expanded="true"] .lc-sw__chev{transform:rotate(180deg)}
+.lc .lc-sw__btn .lc-sw__dot{--lc-sw-size:18px;flex-shrink:0}
+/* 16px: iOS zooms the page in on a focused control with smaller text */
+.lc .lc-sw__native{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:12px;opacity:0;font-size:16px;cursor:pointer;appearance:none;-webkit-appearance:none}
+.lc .lc-sw__field:has(.lc-sw__native:focus-visible) .lc-sw__btn{border-color:var(--lc-color-primary);box-shadow:var(--lc-focus-ring)}
+.lc .lc-sw__count-short{display:none}
+@container (max-width:199.98px){.lc .lc-sw__count-word{display:none}.lc .lc-sw__count-short{display:inline}}
+
+/* a card narrower than its row of dots or chips needs (Swatch_Group::fit) shows the dropdown */
+@container (max-width:99.98px){.lc .lc-sw--fit-100 .lc-sw__pick{display:none}.lc .lc-sw--fit-100 .lc-sw__field{display:block}}
+@container (max-width:119.98px){.lc .lc-sw--fit-120 .lc-sw__pick{display:none}.lc .lc-sw--fit-120 .lc-sw__field{display:block}}
+@container (max-width:139.98px){.lc .lc-sw--fit-140 .lc-sw__pick{display:none}.lc .lc-sw--fit-140 .lc-sw__field{display:block}}
+@container (max-width:159.98px){.lc .lc-sw--fit-160 .lc-sw__pick{display:none}.lc .lc-sw--fit-160 .lc-sw__field{display:block}}
+@container (max-width:179.98px){.lc .lc-sw--fit-180 .lc-sw__pick{display:none}.lc .lc-sw--fit-180 .lc-sw__field{display:block}}
+@container (max-width:199.98px){.lc .lc-sw--fit-200 .lc-sw__pick{display:none}.lc .lc-sw--fit-200 .lc-sw__field{display:block}}
+@container (max-width:219.98px){.lc .lc-sw--fit-220 .lc-sw__pick{display:none}.lc .lc-sw--fit-220 .lc-sw__field{display:block}}
+@container (max-width:239.98px){.lc .lc-sw--fit-240 .lc-sw__pick{display:none}.lc .lc-sw--fit-240 .lc-sw__field{display:block}}
+@container (max-width:259.98px){.lc .lc-sw--fit-260 .lc-sw__pick{display:none}.lc .lc-sw--fit-260 .lc-sw__field{display:block}}
+@container (max-width:279.98px){.lc .lc-sw--fit-280 .lc-sw__pick{display:none}.lc .lc-sw--fit-280 .lc-sw__field{display:block}}
+
+/* open list (swatches.js): in <body>, so carousels with hidden overflow do not cut it */
+.lc.lc-sw-pop{position:fixed;z-index:9990;overflow-y:auto;overscroll-behavior:contain;padding:6px;border:1px solid var(--lc-color-border-strong);border-radius:12px;background:var(--lc-color-surface)}
+/* always visible: macOS hides the native bar until the list is scrolled */
+.lc.lc-sw-pop::-webkit-scrollbar{width:6px}
+.lc.lc-sw-pop::-webkit-scrollbar-track{margin:8px 0;border-radius:3px;background:var(--lc-color-surface-soft)}
+.lc.lc-sw-pop::-webkit-scrollbar-thumb{border-radius:3px;background:var(--lc-color-primary)}
+@supports not selector(::-webkit-scrollbar){.lc.lc-sw-pop{scrollbar-width:thin;scrollbar-color:var(--lc-color-primary) var(--lc-color-surface-soft)}}
+.lc .lc-sw-pop__opt{display:flex;align-items:center;gap:10px;min-height:38px;padding:8px 10px;border-radius:8px;font-size:13.5px;line-height:1.35;color:var(--lc-color-heading);cursor:pointer}
+.lc .lc-sw-pop__opt.is-active{background:var(--lc-color-surface-soft)}
+.lc .lc-sw-pop__opt[aria-selected="true"]{color:var(--lc-color-primary);font-weight:500}
+.lc .lc-sw-pop__opt[aria-disabled="true"]{color:var(--lc-color-text-muted);cursor:not-allowed}
+.lc .lc-sw-pop__opt[aria-disabled="true"] .lc-sw-pop__text{text-decoration:line-through;text-decoration-color:color-mix(in srgb,currentColor 60%,transparent)}
+.lc .lc-sw-pop__opt[aria-disabled="true"] .lc-sw__dot{opacity:.55}
+.lc .lc-sw-pop__text{flex:1;min-width:0;overflow-wrap:anywhere}
+.lc .lc-sw-pop__note{flex-shrink:0;font-size:11px}
+.lc .lc-sw-pop__tick{flex-shrink:0;width:5px;height:10px;margin:-3px 5px 0 0;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.lc.lc-sw-pop .lc-sw__dot{--lc-sw-size:18px;flex-shrink:0}
+@media (prefers-reduced-motion:reduce){.lc .lc-sw__chev{transition:none}}
 
 /* ── product page ─────────────────────────────────────────────── */
 .lc .lc-sw--page{--lc-sw-size:30px;margin-top:26px}

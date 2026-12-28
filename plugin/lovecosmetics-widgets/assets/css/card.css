@@ -39,20 +39,22 @@
 .lc .lc-card__rating{display:flex;align-items:center;gap:5px;margin-top:10px;font-size:12px;color:color-mix(in srgb,var(--lc-color-text-muted) 85%,#fff)}
 .lc .lc-card__rating b{color:var(--lc-color-heading);font-weight:var(--lc-fw-strong)}
 .lc .lc-card__star{width:13px;height:13px;fill:#E3A33B;stroke:none}
-.lc .lc-card__stock{margin-top:8px;font-size:12px;color:var(--lc-color-success)}
+.lc .lc-card__stock{min-height:1lh;margin-top:8px;font-size:12px;color:var(--lc-color-success)}
 .lc .lc-card--oos .lc-card__stock{color:var(--lc-color-text-muted)}
 
-.lc .lc-card__foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--lc-color-border)}
-.lc .lc-card__info>:nth-last-child(2){margin-bottom:16px}
+.lc .lc-card__foot{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;container-type:inline-size;margin-top:auto;padding-top:14px;border-top:1px solid var(--lc-color-border)}
+.lc .lc-card__info>:nth-last-child(2){margin-bottom:14px}
 
-.lc .lc-card__prices{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lc .lc-card__prices{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;min-height:46px;margin-right:auto}
 .lc .lc-card__price{font-family:var(--lc-font-heading);font-size:19px;color:var(--lc-color-heading);display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;white-space:nowrap;line-height:1.2}
 .lc .lc-card__price--sale{color:var(--lc-color-primary)}
 .lc .lc-card__price small{font-family:var(--lc-font-body);font-size:12px;color:var(--lc-color-text-muted)}
 .lc .lc-card__price s{font-family:var(--lc-font-body);font-size:13px;color:color-mix(in srgb,var(--lc-color-text-muted) 65%,#fff)}
-.lc .lc-card__save{font-size:11.5px;font-weight:var(--lc-fw-strong);color:var(--lc-color-success)}
+/* only some variations are on sale: room for the old price and «Выгода» is kept, so the card does not jump */
+@container (max-width:240px){.lc .lc-card__foot:has(.lc-card__prices--mixed)::before{content:"";width:0;height:62px;margin-right:-12px}}
+.lc .lc-card__save{line-height:1.2;font-size:11.5px;font-weight:var(--lc-fw-strong);color:var(--lc-color-success)}
 
-.lc .lc-card__add{position:relative;flex-shrink:0;width:46px;height:46px;border-radius:50%;background:var(--lc-btn-bg);color:var(--lc-btn-text);display:flex;align-items:center;justify-content:center;padding:0;margin:0;border:0;font-size:0;line-height:1;transition:background-color .25s,transform .25s,box-shadow .25s}
+.lc .lc-card__add{position:relative;flex-shrink:0;width:46px;height:46px;border-radius:50%;background:var(--lc-btn-bg);color:var(--lc-btn-text);display:flex;align-items:center;justify-content:center;padding:0;margin:0 0 0 auto;border:0;font-size:0;line-height:1;transition:background-color .25s,transform .25s,box-shadow .25s}
 .lc .lc-card__add:hover,.lc .lc-card__add:focus-visible{background:var(--lc-btn-hover-bg);color:var(--lc-btn-hover-text);transform:scale(1.06);box-shadow:var(--lc-shadow-2)}
 .lc .lc-card__add .lc-ico{width:20px;height:20px;stroke-width:1.7;transition:opacity .2s,transform .2s}
 .lc .lc-card__ok{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.5);transition:opacity .2s,transform .2s}
@@ -77,6 +79,7 @@
 	.lc .lc-card__title{font-size:14px}
 	.lc .lc-card__price{font-size:16px}
 	.lc .lc-card__add{width:40px;height:40px}
+	.lc .lc-card__prices{min-height:40px}
 	.lc .lc-card__subtitle{font-size:12px}
 }
 @media (hover:none){

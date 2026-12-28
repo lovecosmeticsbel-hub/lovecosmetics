@@ -14,10 +14,12 @@ defined( 'ABSPATH' ) || exit;
 
 final class Swatch_Group {
 
-	/** Dots rendered in a card; container queries hide the 5th and 4th on narrow cards. */
-	public const CARD_DOTS = 5;
-	/** The chosen dot is moved up to this position so it stays visible on the narrowest card. */
-	private const CARD_ALWAYS_VISIBLE = 3;
+	/** More text chips than this in a card become a dropdown whatever their width. */
+	private const CARD_CHIPS = 4;
+	/** Steps of the card width (px) at which swatches.css swaps dots or chips for the dropdown. */
+	private const CARD_FIT_STEP = 20;
+	private const CARD_FIT_MIN  = 100;
+	private const CARD_FIT_MAX  = 280;
 
 	/**
 	 * @param array  $attribute  One entry of Variation_Options::attributes().
@@ -40,10 +42,11 @@ final class Swatch_Group {
 			$options[]            = $option;
 			$variants[ (string) $id ] = self::variant( $variation, $option['label'], $image_size );
 		}
-		$mode = self::mode( $setting['display'], $options, 'card' );
-		if ( Attribute_Display::SWATCH === $mode ) {
-			$options = self::lift_checked( $options );
-		} elseif ( Attribute_Display::BUTTON === $mode ) {
+		$size = Attribute_Display::is_size( $attribute['label'], $setting['unit'] );
+		$mode = Attribute_Display::resolve( $setting['display'], self::has_visual( $options ), 'card', $size );
+		$fit  = self::fit( $mode, $options );
+		if ( 0 === $fit ) {
+			$mode    = Attribute_Display::SELECT;
 			$options = self::available_first( $options );
 		}
 		static $salt = null;
@@ -57,7 +60,9 @@ final class Swatch_Group {
 			'label'    => $attribute['label'],
 			'options'  => $options,
 			'current'  => self::current_label( $options ),
-			'more_url' => $product->get_permalink(),
+			'fit'      => $fit,
+			// The unit stands next to the value («30 мл»), so «Объем (мл)» is shortened to «Объем».
+			'name_short' => '' !== $setting['unit'] ? trim( str_replace( '(' . $setting['unit'] . ')', '', $attribute['label'] ) ) : $attribute['label'],
 			'variants' => $variants,
 		);
 	}
@@ -78,7 +83,7 @@ final class Swatch_Group {
 		}
 		return array(
 			'context' => 'page',
-			'mode'    => self::mode( $setting['display'], $options, 'page' ),
+			'mode'    => Attribute_Display::resolve( $setting['display'], self::has_visual( $options ), 'page' ),
 			'name'    => $attribute['key'],
 			'key'     => $attribute['key'],
 			'label'   => $attribute['label'],
@@ -106,9 +111,29 @@ final class Swatch_Group {
 		return $out;
 	}
 
-	private static function mode( string $setting, array $options, string $context ): string {
-		$visual = (bool) array_filter( $options, static fn( $o ) => '' !== $o['color'] || '' !== $o['image'] );
-		return Attribute_Display::resolve( $setting, array_column( $options, 'label' ), $visual, $context );
+	private static function has_visual( array $options ): bool {
+		return (bool) array_filter( $options, static fn( $o ) => '' !== $o['color'] || '' !== $o['image'] );
+	}
+
+	/**
+	 * Card width (px, rounded up to a CARD_FIT_STEP) that the row of dots or chips needs;
+	 * a narrower card shows the dropdown instead. 0 — no card is wide enough, dropdown only.
+	 * Estimated from the sizes in swatches.css, so nothing is measured in the browser.
+	 */
+	private static function fit( string $mode, array $options ): int {
+		$count = count( $options );
+		if ( Attribute_Display::SWATCH === $mode ) {
+			$width = $count * 22 + ( $count - 1 ) * 10;
+		} elseif ( Attribute_Display::BUTTON === $mode && $count <= self::CARD_CHIPS ) {
+			$width = ( $count - 1 ) * 6;
+			foreach ( $options as $option ) {
+				$width += 22 + (int) ceil( 7.6 * mb_strlen( $option['label'] ) );
+			}
+		} else {
+			return 0;
+		}
+		$fit = max( self::CARD_FIT_MIN, (int) ceil( $width / self::CARD_FIT_STEP ) * self::CARD_FIT_STEP );
+		return $fit <= self::CARD_FIT_MAX ? $fit : 0;
 	}
 
 	private static function variation_for( array $variations, string $key, string $value ): ?\WC_Product_Variation {
@@ -145,18 +170,7 @@ final class Swatch_Group {
 		);
 	}
 
-	/** Moves the checked value up to CARD_ALWAYS_VISIBLE so a narrow card never hides it. */
-	private static function lift_checked( array $options ): array {
-		$index = array_search( true, array_column( $options, 'checked' ), true );
-		if ( false === $index || $index < self::CARD_ALWAYS_VISIBLE ) {
-			return $options;
-		}
-		$checked = array_splice( $options, (int) $index, 1 );
-		array_splice( $options, self::CARD_ALWAYS_VISIBLE - 1, 0, $checked );
-		return $options;
-	}
-
-	/** Card chips scroll in one row: what can be bought comes first, sold-out values after it, each in its order. */
+	/** Dropdown in a card: what can be bought comes first, sold-out values after it, each in its order. */
 	private static function available_first( array $options ): array {
 		return array_merge(
 			array_values( array_filter( $options, static fn( $o ) => $o['available'] ) ),

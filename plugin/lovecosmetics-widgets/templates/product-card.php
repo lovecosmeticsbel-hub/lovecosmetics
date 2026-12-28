@@ -34,6 +34,7 @@ if ( $show['badges'] ) {
 	}
 }
 $lc_price   = $card['price'];
+$lc_on_sale = array_unique( array_map( static fn( $v ) => '' !== $v['price']['regular'], $card['variants']['variants'] ?? array() ) );
 $lc_classes = 'lc-card' . ( $card['in_stock'] ? '' : ' lc-card--oos' ) . ( $show['hover_image'] && $card['image_hover'] ? ' lc-card--has-hover' : '' );
 ?>
 <article class="<?php echo esc_attr( $lc_classes ); ?>" data-lc-card data-product-id="<?php echo esc_attr( $card['id'] ); ?>"<?php echo $extras['attrs'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped by the integration. ?>>
@@ -112,7 +113,7 @@ $lc_classes = 'lc-card' . ( $card['in_stock'] ? '' : ' lc-card--oos' ) . ( $show
 
 		<div class="lc-card__foot">
 			<?php if ( $show['price'] && '' !== $lc_price['current'] ) : ?>
-				<div class="lc-card__prices">
+				<div class="lc-card__prices<?php echo count( $lc_on_sale ) > 1 ? ' lc-card__prices--mixed' : ''; ?>">
 					<p class="lc-card__price<?php echo $lc_price['regular'] ? ' lc-card__price--sale' : ''; ?>" data-lc-price>
 						<?php if ( $lc_price['from'] ) : ?>
 							<small><?php echo esc_html( $labels['from'] ); ?></small>

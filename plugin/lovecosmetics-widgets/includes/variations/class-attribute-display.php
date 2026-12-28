@@ -71,16 +71,18 @@ final class Attribute_Display {
 	}
 
 	/**
-	 * Final mode for a group of values: color/image dots when the values have them, otherwise
-	 * text chips (a card scrolls them in one row, the page wraps them). A dropdown only when the
-	 * attribute is set to «Выпадающий список» in the admin.
+	 * Final mode for a group of values: color/image dots when the values have them. Without
+	 * them the product page shows wrapping text chips; a card shows chips only for sizes and
+	 * volumes (or when «Кнопки с текстом» is set in the admin) and a dropdown for the rest:
+	 * aromas and other names are too long for its width. Swatch_Group::card() turns dots and
+	 * chips that do not fit into a dropdown as well.
 	 *
 	 * @param string   $setting    Stored setting (auto|color|image|button|select).
-	 * @param string[] $labels     Value labels, units included.
 	 * @param bool     $has_visual At least one value has a color or an image.
 	 * @param string   $context    card|page.
+	 * @param bool     $is_size    The attribute is a size or a volume, see is_size().
 	 */
-	public static function resolve( string $setting, array $labels, bool $has_visual, string $context ): string {
+	public static function resolve( string $setting, bool $has_visual, string $context, bool $is_size = false ): string {
 		if ( self::SELECT === $setting ) {
 			return self::SELECT;
 		}
@@ -88,6 +90,11 @@ final class Attribute_Display {
 		if ( $has_visual && in_array( $setting, array( 'auto', 'color', 'image' ), true ) ) {
 			return self::SWATCH;
 		}
-		return self::BUTTON;
+		return 'page' === $context || 'button' === $setting || $is_size ? self::BUTTON : self::SELECT;
+	}
+
+	/** Size-like attribute (volume, weight, size, quantity): its values are short, chips suit them. */
+	public static function is_size( string $label, string $unit ): bool {
+		return '' !== $unit || (bool) preg_match( '~(^|\s)(объ[её]м|размер|вес|масса|количество)~ui', $label );
 	}
 }

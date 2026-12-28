@@ -82,7 +82,10 @@
 		function stop() { if (timer) { clearInterval(timer); timer = null; } }
 		function start() {
 			stop();
-			if (opts.autoplay > 0 && !reduceMotion) timer = setInterval(function () { go(1); }, opts.autoplay);
+			if (opts.autoplay > 0 && !reduceMotion) timer = setInterval(function () {
+				// A card's open dropdown (swatches.js) lies outside the carousel: do not slide away from under it.
+				if (!root.querySelector('[aria-expanded="true"]')) go(1);
+			}, opts.autoplay);
 		}
 
 		if (prev) prev.addEventListener('click', function () { go(-1); });
