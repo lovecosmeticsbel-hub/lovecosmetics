@@ -85,6 +85,7 @@ final class Plugin {
 		Shipping\Package_Sum::register_hooks();
 		Shipping\Free_Threshold_Setting::register_hooks();
 		Evropochta\Evropochta::register_hooks();
+		Telegram\Bot_Guard::register_hooks();
 		Components\Cart_Count::register_hooks();
 		Cart\Free_Shipping_Note::register_hooks();
 		Cart\Buy_Link::register_hooks();
