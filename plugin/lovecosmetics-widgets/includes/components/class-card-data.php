@@ -106,7 +106,7 @@ final class Card_Data {
 			return wp_trim_words( wp_strip_all_tags( $product->get_short_description() ), 12 );
 		}
 		if ( 'attribute' === $source && ! empty( $opts['subtitle_attr'] ) ) {
-			return wp_strip_all_tags( $product->get_attribute( $opts['subtitle_attr'] ) );
+			return wp_strip_all_tags( $product->get_attribute( $opts['subtitle_attr'] ) ?: \LoveCosmetics\Widgets\Product\Product_Specs::value( $product, array( $opts['subtitle_attr'] ) ) );
 		}
 		return '';
 	}

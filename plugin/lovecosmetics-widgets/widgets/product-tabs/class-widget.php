@@ -1,7 +1,7 @@
 <?php
 /**
- * LC Товар: вкладки — description, specifications, sections of the description found by their
- * bold labels (composition, usage…) and free text (delivery and payment). ARIA tabs; without
+ * LC Товар: вкладки — description, specifications, composition and usage (product fields; while
+ * a field was never filled, the section of the description under its bold label) and free text (delivery and payment). ARIA tabs; without
  * JavaScript every panel is shown one under another with its heading. Empty tabs are skipped.
  */
 
@@ -14,6 +14,7 @@ use LoveCosmetics\Widgets\Widget_Base;
 use LoveCosmetics\Widgets\Product\Description_Sections;
 use LoveCosmetics\Widgets\Product\Product_Context;
 use LoveCosmetics\Widgets\Product\Product_Specs;
+use LoveCosmetics\Widgets\Product_Content\Product_Fields;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -66,12 +67,12 @@ class Product_Tabs extends Widget_Base {
 				'options' => array(
 					'description' => esc_html__( 'Описание товара (без разделов из других вкладок)', 'lovecosmetics-widgets' ),
 					'attributes'  => esc_html__( 'Характеристики (атрибуты товара)', 'lovecosmetics-widgets' ),
-					'section'     => esc_html__( 'Раздел описания по заголовку', 'lovecosmetics-widgets' ),
+					'section'     => esc_html__( 'Состав, применение или раздел описания по заголовку', 'lovecosmetics-widgets' ),
 					'custom'      => esc_html__( 'Свой текст', 'lovecosmetics-widgets' ),
 				),
 			)
 		);
-		$tab->add_control( 'labels', array( 'label' => esc_html__( 'Заголовки раздела в описании, через запятую', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Жирный текст в начале абзаца описания, например «Состав:». Раздел идёт до следующего такого заголовка.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'condition' => array( 'type' => 'section' ) ) );
+		$tab->add_control( 'labels', array( 'label' => esc_html__( 'Заголовки раздела в описании, через запятую', 'lovecosmetics-widgets' ), 'description' => esc_html__( 'Жирный текст в начале абзаца описания, например «Состав:». Раздел идёт до следующего такого заголовка. «Состав» и «Применение» берутся из полей товара, а если поле ни разу не заполняли — из описания.', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'condition' => array( 'type' => 'section' ) ) );
 		$tab->add_control( 'style', array( 'label' => esc_html__( 'Вид', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::SELECT, 'default' => 'text', 'options' => array( 'text' => esc_html__( 'Текст', 'lovecosmetics-widgets' ), 'steps' => esc_html__( 'Нумерованные шаги', 'lovecosmetics-widgets' ), 'inci' => esc_html__( 'Состав (мелкий текст)', 'lovecosmetics-widgets' ) ), 'condition' => array( 'type' => 'section' ) ) );
 		$tab->add_control( 'brand_label', array( 'label' => esc_html__( 'Первая строка «Бренд» (пусто — без неё)', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::TEXT, 'default' => 'Бренд', 'condition' => array( 'type' => 'attributes' ) ) );
 		$tab->add_control( 'content', array( 'label' => esc_html__( 'Текст', 'lovecosmetics-widgets' ), 'type' => Controls_Manager::WYSIWYG, 'condition' => array( 'type' => 'custom' ) ) );
@@ -182,7 +183,11 @@ class Product_Tabs extends Widget_Base {
 	}
 
 	private function panel_section( array $tab, \WC_Product $product, array $chunks ): string {
-		$body = Description_Sections::bodies( $chunks, self::labels( $tab ) );
+		$labels = self::labels( $tab );
+		$field  = Product_Fields::field_for( $labels );
+		$value  = $field ? Product_Fields::get( $product->get_id(), $field ) : null;
+		// A field that was never filled falls back to the section of the description.
+		$body = null === $value ? Description_Sections::bodies( $chunks, $labels ) : wpautop( $value );
 		if ( '' === trim( wp_strip_all_tags( $body ) ) ) {
 			return '';
 		}

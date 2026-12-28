@@ -10,6 +10,20 @@ defined( 'ABSPATH' ) || exit;
 
 final class Product_Specs {
 
+	/**
+	 * Value of the attribute with one of these labels (any case). By label, because a text attribute
+	 * and a global one («Тип кожи» / pa_tip-kozhi) have different keys.
+	 */
+	public static function value( \WC_Product $product, array $labels ): string {
+		$labels = array_map( 'mb_strtolower', $labels );
+		foreach ( $product->get_attributes() as $key => $attribute ) {
+			if ( $attribute instanceof \WC_Product_Attribute && in_array( mb_strtolower( wc_attribute_label( $attribute->get_name(), $product ) ), $labels, true ) ) {
+				return trim( html_entity_decode( (string) $product->get_attribute( $key ), ENT_QUOTES, 'UTF-8' ) );
+			}
+		}
+		return '';
+	}
+
 	/** @return array<int, array{0:string,1:string}> [label, value] pairs. */
 	public static function rows( \WC_Product $product, string $brand_label = '' ): array {
 		$rows = array();

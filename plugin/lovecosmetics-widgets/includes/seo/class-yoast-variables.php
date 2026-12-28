@@ -170,13 +170,7 @@ final class Yoast_Variables {
 
 	/** Value of a product attribute found by its label (local attributes have no fixed key). */
 	private static function attribute( \WC_Product $product, array $labels ): string {
-		foreach ( $product->get_attributes() as $key => $attribute ) {
-			$label = mb_strtolower( wc_attribute_label( $attribute->get_name(), $product ) );
-			if ( in_array( $label, $labels, true ) ) {
-				return trim( html_entity_decode( (string) $product->get_attribute( $key ), ENT_QUOTES, 'UTF-8' ) );
-			}
-		}
-		return '';
+		return \LoveCosmetics\Widgets\Product\Product_Specs::value( $product, $labels );
 	}
 
 	/** Three brands with the most products in a category. */

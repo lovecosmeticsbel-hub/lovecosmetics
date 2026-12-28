@@ -80,6 +80,7 @@ final class Plugin {
 		Kit_Sync::register_hooks();
 		Search_Controller::register_hooks();
 		Cli\Page_Command::register();
+		Cli\Product_Command::register();
 		Shipping\Payment_Rules::register_hooks();
 		Shipping\Package_Sum::register_hooks();
 		Shipping\Free_Threshold_Setting::register_hooks();
@@ -124,6 +125,10 @@ final class Plugin {
 		Variations\Attribute_Display_Field::register_hooks();
 		Variations\Term_Swatch_Fields::register_hooks();
 		Variations\Swatch_Seed::register_hooks();
+		Characteristics\Registry::register_hooks();
+		Product_Editor\Product_Editor::register_hooks();
+		Product_Editor\Category_Attributes::register_hooks();
+		Product_Editor\Missing_Filter::register_hooks();
 		add_filter( 'woocommerce_shipping_methods', array( $this, 'register_shipping_methods' ) );
 		add_filter( 'woocommerce_payment_gateways', array( $this, 'register_payment_gateways' ) );
 
